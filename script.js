@@ -156,7 +156,7 @@ const STORAGE_KEYS = {
     notifPrefs: "flipkart_clone_notif_prefs"
 };
 
-const LOGIN_PAGE_URL = "../Login-Page/index.html";
+const LOGIN_PAGE_URL = "login.html";
 
 
 /* =========================================
