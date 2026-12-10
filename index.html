@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Flipkart — Online Shopping Site</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffe500'/%3E%3Ctext x='16' y='24' text-anchor='middle' font-family='Arial,sans-serif' font-size='22' font-weight='900' font-style='italic' fill='%232874f0'%3Ef%3C/text%3E%3C/svg%3E">
+
+    <link rel="stylesheet" href="style.css?v=2">
+</head>
+
+<body>
+
+    <!-- ==============================
+         TOP BAR
+    =============================== -->
+
+    <div class="top-bar">
+
+        <div class="top-left">
+
+            <button type="button" class="flipkart-btn" id="flipkartHomeBtn" aria-label="Flipkart Home">
+                <span class="flipkart-logo">f</span>
+                <span>Flipkart</span>
+            </button>
+
+            <button type="button" class="travel-btn" id="travelBtn" aria-label="Flipkart Travel">
+                <span class="travel-icon">✈</span>
+                <span>Travel</span>
+            </button>
+
+        </div>
+
+        <div class="location" id="locationTrigger" role="button" tabindex="0" aria-label="Select delivery location">
+            <img src="images/location.png" alt="Location" class="header-icon location-icon">
+            <strong id="locationStatus">Location not set</strong>
+            <a href="#select-location" id="locationAction">Select delivery location ❯</a>
+        </div>
+
+    </div>
+
+
+    <!-- ==============================
+         STICKY HEADER & CATEGORY NAVBAR
+    =============================== -->
+
+    <div class="sticky-nav" id="stickyNav">
+
+        <!-- SEARCH AND ACCOUNT HEADER -->
+        <header class="header">
+
+            <form class="search-bar" id="searchForm" role="search">
+
+                <button type="submit" class="search-icon-btn" id="searchBtn" aria-label="Search products">
+                    <span class="search-icon">⌕</span>
+                </button>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search for Products, Brands and More"
+                    autocomplete="off"
+                    aria-label="Search for Products, Brands and More"
+                >
+
+                <button type="button" class="search-clear-btn" id="searchClearBtn" aria-label="Clear search" hidden>
+                    &times;
+                </button>
+
+            </form>
+
+            <div class="account-options">
+
+                <button type="button" class="account-item" id="loginBtn" aria-haspopup="dialog">
+                    <span class="user-status-dot" id="userStatusDot" hidden aria-hidden="true"></span>
+                    <span id="loginLabel">Login</span>
+                    <img src="images/login.png" alt="" class="dropdown-arrow" id="loginArrow">
+                </button>
+
+                <div class="more-wrapper" id="moreWrapper">
+                    <button type="button" class="account-item" id="moreBtn" aria-expanded="false" aria-haspopup="menu">
+                        <span>More</span>
+                        <img src="images/login.png" alt="" class="dropdown-arrow" id="moreArrow">
+                    </button>
+
+                    <div class="more-dropdown" id="moreDropdown" role="menu" aria-label="More options">
+                        <button type="button" class="dropdown-item" data-more-action="wishlist" role="menuitem">
+                            <span>My Wishlist</span>
+                            <span class="dropdown-pill" id="moreWishlistCount">0</span>
+                        </button>
+                        <button type="button" class="dropdown-item" data-more-action="orders" role="menuitem">
+                            <span>Orders &amp; Tracking</span>
+                        </button>
+                        <button type="button" class="dropdown-item" data-more-action="notifications" role="menuitem">
+                            <span>Notification Preferences</span>
+                        </button>
+                        <button type="button" class="dropdown-item" data-more-action="support" role="menuitem">
+                            <span>24x7 Customer Care</span>
+                        </button>
+                        <button type="button" class="dropdown-item" data-more-action="advertise" role="menuitem">
+                            <span>Advertise on Flipkart</span>
+                        </button>
+                        <button type="button" class="dropdown-item" data-more-action="download" role="menuitem">
+                            <span>Download App</span>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="button" class="account-item wishlist-nav-btn" id="wishlistBtn" aria-label="Open Wishlist">
+                    <svg class="wishlist-svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                    </svg>
+                    <span>Wishlist</span>
+                    <span class="nav-badge" id="wishlistBadge">0</span>
+                </button>
+
+                <button type="button" class="account-item cart-nav-btn" id="cartBtn" aria-label="Open Cart">
+                    <img src="images/cart.png" alt="Cart" class="header-icon cart-icon">
+                    <span>Cart</span>
+                    <span class="nav-badge" id="cartBadge">0</span>
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- CATEGORY NAVIGATION -->
+        <nav class="categories" id="categoryNavbar" aria-label="Product categories">
+
+            <button type="button" class="category active" data-category="all">
+                <img src="images/home.png" alt="For You" class="category-icon">
+                <p>For You</p>
+            </button>
+
+            <button type="button" class="category" data-category="fashion">
+                <img src="images/fashion.png" alt="Fashion" class="category-icon">
+                <p>Fashion</p>
+            </button>
+
+            <button type="button" class="category" data-category="mobiles">
+                <img src="images/mobile.png" alt="Mobiles" class="category-icon">
+                <p>Mobiles</p>
+            </button>
+
+            <button type="button" class="category" data-category="electronics">
+                <img src="images/electronics.png" alt="Electronics" class="category-icon">
+                <p>Electronics</p>
+            </button>
+
+            <button type="button" class="category" data-category="grocery">
+                <img src="images/grocery.png" alt="Grocery" class="category-icon">
+                <p>Grocery</p>
+            </button>
+
+        </nav>
+
+    </div>
+
+
+    <main>
+
+        <!-- ==============================
+             PROMOTIONAL BANNERS
+        =============================== -->
+
+        <section class="banners" aria-label="Promotional offers">
+
+            <div class="banner" role="button" tabindex="0" data-banner-category="mobiles" data-banner-product="samsung-a36" aria-label="Shop Samsung Galaxy A36 5G deal in Mobiles">
+                <img src="images/banner1.jpg" alt="Samsung Galaxy A36 5G — Just ₹27,999">
+                <span class="banner-cta">Shop Mobiles Deal &rarr;</span>
+            </div>
+
+            <div class="banner" role="button" tabindex="0" data-banner-category="mobiles" data-banner-product="mivi-one-5g" aria-label="Shop Mivi One 5G deal in Mobiles">
+                <img src="images/banner2.jpg" alt="Mivi One 5G — From ₹13,999">
+                <span class="banner-cta">Explore 5G Offer &rarr;</span>
+            </div>
+
+        </section>
+
+
+        <!-- ==============================
+             PRODUCT SHOWCASE
+        =============================== -->
+
+        <section class="products" id="productsSection">
+
+            <div class="products-header">
+                <div class="products-title-group">
+                    <h1 id="productsHeading">On Everybody's List</h1>
+                    <span class="results-count" id="resultsCount"></span>
+                </div>
+
+                <div class="products-controls">
+                    <button type="button" class="reset-filter-btn" id="resetFiltersBtn" hidden>
+                        Show All Products
+                    </button>
+
+                    <label class="sort-control" for="sortSelect">
+                        <span>Sort:</span>
+                        <select id="sortSelect" aria-label="Sort products">
+                            <option value="featured">Featured</option>
+                            <option value="price-asc">Price: Low to High</option>
+                            <option value="price-desc">Price: High to Low</option>
+                            <option value="rating-desc">Top Rated</option>
+                        </select>
+                    </label>
+                </div>
+            </div>
+
+            <div class="product-container" id="productContainer">
+                <!-- Initial fallback cards (hydrated & enhanced by script.js) -->
+                <div class="product-card" data-product-id="sportz-sneakers">
+                    <img src="images/shoes.jpg" alt="Shoes">
+                </div>
+
+                <div class="product-card" data-product-id="dry-fruits-mix">
+                    <img src="images/dry-fruits.jpg" alt="Dry fruits">
+                </div>
+
+                <div class="product-card" data-product-id="rc-super-car">
+                    <img src="images/toy-car.jpg" alt="Toy car">
+                </div>
+
+                <div class="product-card" data-product-id="varsity-jacket">
+                    <img src="images/jacket.jpg" alt="Jacket">
+                </div>
+            </div>
+
+            <div class="empty-results" id="emptyResults" hidden>
+                <h3>No matching products found</h3>
+                <p id="emptyResultsText">Try searching for shoes, jacket, mobile, dry fruits, or toy car.</p>
+                <button type="button" class="primary-btn" id="emptyResetBtn">View All Products</button>
+            </div>
+
+        </section>
+
+
+        <!-- ==============================
+             CURATED CATEGORY HIGHLIGHTS
+        =============================== -->
+
+        <section class="deals-strip" id="dealsStrip" aria-label="Quick category deals">
+            <div class="deals-strip-header">
+                <h2>Top Deals by Category</h2>
+                <button type="button" class="text-link-btn" id="viewAllDealsBtn">Reset &amp; Browse All</button>
+            </div>
+
+            <div class="deals-grid">
+                <article class="deal-tile" role="button" tabindex="0" data-jump-category="fashion">
+                    <img src="images/fashion.png" alt="Fashion deals" class="deal-tile-icon">
+                    <div>
+                        <h3>Fashion Bestsellers</h3>
+                        <p>Sneakers, Varsity Jackets &amp; more — Min. 35% Off</p>
+                    </div>
+                </article>
+
+                <article class="deal-tile" role="button" tabindex="0" data-jump-category="mobiles">
+                    <img src="images/mobile.png" alt="Mobile deals" class="deal-tile-icon">
+                    <div>
+                        <h3>5G Smartphone Fest</h3>
+                        <p>Samsung Galaxy A36 &amp; Mivi One 5G from ₹13,999</p>
+                    </div>
+                </article>
+
+                <article class="deal-tile" role="button" tabindex="0" data-jump-category="electronics">
+                    <img src="images/electronics.png" alt="Electronics deals" class="deal-tile-icon">
+                    <div>
+                        <h3>Smart Gadgets &amp; RC Gear</h3>
+                        <p>Top-rated electronics &amp; rechargeable RC toys</p>
+                    </div>
+                </article>
+
+                <article class="deal-tile" role="button" tabindex="0" data-jump-category="grocery">
+                    <img src="images/grocery.png" alt="Grocery deals" class="deal-tile-icon">
+                    <div>
+                        <h3>Daily Grocery Essentials</h3>
+                        <p>Premium dry fruits &amp; healthy pantry picks</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- ==============================
+         FOOTER
+    =============================== -->
+
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>ABOUT</h4>
+                <a href="#about" data-footer-info="about">About Flipkart Clone</a>
+                <a href="#contact" data-footer-info="support">Contact Us</a>
+                <a href="#careers" data-footer-info="careers">Careers</a>
+                <a href="#stories" data-footer-info="stories">Flipkart Stories</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>SHOP BY CATEGORY</h4>
+                <a href="#fashion" data-jump-category="fashion">Fashion</a>
+                <a href="#mobiles" data-jump-category="mobiles">Mobiles</a>
+                <a href="#electronics" data-jump-category="electronics">Electronics</a>
+                <a href="#grocery" data-jump-category="grocery">Grocery</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>HELP &amp; POLICY</h4>
+                <a href="#payments" data-footer-info="payments">Payments</a>
+                <a href="#shipping" data-footer-info="shipping">Shipping &amp; Delivery</a>
+                <a href="#returns" data-footer-info="returns">Cancellation &amp; Returns</a>
+                <a href="#faq" data-footer-info="support">FAQ</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>CUSTOMER ACCOUNT</h4>
+                <a href="#login" data-footer-action="login">Sign In / Register</a>
+                <a href="#cart" data-footer-action="cart">View Shopping Cart</a>
+                <a href="#wishlist" data-footer-action="wishlist">Saved Wishlist</a>
+                <a href="#location" data-footer-action="location">Change Delivery Pincode</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Flipkart-Inspired Storefront &bull; Interactive Frontend Experience</p>
+            <button type="button" class="back-to-top-btn" id="backToTopBtn">Back to Top &uarr;</button>
+        </div>
+    </footer>
+
+
+    <!-- ==============================
+         MODALS & DRAWERS
+    =============================== -->
+
+    <!-- Backdrop -->
+    <div class="overlay-backdrop" id="overlayBackdrop" hidden></div>
+
+    <!-- LOGIN MODAL -->
+    <div class="modal login-modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle" hidden>
+        <button type="button" class="modal-close-btn" data-close-modal="loginModal" aria-label="Close login modal">&times;</button>
+
+        <div class="login-modal-layout">
+            <div class="login-brand-panel">
+                <h2 id="loginModalTitle">Login</h2>
+                <p>Get access to your Orders, Wishlist and personalized Recommendations.</p>
+                <div class="login-brand-badge">
+                    <span class="flipkart-logo-small">f</span>
+                    <span>Flipkart Plus Demo</span>
+                </div>
+            </div>
+
+            <div class="login-form-panel">
+                <div id="loggedInView" hidden>
+                    <h3>Welcome back, <span id="loggedInUserName"></span>!</h3>
+                    <p class="muted-text" id="loggedInUserEmail"></p>
+                    <p class="demo-note">Frontend demo session saved in your browser.</p>
+                    <div class="logged-in-actions">
+                        <button type="button" class="primary-btn" id="openWishlistFromAccount">View My Wishlist</button>
+                        <button type="button" class="secondary-btn" id="logoutBtn">Logout</button>
+                    </div>
+                </div>
+
+                <form id="loginForm" novalidate>
+                    <div class="form-group">
+                        <label for="loginIdentifier">Email or 10-digit Mobile Number</label>
+                        <input type="text" id="loginIdentifier" placeholder="e.g., alex@example.com or 9876543210" required>
+                        <span class="form-error" id="loginIdentifierError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loginName">Display Name (optional)</label>
+                        <input type="text" id="loginName" placeholder="e.g., Alex">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" placeholder="Minimum 6 characters" required>
+                        <span class="form-error" id="loginPasswordError"></span>
+                    </div>
+
+                    <p class="demo-note">Frontend demo login &mdash; no real backend authentication is performed.</p>
+
+                    <button type="submit" class="accent-btn full-width">Login</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRODUCT DETAILS MODAL -->
+    <div class="modal product-modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle" hidden>
+        <button type="button" class="modal-close-btn" data-close-modal="productModal" aria-label="Close product details">&times;</button>
+
+        <div class="product-detail-layout">
+            <div class="product-detail-media">
+                <img id="detailImage" alt="Product preview">
+            </div>
+
+            <div class="product-detail-info">
+                <span class="detail-category-pill" id="detailCategory"></span>
+                <h2 id="detailTitle"></h2>
+
+                <div class="detail-rating-row">
+                    <span class="rating-pill" id="detailRating"></span>
+                    <span class="rating-reviews" id="detailReviews"></span>
+                </div>
+
+                <div class="detail-price-row">
+                    <span class="detail-price" id="detailPrice"></span>
+                    <span class="detail-mrp" id="detailMrp"></span>
+                    <span class="detail-discount" id="detailDiscount"></span>
+                </div>
+
+                <p class="detail-description" id="detailDescription"></p>
+
+                <ul class="detail-highlights" id="detailHighlights"></ul>
+
+                <div class="detail-delivery-box" id="detailDelivery"></div>
+
+                <div class="detail-actions">
+                    <button type="button" class="accent-btn" id="detailAddToCartBtn">Add to Cart</button>
+                    <button type="button" class="secondary-btn" id="detailWishlistBtn">Add to Wishlist</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DELIVERY LOCATION MODAL -->
+    <div class="modal compact-modal" id="locationModal" role="dialog" aria-modal="true" aria-labelledby="locationModalTitle" hidden>
+        <button type="button" class="modal-close-btn" data-close-modal="locationModal" aria-label="Close location modal">&times;</button>
+        <h2 id="locationModalTitle">Choose Delivery Location</h2>
+        <p class="muted-text">Enter a 6-digit pincode or select a popular city to see delivery availability.</p>
+
+        <form id="locationForm" novalidate>
+            <div class="inline-form-row">
+                <input type="text" id="pincodeInput" maxlength="6" placeholder="Enter 6-digit Pincode (e.g., 560001)">
+                <button type="submit" class="primary-btn">Apply</button>
+            </div>
+            <span class="form-error" id="pincodeError"></span>
+        </form>
+
+        <div class="quick-cities">
+            <p class="quick-cities-label">Popular Cities</p>
+            <div class="city-chips">
+                <button type="button" class="city-chip" data-city="Bengaluru" data-pin="560001">Bengaluru (560001)</button>
+                <button type="button" class="city-chip" data-city="Mumbai" data-pin="400001">Mumbai (400001)</button>
+                <button type="button" class="city-chip" data-city="New Delhi" data-pin="110001">New Delhi (110001)</button>
+                <button type="button" class="city-chip" data-city="Hyderabad" data-pin="500001">Hyderabad (500001)</button>
+                <button type="button" class="city-chip" data-city="Pune" data-pin="411001">Pune (411001)</button>
+                <button type="button" class="city-chip" data-city="Kolkata" data-pin="700001">Kolkata (700001)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TRAVEL DEMO MODAL -->
+    <div class="modal compact-modal" id="travelModal" role="dialog" aria-modal="true" aria-labelledby="travelModalTitle" hidden>
+        <button type="button" class="modal-close-btn" data-close-modal="travelModal" aria-label="Close travel modal">&times;</button>
+        <h2 id="travelModalTitle">Flipkart Travel &mdash; Flight Search (Demo)</h2>
+        <p class="muted-text">Explore simulated domestic flight fares right from the storefront.</p>
+
+        <form id="travelForm">
+            <div class="travel-grid">
+                <div class="form-group">
+                    <label for="travelFrom">From</label>
+                    <select id="travelFrom">
+                        <option value="DEL">New Delhi (DEL)</option>
+                        <option value="BOM">Mumbai (BOM)</option>
+                        <option value="BLR">Bengaluru (BLR)</option>
+                        <option value="HYD">Hyderabad (HYD)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="travelTo">To</label>
+                    <select id="travelTo">
+                        <option value="BOM">Mumbai (BOM)</option>
+                        <option value="BLR">Bengaluru (BLR)</option>
+                        <option value="GOI">Goa (GOI)</option>
+                        <option value="DEL">New Delhi (DEL)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="travelDate">Departure Date</label>
+                    <input type="date" id="travelDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="travelPassengers">Travellers</label>
+                    <select id="travelPassengers">
+                        <option value="1">1 Adult</option>
+                        <option value="2">2 Adults</option>
+                        <option value="3">3 Adults</option>
+                        <option value="4">4 Adults</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" class="primary-btn full-width">Search Demo Flights</button>
+        </form>
+
+        <div class="travel-results" id="travelResults" hidden></div>
+    </div>
+
+    <!-- INFO / UTILITY MODAL (for More dropdown & Footer links) -->
+    <div class="modal compact-modal" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle" hidden>
+        <button type="button" class="modal-close-btn" data-close-modal="infoModal" aria-label="Close dialog">&times;</button>
+        <h2 id="infoModalTitle">Information</h2>
+        <div id="infoModalBody" class="info-modal-body"></div>
+    </div>
+
+    <!-- CART DRAWER -->
+    <aside class="side-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle" hidden>
+        <div class="drawer-header">
+            <h2 id="cartDrawerTitle">My Cart (<span id="cartDrawerCount">0</span>)</h2>
+            <button type="button" class="modal-close-btn inline-close" data-close-modal="cartDrawer" aria-label="Close cart">&times;</button>
+        </div>
+
+        <div class="drawer-body" id="cartItemsContainer"></div>
+
+        <div class="drawer-footer" id="cartFooter" hidden>
+            <div class="price-summary">
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="cartSubtotal">₹0</span>
+                </div>
+                <div class="summary-row savings-row">
+                    <span>Total Savings</span>
+                    <span id="cartSavings">-₹0</span>
+                </div>
+                <div class="summary-row">
+                    <span>Delivery Charges</span>
+                    <span id="cartDeliveryFee">FREE</span>
+                </div>
+                <div class="summary-row total-row">
+                    <span>Total Amount</span>
+                    <span id="cartTotal">₹0</span>
+                </div>
+            </div>
+
+            <div class="drawer-actions">
+                <button type="button" class="accent-btn full-width" id="checkoutBtn">Place Order (Demo)</button>
+                <button type="button" class="text-danger-btn" id="clearCartBtn">Clear Cart</button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- WISHLIST DRAWER -->
+    <aside class="side-drawer" id="wishlistDrawer" role="dialog" aria-modal="true" aria-labelledby="wishlistDrawerTitle" hidden>
+        <div class="drawer-header">
+            <h2 id="wishlistDrawerTitle">My Wishlist (<span id="wishlistDrawerCount">0</span>)</h2>
+            <button type="button" class="modal-close-btn inline-close" data-close-modal="wishlistDrawer" aria-label="Close wishlist">&times;</button>
+        </div>
+
+        <div class="drawer-body" id="wishlistItemsContainer"></div>
+    </aside>
+
+    <!-- TOAST NOTIFICATION -->
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+    <script src="script.js?v=2"></script>
+
+</body>
+</html>
