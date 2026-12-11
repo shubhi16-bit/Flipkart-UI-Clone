@@ -1051,10 +1051,10 @@
             dom.searchInput.focus();
         });
 
-        // Login / Account
+        // Login / Profile button -> login.html when logged out, profile.html when logged in
         dom.loginBtn.addEventListener("click", () => {
             if (state.user) {
-                openOverlay("loginModal");
+                window.location.href = "profile.html";
             } else {
                 window.location.href = Store.LOGIN_PAGE_URL;
             }
@@ -1089,6 +1089,8 @@
             if (action === "wishlist") {
                 renderWishlistDrawer();
                 openOverlay("wishlistDrawer");
+            } else if (action === "orders" && state.user) {
+                window.location.href = "profile.html?tab=orders";
             } else {
                 openInfoModal(action);
             }
@@ -1311,7 +1313,7 @@
                 e.preventDefault();
                 const act = link.dataset.footerAction;
                 if (act === "login") {
-                    if (state.user) openOverlay("loginModal");
+                    if (state.user) window.location.href = "profile.html";
                     else window.location.href = Store.LOGIN_PAGE_URL;
                 } else if (act === "cart") {
                     window.location.href = "cart.html";

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile — Flipkart</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffe500'/%3E%3Ctext x='16' y='24' text-anchor='middle' font-family='Arial,sans-serif' font-size='22' font-weight='900' font-style='italic' fill='%232874f0'%3Ef%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css?v=4">
+    <link rel="stylesheet" href="pages.css?v=4">
+</head>
+
+<body>
+
+    <div id="sharedHeaderMount"></div>
+
+    <main class="page-container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span class="breadcrumb-sep">&rsaquo;</span>
+            <span class="breadcrumb-current">My Profile</span>
+        </nav>
+
+        <!-- GUEST / NOT SIGNED IN VIEW -->
+        <section class="not-found-card" id="profileGuestView" hidden>
+            <h1>Sign In to View Your Profile</h1>
+            <p class="muted-text">Log in with a demo account to access your profile details, order history, saved cart, and wishlist.</p>
+            <div class="not-found-actions">
+                <a href="login.html?return=profile.html" class="accent-btn" style="text-decoration:none;">Go to Login Page</a>
+                <a href="index.html" class="secondary-btn" style="text-decoration:none;">Continue Shopping</a>
+            </div>
+        </section>
+
+        <!-- LOGGED-IN PROFILE DASHBOARD -->
+        <div class="profile-layout" id="profileDashboard" hidden>
+
+            <aside class="profile-sidebar" aria-label="Account navigation">
+                <div class="profile-user-banner">
+                    <div class="profile-avatar" id="profileAvatar">U</div>
+                    <div>
+                        <h2 id="profileSidebarName">Shopper</h2>
+                        <p id="profileSidebarEmail">user@flipkart-demo.local</p>
+                    </div>
+                </div>
+
+                <nav class="profile-nav">
+                    <button type="button" class="profile-nav-btn active" data-profile-tab="overview">
+                        <span>Profile Overview</span>
+                    </button>
+                    <button type="button" class="profile-nav-btn" data-profile-tab="orders">
+                        <span>My Orders</span>
+                        <span class="dropdown-pill" id="profileOrdersBadge">0</span>
+                    </button>
+                    <button type="button" class="profile-nav-btn" data-profile-tab="cart">
+                        <span>My Cart</span>
+                        <span class="dropdown-pill" id="profileCartBadge">0</span>
+                    </button>
+                    <button type="button" class="profile-nav-btn" data-profile-tab="wishlist">
+                        <span>My Wishlist</span>
+                        <span class="dropdown-pill" id="profileWishlistBadge">0</span>
+                    </button>
+                    <button type="button" class="profile-nav-btn logout-nav" id="profileLogoutBtn">
+                        <span>Logout</span>
+                    </button>
+                </nav>
+            </aside>
+
+            <section class="profile-content-card" aria-label="Profile details">
+
+                <!-- TAB 1: OVERVIEW -->
+                <div id="tab-overview" class="profile-tab-panel">
+                    <div class="profile-tab-header">
+                        <h1>Personal Information</h1>
+                        <span class="reviews-demo-tag">Frontend Demo Account (localStorage)</span>
+                    </div>
+
+                    <div class="profile-stats-grid">
+                        <div class="profile-stat-box">
+                            <strong id="statOrdersCount">0</strong>
+                            <span>Demo Orders Placed</span>
+                        </div>
+                        <div class="profile-stat-box">
+                            <strong id="statCartCount">0</strong>
+                            <span>Items in My Cart</span>
+                        </div>
+                        <div class="profile-stat-box">
+                            <strong id="statWishlistCount">0</strong>
+                            <span>Wishlist Saved</span>
+                        </div>
+                    </div>
+
+                    <div class="profile-info-grid">
+                        <div class="profile-info-field">
+                            <label>Full Name</label>
+                            <p id="profileFullName"></p>
+                        </div>
+                        <div class="profile-info-field">
+                            <label>Email Address</label>
+                            <p id="profileEmail"></p>
+                        </div>
+                        <div class="profile-info-field">
+                            <label>Username / Login ID</label>
+                            <p id="profileUsername"></p>
+                        </div>
+                        <div class="profile-info-field">
+                            <label>Saved Delivery Location</label>
+                            <p id="profileLocationText">Not set</p>
+                            <button type="button" class="text-link-btn" id="profileChangeLocBtn" style="margin-top:6px;">Update Pincode</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: MY ORDERS -->
+                <div id="tab-orders" class="profile-tab-panel" hidden>
+                    <div class="profile-tab-header">
+                        <h1>My Orders</h1>
+                        <a href="index.html" class="primary-btn" style="text-decoration:none;">Shop More</a>
+                    </div>
+                    <div class="orders-stack" id="profileOrdersList"></div>
+                </div>
+
+                <!-- TAB 3: MY CART -->
+                <div id="tab-cart" class="profile-tab-panel" hidden>
+                    <div class="profile-tab-header">
+                        <h1>My Cart Summary</h1>
+                        <a href="cart.html" class="accent-btn" style="text-decoration:none;">Open Full Cart Page &rarr;</a>
+                    </div>
+                    <div id="profileCartSummary"></div>
+                </div>
+
+                <!-- TAB 4: MY WISHLIST -->
+                <div id="tab-wishlist" class="profile-tab-panel" hidden>
+                    <div class="profile-tab-header">
+                        <h1>My Saved Wishlist</h1>
+                        <a href="category.html?cat=all" class="secondary-btn" style="text-decoration:none;">Explore Store</a>
+                    </div>
+                    <div class="profile-wishlist-grid" id="profileWishlistGrid"></div>
+                </div>
+
+            </section>
+        </div>
+    </main>
+
+    <div id="sharedFooterMount"></div>
+
+    <script src="js/products-data.js?v=3"></script>
+    <script src="js/store.js?v=2"></script>
+    <script src="js/layout.js?v=3"></script>
+    <script src="js/profile.js?v=1"></script>
+</body>
+
+</html>

@@ -643,7 +643,7 @@
         });
 
         loginBtn.addEventListener("click", () => {
-            if (currentUser) openOverlay("loginModal");
+            if (currentUser) window.location.href = "profile.html";
             else window.location.href = Store.LOGIN_PAGE_URL;
         });
 
@@ -675,6 +675,8 @@
             if (action === "wishlist") {
                 renderWishlistDrawer();
                 openOverlay("wishlistDrawer");
+            } else if (action === "orders" && currentUser) {
+                window.location.href = "profile.html?tab=orders";
             } else {
                 openInfoModal(action);
             }
@@ -860,7 +862,7 @@
                 e.preventDefault();
                 const act = a.dataset.footerAction;
                 if (act === "login") {
-                    if (currentUser) openOverlay("loginModal");
+                    if (currentUser) window.location.href = "profile.html";
                     else window.location.href = Store.LOGIN_PAGE_URL;
                 } else if (act === "cart") {
                     window.location.href = "cart.html";

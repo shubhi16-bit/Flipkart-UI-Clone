@@ -1,88 +1,147 @@
-// Predefined list of valid accounts (kept in JS memory, NOT stored in localStorage)
-const users = [
-    { username: "admin", password: "admin123" },
-    { username: "student", password: "student123" },
-    { username: "user", password: "user123" }
+"use strict";
+
+/* =========================================================
+   DEMO AUTHENTICATION CONTROLLER (login.js)
+   Frontend demonstration only — NOT real production auth.
+   Supports predefined demo accounts (admin/student/user)
+   AND any valid email + 6-character password, Remember Me,
+   show/hide password toggle, and return URL redirect.
+========================================================= */
+
+const DEMO_USERS = [
+    { username: "admin", email: "admin@flipkart-demo.local", name: "Admin", password: "admin123" },
+    { username: "student", email: "student@flipkart-demo.local", name: "Student", password: "student123" },
+    { username: "user", email: "user@flipkart-demo.local", name: "User", password: "user123" }
 ];
 
-// Only this key is stored in localStorage, and only after a successful login
 const LOGGED_IN_USER_KEY = "loggedInUser";
+const USER_META_KEY = "flipkart_clone_user_meta";
+const REMEMBERED_USER_KEY = "flipkart_clone_remembered_user";
 
 document.addEventListener("DOMContentLoaded", function () {
-    // Clean up any old credential keys left in localStorage from earlier versions
-    localStorage.removeItem("users");
-    localStorage.removeItem("loginUsers");
-    localStorage.removeItem("rememberedEmail");
-
-    // Select HTML elements
     const loginForm = document.getElementById("loginForm");
     const usernameInput = document.getElementById("username");
     const passwordInput = document.getElementById("password");
+    const rememberMeCheckbox = document.getElementById("rememberMe");
     const togglePasswordBtn = document.getElementById("togglePassword");
     const forgotPasswordLink = document.getElementById("forgotPassword");
+    const fillDemoBtn = document.getElementById("fillDemoBtn");
     const messageBox = document.getElementById("message");
 
-    // Helper function to display validation, error, or info messages
+    // Restore remembered username/email (never password)
+    try {
+        const remembered = localStorage.getItem(REMEMBERED_USER_KEY);
+        if (remembered) {
+            usernameInput.value = remembered;
+            rememberMeCheckbox.checked = true;
+        }
+    } catch (err) {
+        // Ignore storage errors
+    }
+
     function showMessage(text, type) {
         messageBox.textContent = text;
         messageBox.className = "message " + type;
     }
 
-    // Toggle show/hide password with the eye icon button
-    togglePasswordBtn.addEventListener("click", function () {
-        const isPasswordHidden = passwordInput.type === "password";
-
-        if (isPasswordHidden) {
-            passwordInput.type = "text";
-            togglePasswordBtn.classList.add("showing");
-            togglePasswordBtn.setAttribute("aria-label", "Hide password");
-            togglePasswordBtn.setAttribute("title", "Hide password");
-        } else {
-            passwordInput.type = "password";
-            togglePasswordBtn.classList.remove("showing");
-            togglePasswordBtn.setAttribute("aria-label", "Show password");
-            togglePasswordBtn.setAttribute("title", "Show password");
+    function getSafeReturnUrl() {
+        const params = new URLSearchParams(window.location.search);
+        const ret = params.get("return");
+        if (ret && /^[a-zA-Z0-9._-]+\.html(\?.*)?$/.test(ret)) {
+            return ret;
         }
+        return "index.html";
+    }
+
+    // Show / Hide password toggle
+    togglePasswordBtn.addEventListener("click", function () {
+        const isHidden = passwordInput.type === "password";
+        passwordInput.type = isHidden ? "text" : "password";
+        togglePasswordBtn.classList.toggle("showing", isHidden);
+        togglePasswordBtn.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
+        togglePasswordBtn.setAttribute("title", isHidden ? "Hide password" : "Show password");
     });
 
-    // Show a helpful demo hint when "Forgot Password?" is clicked
+    // Forgot Password hint
     forgotPasswordLink.addEventListener("click", function (event) {
         event.preventDefault();
-        showMessage("Demo account: admin / admin123", "info");
+        showMessage("Demo accounts: admin / admin123, student / student123, or sign in with any valid email & 6+ char password.", "info");
     });
 
-    // Handle LOGIN form submission
+    // Quick fill demo account button
+    if (fillDemoBtn) {
+        fillDemoBtn.addEventListener("click", function () {
+            usernameInput.value = "admin";
+            passwordInput.value = "admin123";
+            showMessage("Filled demo credentials (admin / admin123). Click LOGIN to continue.", "info");
+        });
+    }
+
+    // Handle LOGIN submit
     loginForm.addEventListener("submit", function (event) {
-        // Prevent the default page reload
         event.preventDefault();
 
-        // Read the entered values
-        const enteredUsername = usernameInput.value.trim();
+        const enteredIdentifier = usernameInput.value.trim();
         const enteredPassword = passwordInput.value;
 
-        // Validate that neither field is empty
-        if (enteredUsername === "" || enteredPassword.trim() === "") {
-            showMessage("Please enter both Username and Password.", "error");
+        if (!enteredIdentifier || !enteredPassword.trim()) {
+            showMessage("Please enter both Email/Username and Password.", "error");
             return;
         }
 
-        // Compare entered username and password directly against the users array
-        const matchedUser = users.find(function (user) {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        // 1. Check predefined demo accounts first (by username or email)
+        const matchedDemo = DEMO_USERS.find(function (u) {
             return (
-                user.username === enteredUsername &&
-                user.password === enteredPassword
+                (u.username.toLowerCase() === enteredIdentifier.toLowerCase() ||
+                    u.email.toLowerCase() === enteredIdentifier.toLowerCase()) &&
+                u.password === enteredPassword
             );
         });
 
-        // Allow access only if both username and password match
-        if (matchedUser) {
-            // Save only the logged-in username in localStorage
-            localStorage.setItem(LOGGED_IN_USER_KEY, matchedUser.username);
+        let sessionMeta = null;
 
-            // Redirect to the Flipkart home page inside this same project folder
-            window.location.href = "index.html";
+        if (matchedDemo) {
+            sessionMeta = {
+                username: matchedDemo.username,
+                name: matchedDemo.name,
+                email: matchedDemo.email
+            };
+        } else if (emailRegex.test(enteredIdentifier)) {
+            if (enteredPassword.length < 6) {
+                showMessage("Password must be at least 6 characters long.", "error");
+                return;
+            }
+            const baseName = enteredIdentifier.split("@")[0].replace(/[^a-zA-Z0-9 ]/g, " ").trim() || "Shopper";
+            sessionMeta = {
+                username: enteredIdentifier,
+                name: baseName.charAt(0).toUpperCase() + baseName.slice(1),
+                email: enteredIdentifier
+            };
         } else {
-            showMessage("Invalid Username or Password. Please try again.", "error");
+            showMessage("Invalid Username or Password. Try admin / admin123, student / student123, or a valid email address.", "error");
+            return;
         }
+
+        // Persist Remember Me preference (username/email only)
+        try {
+            if (rememberMeCheckbox.checked) {
+                localStorage.setItem(REMEMBERED_USER_KEY, enteredIdentifier);
+            } else {
+                localStorage.removeItem(REMEMBERED_USER_KEY);
+            }
+
+            localStorage.setItem(LOGGED_IN_USER_KEY, sessionMeta.username);
+            localStorage.setItem(USER_META_KEY, JSON.stringify(sessionMeta));
+        } catch (err) {
+            // Ignore storage errors
+        }
+
+        showMessage(`Welcome back, ${sessionMeta.name}! Redirecting...`, "success");
+        const target = getSafeReturnUrl();
+        setTimeout(function () {
+            window.location.href = target;
+        }, 350);
     });
 });
