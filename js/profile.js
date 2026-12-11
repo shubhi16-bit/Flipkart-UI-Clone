@@ -213,6 +213,24 @@
         });
 
         dom.wishlistGrid.addEventListener("click", (e) => {
+            const incBtn = e.target.closest("[data-card-qty-inc]");
+            if (incBtn) {
+                e.stopPropagation();
+                Store.updateCartQuantity(incBtn.dataset.cardQtyInc, 1);
+                if (shell) shell.syncBadges(true, false);
+                renderCartPreview();
+                renderWishlistSection();
+                return;
+            }
+            const decBtn = e.target.closest("[data-card-qty-dec]");
+            if (decBtn) {
+                e.stopPropagation();
+                Store.updateCartQuantity(decBtn.dataset.cardQtyDec, -1);
+                if (shell) shell.syncBadges(false, false);
+                renderCartPreview();
+                renderWishlistSection();
+                return;
+            }
             const addBtn = e.target.closest("[data-add-cart-id]");
             if (addBtn) {
                 e.stopPropagation();

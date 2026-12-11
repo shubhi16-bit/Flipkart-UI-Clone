@@ -917,6 +917,20 @@
         if (!containerEl) return;
 
         containerEl.addEventListener("click", (e) => {
+            const incBtn = e.target.closest("[data-card-qty-inc]");
+            if (incBtn) {
+                e.stopPropagation();
+                handleCartQtyChange(incBtn.dataset.cardQtyInc, 1);
+                return;
+            }
+
+            const decBtn = e.target.closest("[data-card-qty-dec]");
+            if (decBtn) {
+                e.stopPropagation();
+                handleCartQtyChange(decBtn.dataset.cardQtyDec, -1);
+                return;
+            }
+
             const addBtn = e.target.closest("[data-add-cart-id]");
             if (addBtn) {
                 e.stopPropagation();

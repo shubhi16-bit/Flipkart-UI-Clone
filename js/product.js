@@ -33,6 +33,7 @@
 
         addToCartBtn: document.getElementById("pdpAddToCartBtn"),
         buyNowBtn: document.getElementById("pdpBuyNowBtn"),
+        buyNowPrice: document.getElementById("pdpBuyNowPrice"),
 
         brandLink: document.getElementById("pdpBrandLink"),
         title: document.getElementById("pdpTitle"),
@@ -119,6 +120,9 @@
 
         dom.qtyValue.textContent = selectedQty;
         dom.qtyDec.disabled = selectedQty <= 1;
+        if (dom.buyNowPrice) {
+            dom.buyNowPrice.textContent = `at ${Store.formatINR(totalPrice)}`;
+        }
         renderDeliveryInfo(Store.getLocation());
     }
 
@@ -158,9 +162,9 @@
     function syncCartButtonText() {
         const entry = Store.getCartItem(product.id, selectedVariant);
         if (entry) {
-            dom.addToCartBtn.textContent = `ADD TO CART (IN CART: ${entry.qty})`;
+            dom.addToCartBtn.textContent = `Add to cart (${entry.qty})`;
         } else {
-            dom.addToCartBtn.textContent = "ADD TO CART";
+            dom.addToCartBtn.textContent = "Add to cart";
         }
     }
 
@@ -590,6 +594,22 @@
 
         // Related products rail delegation
         dom.relatedRail.addEventListener("click", (e) => {
+            const incBtn = e.target.closest("[data-card-qty-inc]");
+            if (incBtn) {
+                e.stopPropagation();
+                Store.updateCartQuantity(incBtn.dataset.cardQtyInc, 1);
+                shell.syncBadges(true, false);
+                renderRelatedProducts();
+                return;
+            }
+            const decBtn = e.target.closest("[data-card-qty-dec]");
+            if (decBtn) {
+                e.stopPropagation();
+                Store.updateCartQuantity(decBtn.dataset.cardQtyDec, -1);
+                shell.syncBadges(false, false);
+                renderRelatedProducts();
+                return;
+            }
             const addBtn = e.target.closest("[data-add-cart-id]");
             if (addBtn) {
                 e.stopPropagation();

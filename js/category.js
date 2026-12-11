@@ -393,8 +393,26 @@
             dom.mobileFilterToggle.textContent = open ? "Hide Filters" : "Filters";
         });
 
-        // Product card interactions (Add to Cart / Wishlist stopPropagation; card opens product.html)
+        // Product card interactions (Add to Cart / Qty Stepper / Wishlist stopPropagation; card opens product.html)
         dom.grid.addEventListener("click", (e) => {
+            const incBtn = e.target.closest("[data-card-qty-inc]");
+            if (incBtn) {
+                e.stopPropagation();
+                Store.updateCartQuantity(incBtn.dataset.cardQtyInc, 1);
+                shell.syncBadges(true, false);
+                renderListing();
+                return;
+            }
+
+            const decBtn = e.target.closest("[data-card-qty-dec]");
+            if (decBtn) {
+                e.stopPropagation();
+                Store.updateCartQuantity(decBtn.dataset.cardQtyDec, -1);
+                shell.syncBadges(false, false);
+                renderListing();
+                return;
+            }
+
             const addBtn = e.target.closest("[data-add-cart-id]");
             if (addBtn) {
                 e.stopPropagation();

@@ -512,13 +512,19 @@
                 </div>
 
                 <div class="product-card-actions">
-                    <button
-                        type="button"
-                        class="add-to-cart-btn${cartQty > 0 ? " in-cart" : ""}"
-                        data-add-cart-id="${escapeHtml(product.id)}"
-                    >
-                        ${cartQty > 0 ? `In Cart (${cartQty}) + Add` : "Add to Cart"}
-                    </button>
+                    ${
+                        cartQty > 0
+                            ? `<div class="card-qty-stepper" role="group" aria-label="Adjust quantity in cart">
+                                   <button type="button" class="card-qty-btn" data-card-qty-dec="${escapeHtml(product.id)}" aria-label="Decrease quantity">&minus;</button>
+                                   <span class="card-qty-num">${cartQty}</span>
+                                   <button type="button" class="card-qty-btn" data-card-qty-inc="${escapeHtml(product.id)}" aria-label="Increase quantity">+</button>
+                               </div>`
+                            : `<button
+                                   type="button"
+                                   class="add-to-cart-btn"
+                                   data-add-cart-id="${escapeHtml(product.id)}"
+                               >Add to Cart</button>`
+                    }
                 </div>
             </article>
         `;
