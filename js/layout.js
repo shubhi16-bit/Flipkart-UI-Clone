@@ -292,15 +292,26 @@
         if (headerMount) headerMount.innerHTML = buildHeaderHTML();
         if (footerMount) footerMount.innerHTML = buildFooterAndOverlaysHTML();
 
+        const isTravelPage = Boolean(options.isTravelPage);
         const activeCategory = options.activeCategory || "";
         const categoryNavbar = document.getElementById("categoryNavbar");
-        Store.renderCategoryNavbar(categoryNavbar, activeCategory);
-        Store.initScrollShrinkNavbar();
+        const travelBtnEl = document.getElementById("travelBtn");
 
-        if (activeCategory) {
-            const activeBtn = categoryNavbar.querySelector(`.category[data-category="${activeCategory}"]`);
-            if (activeBtn) {
-                activeBtn.scrollIntoView({ behavior: "auto", inline: "center", block: "nearest" });
+        if (isTravelPage) {
+            if (categoryNavbar) categoryNavbar.hidden = true;
+            if (travelBtnEl) {
+                travelBtnEl.classList.add("active");
+                travelBtnEl.setAttribute("aria-current", "page");
+            }
+        } else {
+            Store.renderCategoryNavbar(categoryNavbar, activeCategory);
+            Store.initScrollShrinkNavbar();
+
+            if (activeCategory) {
+                const activeBtn = categoryNavbar.querySelector(`.category[data-category="${activeCategory}"]`);
+                if (activeBtn) {
+                    activeBtn.scrollIntoView({ behavior: "auto", inline: "center", block: "nearest" });
+                }
             }
         }
 
@@ -806,14 +817,11 @@
         });
 
         document.getElementById("travelBtn").addEventListener("click", () => {
-            const dInput = document.getElementById("travelDate");
-            if (!dInput.value) {
-                const tomorrow = new Date();
-                tomorrow.setDate(tomorrow.getDate() + 1);
-                dInput.value = tomorrow.toISOString().split("T")[0];
+            if (isTravelPage) {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            } else {
+                window.location.href = "travel.html";
             }
-            document.getElementById("travelResults").hidden = true;
-            openOverlay("travelModal");
         });
 
         document.getElementById("travelForm").addEventListener("submit", (e) => {

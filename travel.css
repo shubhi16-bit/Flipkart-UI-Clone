@@ -1,0 +1,203 @@
+/* =========================================================
+   FLIPKART TRAVEL — FLIGHT BOOKING STYLESHEET (travel.css)
+   Clean white & light-blue MakeMyTrip-inspired visual theme
+   integrated cleanly with the existing Flipkart storefront.
+========================================================= */
+
+.travel-page-body {
+    background: #f0f6ff;
+    color: #172337;
+}
+
+/* Active state on reused Flipkart header Travel button */
+.travel-btn.active {
+    background: #2874f0;
+    border-color: #1e5fd0;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(40, 116, 240, 0.28);
+}
+
+.travel-btn.active:hover {
+    background: #1c62d6;
+    border-color: #1a58c2;
+    color: #ffffff;
+}
+
+.travel-btn.active .travel-icon {
+    color: #ffe500;
+}
+
+/* Container */
+.travel-container {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* Sub-navigation bar */
+.travel-subnav {
+    background: #ffffff;
+    border-bottom: 1px solid #dde8f8;
+    box-shadow: 0 2px 10px rgba(23, 35, 55, 0.04);
+}
+
+.travel-subnav-inner {
+    min-height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.travel-subnav-tabs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.travel-tab-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border: none;
+    border-bottom: 3px solid transparent;
+    background: transparent;
+    color: #475569;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.travel-tab-btn:hover {
+    color: #2874f0;
+    background: #f5f9ff;
+}
+
+.travel-tab-btn.active {
+    color: #2874f0;
+    border-bottom-color: #2874f0;
+}
+
+.travel-tab-icon {
+    font-size: 16px;
+    line-height: 1;
+}
+
+.travel-bookings-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: #e6f0ff;
+    color: #1d4ed8;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.back-to-shop-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: #f0f6ff;
+    border: 1px solid #cfe0fc;
+    color: #1d4ed8;
+    font-size: 13.5px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.18s ease, transform 0.15s ease;
+}
+
+.back-to-shop-link:hover {
+    background: #dbeafe;
+    transform: translateY(-1px);
+}
+
+/* Hero Banner */
+.travel-main {
+    min-height: 62vh;
+    padding-bottom: 48px;
+}
+
+.travel-hero-banner {
+    background: linear-gradient(135deg, #0b3b91 0%, #1d64e0 55%, #3b82f6 100%);
+    color: #ffffff;
+    padding: 36px 0 56px;
+}
+
+.travel-hero-content {
+    max-width: 720px;
+}
+
+.travel-hero-badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    margin-bottom: 12px;
+}
+
+.travel-hero-content h1 {
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 10px;
+}
+
+.travel-hero-content p {
+    font-size: 15px;
+    color: #dbeafe;
+    line-height: 1.55;
+}
+
+.travel-stage {
+    margin-top: -28px;
+}
+
+.travel-init-card {
+    background: #ffffff;
+    border: 1px solid #dbe7f8;
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 12px 32px rgba(15, 39, 86, 0.08);
+}
+
+.travel-init-card h2 {
+    font-size: 20px;
+    margin-bottom: 8px;
+    color: #172337;
+}
+
+.travel-init-card p {
+    color: #475569;
+    font-size: 14.5px;
+    margin-bottom: 18px;
+}
+
+.travel-init-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+    .travel-container {
+        padding: 0 14px;
+    }
+
+    .travel-hero-content h1 {
+        font-size: 24px;
+    }
+}

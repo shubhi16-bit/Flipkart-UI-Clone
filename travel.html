@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flipkart Travel — Flight Booking</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffe500'/%3E%3Ctext x='16' y='24' text-anchor='middle' font-family='Arial,sans-serif' font-size='22' font-weight='900' font-style='italic' fill='%232874f0'%3Ef%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css?v=4">
+    <link rel="stylesheet" href="pages.css?v=7">
+    <link rel="stylesheet" href="travel.css?v=1">
+</head>
+
+<body class="travel-page-body">
+
+    <!-- Reused Flipkart Top Bar & Header -->
+    <div id="sharedHeaderMount"></div>
+
+    <!-- Travel Portal Sub-Header -->
+    <nav class="travel-subnav" aria-label="Travel navigation">
+        <div class="travel-container travel-subnav-inner">
+            <div class="travel-subnav-tabs">
+                <button type="button" class="travel-tab-btn active" id="tabFlightsBtn" data-travel-view="search">
+                    <span class="travel-tab-icon" aria-hidden="true">&#9992;</span>
+                    <span>Flights</span>
+                </button>
+                <button type="button" class="travel-tab-btn" id="tabMyBookingsBtn" data-travel-view="bookings">
+                    <span>My Bookings</span>
+                    <span class="travel-bookings-pill" id="myBookingsCountBadge">0</span>
+                </button>
+            </div>
+
+            <a href="index.html" class="back-to-shop-link" id="backToShoppingLink">&larr; Back to Flipkart Shopping</a>
+        </div>
+    </nav>
+
+    <main class="travel-main">
+        <section class="travel-hero-banner" aria-label="Flipkart Travel Flights">
+            <div class="travel-container">
+                <div class="travel-hero-content">
+                    <span class="travel-hero-badge">Flipkart Travel &bull; Demo Flight Booking</span>
+                    <h1>Book Domestic Flights Across India</h1>
+                    <p>Compare demo fares, explore schedules across major Indian cities, and experience end-to-end flight booking right inside Flipkart.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="travel-container travel-stage" id="travelStage">
+            <div class="travel-init-card">
+                <h2>Flight Booking Portal Connected</h2>
+                <p>Navigation from the Flipkart Travel header button is live. The full flight search card, live filters, passenger checkout, and booking history will be built step-by-step in Phases 2&ndash;6.</p>
+                <div class="travel-init-actions">
+                    <a href="index.html" class="primary-btn" style="text-decoration:none;">&larr; Return to Shopping Homepage</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Reused Flipkart Footer & Modals -->
+    <div id="sharedFooterMount"></div>
+
+    <script src="js/products-data.js?v=3"></script>
+    <script src="js/store.js?v=6"></script>
+    <script src="js/layout.js?v=7"></script>
+    <script src="travel.js?v=1"></script>
+</body>
+
+</html>

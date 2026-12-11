@@ -970,15 +970,9 @@
     function initEventListeners() {
         dom.flipkartHomeBtn.addEventListener("click", () => resetAllFilters(true));
 
-        // Travel modal
+        // Travel button -> open dedicated Flight Booking page (travel.html)
         dom.travelBtn.addEventListener("click", () => {
-            if (!dom.travelDate.value) {
-                const tomorrow = new Date();
-                tomorrow.setDate(tomorrow.getDate() + 1);
-                dom.travelDate.value = tomorrow.toISOString().split("T")[0];
-            }
-            dom.travelResults.hidden = true;
-            openOverlay("travelModal");
+            window.location.href = "travel.html";
         });
 
         dom.travelForm.addEventListener("submit", handleTravelSubmit);
