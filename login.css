@@ -41,7 +41,7 @@ body {
     align-items: center;
     gap: 9px;
     padding: 8px 18px;
-    border-radius: 12px;
+    border-radius: 5px;
     background: #ffe500;
     color: #212121;
     text-decoration: none;
@@ -87,7 +87,7 @@ body {
 .login-card {
     width: min(860px, 100%);
     background: #ffffff;
-    border-radius: 18px;
+    border-radius: 6px;
     overflow: hidden;
     border: 1px solid #e2e8f0;
     box-shadow: 0 16px 42px rgba(15, 23, 42, 0.1);
@@ -182,7 +182,7 @@ body {
     padding: 0 12px;
     height: 46px;
     border: 1.5px solid #cbd5e1;
-    border-radius: 10px;
+    border-radius: 5px;
     background: #ffffff;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -290,7 +290,7 @@ body {
 .message {
     display: none;
     padding: 10px 13px;
-    border-radius: 9px;
+    border-radius: 4px;
     font-size: 13.5px;
     font-weight: 600;
     line-height: 1.4;
@@ -321,7 +321,7 @@ body {
     width: 100%;
     padding: 14px 18px;
     border: none;
-    border-radius: 10px;
+    border-radius: 5px;
     background: #fb641b;
     color: #ffffff;
     font-size: 15px;
