@@ -1,0 +1,568 @@
+"use strict";
+
+/* =========================================================
+   SHARED E-COMMERCE STORE & UTILITIES (FlipkartStore)
+   Reused across Homepage, Category, Product, Cart, Checkout,
+   Login, and Profile pages with unified localStorage state.
+========================================================= */
+
+(function () {
+    const STORAGE_KEYS = {
+        cart: "flipkart_clone_cart",
+        wishlist: "flipkart_clone_wishlist",
+        user: "loggedInUser",
+        userMeta: "flipkart_clone_user_meta",
+        location: "flipkart_clone_location",
+        orders: "flipkart_clone_orders",
+        notifPrefs: "flipkart_clone_notif_prefs",
+        reviews: "flipkart_clone_reviews",
+        helpfulVotes: "flipkart_clone_helpful_votes",
+        buyNow: "flipkart_clone_buy_now"
+    };
+
+    const LOGIN_PAGE_URL = "login.html";
+
+    function readStorage(key, fallback) {
+        try {
+            const raw = localStorage.getItem(key);
+            return raw ? JSON.parse(raw) : fallback;
+        } catch (err) {
+            return fallback;
+        }
+    }
+
+    function writeStorage(key, value) {
+        try {
+            localStorage.setItem(key, JSON.stringify(value));
+        } catch (err) {
+            // Gracefully ignore storage quota / private-mode restrictions
+        }
+    }
+
+    function escapeHtml(text) {
+        const div = document.createElement("div");
+        div.textContent = text == null ? "" : String(text);
+        return div.innerHTML;
+    }
+
+    function formatINR(amount) {
+        return "₹" + Number(amount || 0).toLocaleString("en-IN");
+    }
+
+    function getDiscountPercent(price, mrp) {
+        if (!mrp || mrp <= price) return 0;
+        return Math.round(((mrp - price) / mrp) * 100);
+    }
+
+    function getProducts() {
+        return window.STORE_PRODUCTS || [];
+    }
+
+    function getCategories() {
+        return window.STORE_CATEGORIES || [];
+    }
+
+    function getCategoryById(catId) {
+        return getCategories().find((c) => c.id === catId) || null;
+    }
+
+    function getProductById(productId) {
+        return getProducts().find((p) => p.id === productId) || null;
+    }
+
+    function getDefaultVariant(product) {
+        if (!product || !product.variants || !Array.isArray(product.variants.options) || product.variants.options.length === 0) {
+            return "";
+        }
+        return product.variants.options[0];
+    }
+
+    function matchesCategory(product, catId) {
+        if (!catId || catId === "all") return true;
+        return (
+            product.category === catId ||
+            (Array.isArray(product.extraCategories) && product.extraCategories.includes(catId))
+        );
+    }
+
+    function matchesSearch(product, rawQuery) {
+        const query = (rawQuery || "").trim().toLowerCase();
+        if (!query) return true;
+        const catObj = getCategoryById(product.category);
+        const haystack = [
+            product.name,
+            product.brand,
+            product.category,
+            catObj ? catObj.name : "",
+            product.description,
+            ...(product.extraCategories || []),
+            ...(product.keywords || [])
+        ]
+            .join(" ")
+            .toLowerCase();
+        return haystack.includes(query);
+    }
+
+    /* ================= USER AUTH (DEMO) ================= */
+    function readLoggedInUser() {
+        try {
+            localStorage.removeItem("flipkart_clone_user");
+            const username = localStorage.getItem(STORAGE_KEYS.user);
+            if (!username || !username.trim()) return null;
+            const clean = username.trim();
+            const meta = readStorage(STORAGE_KEYS.userMeta, null);
+            const displayName =
+                (meta && meta.username === clean && meta.name) ||
+                clean.charAt(0).toUpperCase() + clean.slice(1);
+            const email =
+                (meta && meta.username === clean && meta.email) ||
+                (clean.includes("@") ? clean : `${clean}@flipkart-demo.local`);
+            return {
+                name: displayName,
+                username: clean,
+                email,
+                identifier: clean.includes("@") ? clean : `Signed in as @${clean}`
+            };
+        } catch (err) {
+            return null;
+        }
+    }
+
+    function logoutUser() {
+        try {
+            localStorage.removeItem(STORAGE_KEYS.user);
+            localStorage.removeItem(STORAGE_KEYS.userMeta);
+        } catch (err) {
+            // Ignore
+        }
+    }
+
+    /* ================= CART (LOCALSTORAGE) ================= */
+    function getCart() {
+        const raw = readStorage(STORAGE_KEYS.cart, []);
+        if (!Array.isArray(raw)) return [];
+        return raw
+            .filter((item) => item && item.id && getProductById(item.id))
+            .map((item) => {
+                const product = getProductById(item.id);
+                const qty = Math.max(1, parseInt(item.qty, 10) || 1);
+                return {
+                    id: item.id,
+                    variant: item.variant || getDefaultVariant(product),
+                    qty
+                };
+            });
+    }
+
+    function saveCart(cart) {
+        writeStorage(STORAGE_KEYS.cart, cart);
+    }
+
+    function getCartItem(productId, variant) {
+        const cart = getCart();
+        if (variant !== undefined) {
+            return cart.find((item) => item.id === productId && item.variant === variant) || null;
+        }
+        return cart.find((item) => item.id === productId) || null;
+    }
+
+    function getProductQtyInCart(productId) {
+        return getCart()
+            .filter((item) => item.id === productId)
+            .reduce((sum, item) => sum + item.qty, 0);
+    }
+
+    function getTotalCartCount() {
+        return getCart().reduce((sum, item) => sum + item.qty, 0);
+    }
+
+    function addToCart(productId, qty = 1, variant) {
+        const product = getProductById(productId);
+        if (!product) return null;
+        const safeQty = Math.max(1, parseInt(qty, 10) || 1);
+        const chosenVariant = variant || getDefaultVariant(product);
+        const cart = getCart();
+        const existing = cart.find((item) => item.id === productId && item.variant === chosenVariant);
+        if (existing) {
+            existing.qty += safeQty;
+        } else {
+            cart.push({ id: productId, variant: chosenVariant, qty: safeQty });
+        }
+        saveCart(cart);
+        return cart;
+    }
+
+    function updateCartQuantity(productId, delta, variant) {
+        let cart = getCart();
+        const idx = cart.findIndex((item) =>
+            variant !== undefined
+                ? item.id === productId && item.variant === variant
+                : item.id === productId
+        );
+        if (idx === -1) return cart;
+
+        const nextQty = cart[idx].qty + delta;
+        if (nextQty <= 0) {
+            cart.splice(idx, 1);
+        } else {
+            cart[idx].qty = nextQty;
+        }
+        saveCart(cart);
+        return cart;
+    }
+
+    function setCartQuantity(productId, newQty, variant) {
+        const cart = getCart();
+        const safeQty = Math.max(1, parseInt(newQty, 10) || 1);
+        const target = cart.find((item) =>
+            variant !== undefined
+                ? item.id === productId && item.variant === variant
+                : item.id === productId
+        );
+        if (target) {
+            target.qty = safeQty;
+            saveCart(cart);
+        }
+        return cart;
+    }
+
+    function removeFromCart(productId, variant) {
+        const cart = getCart().filter((item) =>
+            variant !== undefined
+                ? !(item.id === productId && item.variant === variant)
+                : item.id !== productId
+        );
+        saveCart(cart);
+        return cart;
+    }
+
+    function clearCart() {
+        saveCart([]);
+        return [];
+    }
+
+    function calculateCartTotals(items) {
+        let subtotal = 0;
+        let totalMrp = 0;
+        let totalItems = 0;
+
+        items.forEach((entry) => {
+            const product = getProductById(entry.id);
+            if (!product) return;
+            const qty = Math.max(1, parseInt(entry.qty, 10) || 1);
+            subtotal += product.price * qty;
+            totalMrp += product.mrp * qty;
+            totalItems += qty;
+        });
+
+        const savings = Math.max(0, totalMrp - subtotal);
+        const deliveryFee = subtotal === 0 || subtotal >= 499 ? 0 : 40;
+        const grandTotal = subtotal + deliveryFee;
+
+        return { subtotal, totalMrp, savings, deliveryFee, grandTotal, totalItems };
+    }
+
+    /* ================= WISHLIST (LOCALSTORAGE) ================= */
+    function getWishlist() {
+        const raw = readStorage(STORAGE_KEYS.wishlist, []);
+        return Array.isArray(raw) ? raw : [];
+    }
+
+    function isInWishlist(productId) {
+        return getWishlist().includes(productId);
+    }
+
+    function toggleWishlist(productId) {
+        const list = getWishlist();
+        const idx = list.indexOf(productId);
+        let added = false;
+        if (idx >= 0) {
+            list.splice(idx, 1);
+        } else {
+            list.push(productId);
+            added = true;
+        }
+        writeStorage(STORAGE_KEYS.wishlist, list);
+        return { list, added };
+    }
+
+    /* ================= LOCATION, ORDERS & REVIEWS ================= */
+    function getLocation() {
+        return readStorage(STORAGE_KEYS.location, null);
+    }
+
+    function saveLocation(city, pincode) {
+        const loc = { city, pincode };
+        writeStorage(STORAGE_KEYS.location, loc);
+        return loc;
+    }
+
+    function getOrders() {
+        const raw = readStorage(STORAGE_KEYS.orders, []);
+        return Array.isArray(raw) ? raw : [];
+    }
+
+    function saveOrder(order) {
+        const orders = getOrders();
+        orders.unshift(order);
+        writeStorage(STORAGE_KEYS.orders, orders);
+        return orders;
+    }
+
+    function getUserReviewsMap() {
+        return readStorage(STORAGE_KEYS.reviews, {});
+    }
+
+    function getReviewsForProduct(productId) {
+        const product = getProductById(productId);
+        const baseReviews = product && Array.isArray(product.reviews) ? product.reviews : [];
+        const userMap = getUserReviewsMap();
+        const userReviews = Array.isArray(userMap[productId]) ? userMap[productId] : [];
+        return [...userReviews, ...baseReviews];
+    }
+
+    function addReviewForProduct(productId, review) {
+        const userMap = getUserReviewsMap();
+        if (!Array.isArray(userMap[productId])) userMap[productId] = [];
+        const newReview = {
+            id: "ur-" + Date.now(),
+            author: review.author,
+            rating: Math.min(5, Math.max(1, Number(review.rating) || 5)),
+            date: new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }),
+            comment: review.comment,
+            helpful: 0,
+            isUserSubmitted: true
+        };
+        userMap[productId].unshift(newReview);
+        writeStorage(STORAGE_KEYS.reviews, userMap);
+        return newReview;
+    }
+
+    function setBuyNowItem(item) {
+        writeStorage(STORAGE_KEYS.buyNow, item);
+    }
+
+    function getBuyNowItem() {
+        return readStorage(STORAGE_KEYS.buyNow, null);
+    }
+
+    function clearBuyNowItem() {
+        try {
+            localStorage.removeItem(STORAGE_KEYS.buyNow);
+        } catch (err) {
+            // Ignore
+        }
+    }
+
+    /* ================= TOAST & BADGE POP ================= */
+    function showToast(message) {
+        const container = document.getElementById("toastContainer");
+        if (!container) return;
+        const toast = document.createElement("div");
+        toast.className = "toast";
+        toast.textContent = message;
+        container.appendChild(toast);
+
+        requestAnimationFrame(() => {
+            toast.classList.add("show");
+        });
+
+        setTimeout(() => {
+            toast.classList.remove("show");
+            setTimeout(() => toast.remove(), 250);
+        }, 2400);
+    }
+
+    function popBadge(badgeEl) {
+        if (!badgeEl) return;
+        badgeEl.classList.remove("pop");
+        void badgeEl.offsetWidth;
+        badgeEl.classList.add("pop");
+        setTimeout(() => badgeEl.classList.remove("pop"), 220);
+    }
+
+    /* ================= PRESERVED NAVBAR SCROLL MINIMISATION ================= */
+    function initScrollShrinkNavbar() {
+        const categoryNavbar = document.getElementById("categoryNavbar");
+        const stickyNav = document.getElementById("stickyNav");
+        if (!categoryNavbar || !stickyNav) return;
+
+        let isMinimized = false;
+        let ticking = false;
+
+        const SHRINK_ENTER_Y = 95;
+        const SHRINK_EXIT_Y = 45;
+
+        function updateNavbarOnScroll() {
+            const y = window.scrollY || window.pageYOffset;
+
+            if (!isMinimized && y > SHRINK_ENTER_Y) {
+                isMinimized = true;
+                categoryNavbar.classList.add("shrink");
+                stickyNav.classList.add("scrolled");
+            } else if (isMinimized && y < SHRINK_EXIT_Y) {
+                isMinimized = false;
+                categoryNavbar.classList.remove("shrink");
+                stickyNav.classList.remove("scrolled");
+            }
+
+            ticking = false;
+        }
+
+        function scheduleUpdate() {
+            if (!ticking) {
+                window.requestAnimationFrame(updateNavbarOnScroll);
+                ticking = true;
+            }
+        }
+
+        window.addEventListener("scroll", scheduleUpdate, { passive: true });
+        window.addEventListener("resize", scheduleUpdate, { passive: true });
+        updateNavbarOnScroll();
+    }
+
+    /* ================= SHARED CATEGORY NAVBAR RENDERER ================= */
+    function renderCategoryNavbar(containerEl, activeCategoryId = "all") {
+        if (!containerEl) return;
+        containerEl.innerHTML = getCategories()
+            .map((cat) => {
+                const isActive = cat.id === activeCategoryId;
+                return `
+                    <button
+                        type="button"
+                        class="category${isActive ? " active" : ""}"
+                        data-category="${escapeHtml(cat.id)}"
+                        title="${escapeHtml(cat.name)}"
+                    >
+                        <img src="${cat.icon}" alt="${escapeHtml(cat.name)}" class="category-icon">
+                        <p>${escapeHtml(cat.shortName || cat.name)}</p>
+                    </button>
+                `;
+            })
+            .join("");
+    }
+
+    /* ================= SHARED PRODUCT CARD MARKUP ================= */
+    function createProductCardHTML(product, options = {}) {
+        const discount = getDiscountPercent(product.price, product.mrp);
+        const wishlisted = isInWishlist(product.id);
+        const cartQty = getProductQtyInCart(product.id);
+        const isHighlighted = options.highlightedId === product.id;
+        const extraClass = options.compact ? " rail-card" : "";
+
+        return `
+            <article class="product-card${extraClass}${isHighlighted ? " highlighted" : ""}" data-product-id="${escapeHtml(product.id)}" tabindex="0" role="button" aria-label="View details for ${escapeHtml(product.name)}">
+                <div class="product-card-top">
+                    <span class="product-tag">${escapeHtml(product.tag || "Featured")}</span>
+                    <button
+                        type="button"
+                        class="card-wishlist-btn${wishlisted ? " active" : ""}"
+                        data-wishlist-id="${escapeHtml(product.id)}"
+                        aria-label="${wishlisted ? "Remove from wishlist" : "Add to wishlist"}"
+                        aria-pressed="${wishlisted}"
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <img
+                        src="${product.image}"
+                        alt="${escapeHtml(product.name)}"
+                        class="${product.coverMedia ? "cover-media" : ""}"
+                        loading="lazy"
+                    >
+                </div>
+
+                <div class="product-card-body">
+                    <span class="product-brand">${escapeHtml(product.brand)}</span>
+                    <h3 class="product-title">${escapeHtml(product.name)}</h3>
+
+                    <div class="product-rating-row">
+                        <span class="rating-pill">${product.rating.toFixed(1)} &#9733;</span>
+                        <span class="rating-reviews">(${(product.reviewsCount || 0).toLocaleString("en-IN")})</span>
+                    </div>
+
+                    <div class="product-price-row">
+                        <span class="product-price">${formatINR(product.price)}</span>
+                        <span class="product-mrp">${formatINR(product.mrp)}</span>
+                        ${discount > 0 ? `<span class="product-discount">${discount}% off</span>` : ""}
+                    </div>
+                </div>
+
+                <div class="product-card-actions">
+                    <button
+                        type="button"
+                        class="add-to-cart-btn${cartQty > 0 ? " in-cart" : ""}"
+                        data-add-cart-id="${escapeHtml(product.id)}"
+                    >
+                        ${cartQty > 0 ? `In Cart (${cartQty}) + Add` : "Add to Cart"}
+                    </button>
+                </div>
+            </article>
+        `;
+    }
+
+    /* ================= SEARCH SUGGESTIONS HELPER ================= */
+    function getSearchSuggestions(rawQuery, limit = 6) {
+        const query = (rawQuery || "").trim().toLowerCase();
+        if (!query) return { categories: [], products: [] };
+
+        const matchedCategories = getCategories()
+            .filter((c) => c.id !== "all" && (c.name.toLowerCase().includes(query) || c.tagline.toLowerCase().includes(query)))
+            .slice(0, 3);
+
+        const matchedProducts = getProducts()
+            .filter((p) => matchesSearch(p, query))
+            .slice(0, limit);
+
+        return { categories: matchedCategories, products: matchedProducts };
+    }
+
+    window.FlipkartStore = {
+        STORAGE_KEYS,
+        LOGIN_PAGE_URL,
+        readStorage,
+        writeStorage,
+        escapeHtml,
+        formatINR,
+        getDiscountPercent,
+        getProducts,
+        getCategories,
+        getCategoryById,
+        getProductById,
+        getDefaultVariant,
+        matchesCategory,
+        matchesSearch,
+        readLoggedInUser,
+        logoutUser,
+        getCart,
+        saveCart,
+        getCartItem,
+        getProductQtyInCart,
+        getTotalCartCount,
+        addToCart,
+        updateCartQuantity,
+        setCartQuantity,
+        removeFromCart,
+        clearCart,
+        calculateCartTotals,
+        getWishlist,
+        isInWishlist,
+        toggleWishlist,
+        getLocation,
+        saveLocation,
+        getOrders,
+        saveOrder,
+        getReviewsForProduct,
+        addReviewForProduct,
+        setBuyNowItem,
+        getBuyNowItem,
+        clearBuyNowItem,
+        showToast,
+        popBadge,
+        initScrollShrinkNavbar,
+        renderCategoryNavbar,
+        createProductCardHTML,
+        getSearchSuggestions
+    };
+})();

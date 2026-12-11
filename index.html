@@ -8,7 +8,8 @@
     <title>Flipkart — Online Shopping Site</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffe500'/%3E%3Ctext x='16' y='24' text-anchor='middle' font-family='Arial,sans-serif' font-size='22' font-weight='900' font-style='italic' fill='%232874f0'%3Ef%3C/text%3E%3C/svg%3E">
 
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="style.css?v=4">
+    <link rel="stylesheet" href="pages.css?v=1">
 </head>
 
 <body>
@@ -51,25 +52,29 @@
         <!-- SEARCH AND ACCOUNT HEADER -->
         <header class="header">
 
-            <form class="search-bar" id="searchForm" role="search">
+            <div class="search-wrapper" id="searchWrapper">
+                <form class="search-bar" id="searchForm" role="search">
 
-                <button type="submit" class="search-icon-btn" id="searchBtn" aria-label="Search products">
-                    <span class="search-icon">⌕</span>
-                </button>
+                    <button type="submit" class="search-icon-btn" id="searchBtn" aria-label="Search products">
+                        <span class="search-icon">⌕</span>
+                    </button>
 
-                <input
-                    type="text"
-                    id="searchInput"
-                    placeholder="Search for Products, Brands and More"
-                    autocomplete="off"
-                    aria-label="Search for Products, Brands and More"
-                >
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search for Products, Brands and More"
+                        autocomplete="off"
+                        aria-label="Search for Products, Brands and More"
+                    >
 
-                <button type="button" class="search-clear-btn" id="searchClearBtn" aria-label="Clear search" hidden>
-                    &times;
-                </button>
+                    <button type="button" class="search-clear-btn" id="searchClearBtn" aria-label="Clear search" hidden>
+                        &times;
+                    </button>
 
-            </form>
+                </form>
+
+                <div class="search-suggestions" id="searchSuggestions" role="listbox" aria-label="Search suggestions" hidden></div>
+            </div>
 
             <div class="account-options">
 
@@ -182,6 +187,42 @@
 
 
         <!-- ==============================
+             TRUST & VALUE HIGHLIGHTS
+        =============================== -->
+
+        <section class="trust-strip" aria-label="Storefront highlights">
+            <div class="trust-item">
+                <span class="trust-dot" aria-hidden="true">₹</span>
+                <div>
+                    <strong>Free Delivery</strong>
+                    <span>On orders ₹499 and above</span>
+                </div>
+            </div>
+            <div class="trust-item">
+                <span class="trust-dot" aria-hidden="true">&#8635;</span>
+                <div>
+                    <strong>10-Day Easy Returns</strong>
+                    <span>Hassle-free exchanges</span>
+                </div>
+            </div>
+            <div class="trust-item">
+                <span class="trust-dot" aria-hidden="true">&#10003;</span>
+                <div>
+                    <strong>15+ Shopping Categories</strong>
+                    <span>Curated multi-brand catalog</span>
+                </div>
+            </div>
+            <div class="trust-item">
+                <span class="trust-dot" aria-hidden="true">&#9733;</span>
+                <div>
+                    <strong>Top-Rated Deals</strong>
+                    <span>Instant savings &amp; bank offers</span>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ==============================
              PRODUCT SHOWCASE
         =============================== -->
 
@@ -236,6 +277,117 @@
             </div>
 
         </section>
+
+
+        <!-- ==============================
+             HOMEPAGE CURATED SECTIONS
+        =============================== -->
+
+        <div id="homepageSections">
+
+            <!-- BEST SELLERS -->
+            <section class="home-section" aria-label="Best Sellers">
+                <div class="home-section-header">
+                    <div class="home-section-title-wrap">
+                        <h2>Best Sellers</h2>
+                        <span class="home-section-sub">Most loved picks across mobiles, fashion, electronics &amp; more</span>
+                    </div>
+                    <div class="home-section-controls">
+                        <button type="button" class="rail-nav-btn" data-rail-prev="bestSellersRail" aria-label="Scroll Best Sellers left">&lsaquo;</button>
+                        <button type="button" class="rail-nav-btn" data-rail-next="bestSellersRail" aria-label="Scroll Best Sellers right">&rsaquo;</button>
+                        <button type="button" class="section-view-all-btn" data-section-view="bestSellers">View All &rarr;</button>
+                    </div>
+                </div>
+                <div class="product-rail" id="bestSellersRail"></div>
+            </section>
+
+            <!-- TOP DEALS -->
+            <section class="home-section home-section-accent" aria-label="Top Deals">
+                <div class="home-section-header">
+                    <div class="home-section-title-wrap">
+                        <h2>Top Deals of the Day</h2>
+                        <span class="home-section-sub">Biggest price drops &amp; limited-time discounts</span>
+                    </div>
+                    <div class="home-section-controls">
+                        <button type="button" class="rail-nav-btn" data-rail-prev="topDealsRail" aria-label="Scroll Top Deals left">&lsaquo;</button>
+                        <button type="button" class="rail-nav-btn" data-rail-next="topDealsRail" aria-label="Scroll Top Deals right">&rsaquo;</button>
+                        <button type="button" class="section-view-all-btn" data-section-view="topDeals">View All &rarr;</button>
+                    </div>
+                </div>
+                <div class="product-rail" id="topDealsRail"></div>
+            </section>
+
+            <!-- SHOP BY CATEGORY (ALL 15 CATEGORIES) -->
+            <section class="home-section" aria-label="Shop by Category">
+                <div class="home-section-header">
+                    <div class="home-section-title-wrap">
+                        <h2>Shop by Category</h2>
+                        <span class="home-section-sub">Explore all 15 shopping departments</span>
+                    </div>
+                </div>
+                <div class="shop-category-grid" id="shopByCategoryGrid"></div>
+            </section>
+
+            <!-- TRENDING PRODUCTS -->
+            <section class="home-section" aria-label="Trending Products">
+                <div class="home-section-header">
+                    <div class="home-section-title-wrap">
+                        <h2>Trending Products</h2>
+                        <span class="home-section-sub">What shoppers are adding to cart right now</span>
+                    </div>
+                    <div class="home-section-controls">
+                        <button type="button" class="rail-nav-btn" data-rail-prev="trendingRail" aria-label="Scroll Trending left">&lsaquo;</button>
+                        <button type="button" class="rail-nav-btn" data-rail-next="trendingRail" aria-label="Scroll Trending right">&rsaquo;</button>
+                        <button type="button" class="section-view-all-btn" data-section-view="trending">View All &rarr;</button>
+                    </div>
+                </div>
+                <div class="product-rail" id="trendingRail"></div>
+            </section>
+
+            <!-- RECOMMENDED FOR YOU -->
+            <section class="home-section" aria-label="Recommended for You">
+                <div class="home-section-header">
+                    <div class="home-section-title-wrap">
+                        <h2>Recommended for You</h2>
+                        <span class="home-section-sub">Handpicked everyday favorites &amp; top-rated essentials</span>
+                    </div>
+                    <div class="home-section-controls">
+                        <button type="button" class="rail-nav-btn" data-rail-prev="recommendedRail" aria-label="Scroll Recommended left">&lsaquo;</button>
+                        <button type="button" class="rail-nav-btn" data-rail-next="recommendedRail" aria-label="Scroll Recommended right">&rsaquo;</button>
+                        <button type="button" class="section-view-all-btn" data-section-view="recommended">View All &rarr;</button>
+                    </div>
+                </div>
+                <div class="product-rail" id="recommendedRail"></div>
+            </section>
+
+            <!-- FEATURED BRANDS -->
+            <section class="home-section" aria-label="Featured Brands">
+                <div class="home-section-header">
+                    <div class="home-section-title-wrap">
+                        <h2>Featured Brands</h2>
+                        <span class="home-section-sub">Click any brand to browse its products</span>
+                    </div>
+                </div>
+                <div class="brands-grid" id="featuredBrandsGrid"></div>
+            </section>
+
+            <!-- RECENTLY ADDED PRODUCTS -->
+            <section class="home-section" aria-label="Recently Added Products">
+                <div class="home-section-header">
+                    <div class="home-section-title-wrap">
+                        <h2>Recently Added Products</h2>
+                        <span class="home-section-sub">Fresh arrivals across electronics, fashion, home &amp; travel</span>
+                    </div>
+                    <div class="home-section-controls">
+                        <button type="button" class="rail-nav-btn" data-rail-prev="recentlyAddedRail" aria-label="Scroll Recently Added left">&lsaquo;</button>
+                        <button type="button" class="rail-nav-btn" data-rail-next="recentlyAddedRail" aria-label="Scroll Recently Added right">&rsaquo;</button>
+                        <button type="button" class="section-view-all-btn" data-section-view="recentlyAdded">View All &rarr;</button>
+                    </div>
+                </div>
+                <div class="product-rail" id="recentlyAddedRail"></div>
+            </section>
+
+        </div>
 
 
         <!-- ==============================
@@ -302,9 +454,11 @@
 
             <div class="footer-col">
                 <h4>SHOP BY CATEGORY</h4>
-                <a href="#fashion" data-jump-category="fashion">Fashion</a>
-                <a href="#mobiles" data-jump-category="mobiles">Mobiles</a>
                 <a href="#electronics" data-jump-category="electronics">Electronics</a>
+                <a href="#mobiles" data-jump-category="mobiles">Mobiles</a>
+                <a href="#fashion" data-jump-category="fashion">Fashion</a>
+                <a href="#home-furniture" data-jump-category="home-furniture">Home &amp; Furniture</a>
+                <a href="#appliances" data-jump-category="appliances">Appliances</a>
                 <a href="#grocery" data-jump-category="grocery">Grocery</a>
             </div>
 
@@ -561,7 +715,9 @@
     <!-- TOAST NOTIFICATION -->
     <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-    <script src="script.js?v=3"></script>
+    <script src="js/products-data.js?v=1"></script>
+    <script src="js/store.js?v=1"></script>
+    <script src="script.js?v=4"></script>
 
 </body>
 </html>
