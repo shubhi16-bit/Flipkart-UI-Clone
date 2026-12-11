@@ -11,84 +11,18 @@ const STORE_CATEGORIES = [
     { id: "electronics", name: "Electronics", shortName: "Electronics", icon: "images/electronics.png", tagline: "Laptops, tablets & audio" },
     { id: "mobiles", name: "Mobiles", shortName: "Mobiles", icon: "images/mobile.png", tagline: "5G phones & flagships" },
     { id: "fashion", name: "Fashion", shortName: "Fashion", icon: "images/fashion.png", tagline: "Trending styles for all" },
-    {
-        id: "mens-fashion",
-        name: "Men's Fashion",
-        shortName: "Men's",
-        icon: "https://cdn.dummyjson.com/product-images/mens-shirts/blue-&-black-check-shirt/1.webp",
-        tagline: "Shirts, jackets & sneakers"
-    },
-    {
-        id: "womens-fashion",
-        name: "Women's Fashion",
-        shortName: "Women's",
-        icon: "https://cdn.dummyjson.com/product-images/womens-dresses/black-women's-gown/1.webp",
-        tagline: "Dresses, heels & handbags"
-    },
-    {
-        id: "home-furniture",
-        name: "Home & Furniture",
-        shortName: "Home",
-        icon: "https://cdn.dummyjson.com/product-images/furniture/annibale-colombo-sofa/1.webp",
-        tagline: "Sofas, chairs & decor"
-    },
-    {
-        id: "appliances",
-        name: "Appliances",
-        shortName: "Appliances",
-        icon: "https://cdn.dummyjson.com/product-images/kitchen-accessories/microwave-oven/1.webp",
-        tagline: "Microwaves, blenders & stoves"
-    },
-    {
-        id: "beauty",
-        name: "Beauty & Personal Care",
-        shortName: "Beauty",
-        icon: "https://cdn.dummyjson.com/product-images/fragrances/calvin-klein-ck-one/1.webp",
-        tagline: "Fragrances & skincare"
-    },
+    { id: "mens-fashion", name: "Men's Fashion", shortName: "Men's", icon: "images/mens-fashion.png", tagline: "Shirts, jackets & sneakers" },
+    { id: "womens-fashion", name: "Women's Fashion", shortName: "Women's", icon: "images/womens-fashion.png", tagline: "Dresses, heels & handbags" },
+    { id: "home-furniture", name: "Home & Furniture", shortName: "Home", icon: "images/home-furniture.png", tagline: "Sofas, chairs & decor" },
+    { id: "appliances", name: "Appliances", shortName: "Appliances", icon: "images/appliances.png", tagline: "Microwaves, blenders & stoves" },
+    { id: "beauty", name: "Beauty & Personal Care", shortName: "Beauty", icon: "images/beauty.png", tagline: "Fragrances & skincare" },
     { id: "grocery", name: "Grocery", shortName: "Grocery", icon: "images/grocery.png", tagline: "Dry fruits, coffee & honey" },
-    {
-        id: "sports",
-        name: "Sports & Fitness",
-        shortName: "Sports",
-        icon: "https://cdn.dummyjson.com/product-images/sports-accessories/cricket-helmet/1.webp",
-        tagline: "Cricket, training & gear"
-    },
-    {
-        id: "toys-baby",
-        name: "Toys & Baby Products",
-        shortName: "Toys & Baby",
-        icon: "images/toy-car.jpg",
-        tagline: "RC cars & kids favorites"
-    },
-    {
-        id: "books",
-        name: "Books",
-        shortName: "Books",
-        icon: "https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg",
-        tagline: "Bestsellers & tech guides"
-    },
-    {
-        id: "automotive",
-        name: "Automotive",
-        shortName: "Automotive",
-        icon: "https://cdn.dummyjson.com/product-images/motorcycle/kawasaki-z800/1.webp",
-        tagline: "Motorcycles & scooters"
-    },
-    {
-        id: "accessories",
-        name: "Accessories",
-        shortName: "Accessories",
-        icon: "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-watch-series-4-gold/1.webp",
-        tagline: "Watches & sunglasses"
-    },
-    {
-        id: "travel-luggage",
-        name: "Travel & Luggage",
-        shortName: "Travel",
-        icon: "https://cdn.dummyjson.com/product-images/womens-bags/white-faux-leather-backpack/1.webp",
-        tagline: "Backpacks & power gear"
-    }
+    { id: "sports", name: "Sports & Fitness", shortName: "Sports", icon: "images/sports.png", tagline: "Cricket, training & gear" },
+    { id: "toys-baby", name: "Toys & Baby Products", shortName: "Toys & Baby", icon: "images/toys-baby.png", tagline: "RC cars & kids favorites" },
+    { id: "books", name: "Books", shortName: "Books", icon: "images/books.png", tagline: "Bestsellers & tech guides" },
+    { id: "automotive", name: "Automotive", shortName: "Automotive", icon: "images/automotive.png", tagline: "Motorcycles & scooters" },
+    { id: "accessories", name: "Accessories", shortName: "Accessories", icon: "images/accessories.png", tagline: "Watches & sunglasses" },
+    { id: "travel-luggage", name: "Travel & Luggage", shortName: "Travel", icon: "images/travel-luggage.png", tagline: "Backpacks & power gear" }
 ];
 
 const FEATURED_BRANDS = [

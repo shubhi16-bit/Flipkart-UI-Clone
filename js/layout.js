@@ -681,8 +681,7 @@
         });
 
         document.getElementById("cartBtn").addEventListener("click", () => {
-            renderCartDrawer();
-            openOverlay("cartDrawer");
+            window.location.href = "cart.html";
         });
 
         document.getElementById("wishlistBtn").addEventListener("click", () => {
@@ -864,8 +863,7 @@
                     if (currentUser) openOverlay("loginModal");
                     else window.location.href = Store.LOGIN_PAGE_URL;
                 } else if (act === "cart") {
-                    renderCartDrawer();
-                    openOverlay("cartDrawer");
+                    window.location.href = "cart.html";
                 } else if (act === "wishlist") {
                     renderWishlistDrawer();
                     openOverlay("wishlistDrawer");

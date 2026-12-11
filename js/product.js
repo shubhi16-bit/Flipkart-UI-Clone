@@ -91,12 +91,35 @@
 
     function renderDeliveryInfo(loc) {
         if (!product) return;
-        const freeShip = product.price >= 499;
+        const lineSubtotal = product.price * selectedQty;
+        const freeShip = lineSubtotal >= 499;
         const target = loc ? `${loc.city} (${loc.pincode})` : "your pincode";
         const eta = new Date();
         eta.setDate(eta.getDate() + 3);
         const etaStr = eta.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" });
         dom.deliveryText.textContent = `${freeShip ? "FREE Express Delivery" : "Standard Delivery (₹40)"} to ${target} — Estimated by ${etaStr}.`;
+    }
+
+    function renderPricingForQty() {
+        if (!product) return;
+        const totalPrice = product.price * selectedQty;
+        const totalMrp = product.mrp * selectedQty;
+        const discount = Store.getDiscountPercent(product.price, product.mrp);
+        const totalSavings = Math.max(0, totalMrp - totalPrice);
+
+        dom.price.textContent = Store.formatINR(totalPrice);
+        dom.mrp.textContent = Store.formatINR(totalMrp);
+        dom.discount.textContent = discount > 0 ? `${discount}% off` : "";
+
+        const unitBreakdown = selectedQty > 1 ? ` (${Store.formatINR(product.price)} × ${selectedQty})` : "";
+        dom.savingsNote.textContent =
+            totalSavings > 0
+                ? `Inclusive of all taxes${unitBreakdown} • You save ${Store.formatINR(totalSavings)}`
+                : `Inclusive of all taxes${unitBreakdown}`;
+
+        dom.qtyValue.textContent = selectedQty;
+        dom.qtyDec.disabled = selectedQty <= 1;
+        renderDeliveryInfo(Store.getLocation());
     }
 
     function selectGalleryImage(index) {
@@ -304,12 +327,7 @@
         dom.addToCartBtn.disabled = !inStock;
         dom.buyNowBtn.disabled = !inStock;
 
-        const discount = Store.getDiscountPercent(product.price, product.mrp);
-        const savings = Math.max(0, product.mrp - product.price);
-        dom.price.textContent = Store.formatINR(product.price);
-        dom.mrp.textContent = Store.formatINR(product.mrp);
-        dom.discount.textContent = discount > 0 ? `${discount}% off` : "";
-        dom.savingsNote.textContent = savings > 0 ? `Inclusive of all taxes • You save ${Store.formatINR(savings)}` : "Inclusive of all taxes";
+        renderPricingForQty();
 
         // Offers
         const offers = Array.isArray(product.offers) && product.offers.length > 0
@@ -482,15 +500,15 @@
             syncCartButtonText();
         });
 
-        // Quantity +/-
+        // Quantity +/- (live-updates price, MRP, savings & free-delivery status)
         dom.qtyDec.addEventListener("click", () => {
             selectedQty = Math.max(1, selectedQty - 1);
-            dom.qtyValue.textContent = selectedQty;
+            renderPricingForQty();
         });
 
         dom.qtyInc.addEventListener("click", () => {
             selectedQty = Math.min(10, selectedQty + 1);
-            dom.qtyValue.textContent = selectedQty;
+            renderPricingForQty();
         });
 
         // ADD TO CART

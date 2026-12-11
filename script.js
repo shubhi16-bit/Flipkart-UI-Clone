@@ -1112,10 +1112,9 @@
             Store.showToast("Notification preference saved");
         });
 
-        // Cart & Wishlist header triggers
+        // Cart header trigger -> dedicated cart.html page
         dom.cartBtn.addEventListener("click", () => {
-            renderCartDrawer();
-            openOverlay("cartDrawer");
+            window.location.href = "cart.html";
         });
 
         dom.wishlistBtn.addEventListener("click", () => {
@@ -1315,8 +1314,7 @@
                     if (state.user) openOverlay("loginModal");
                     else window.location.href = Store.LOGIN_PAGE_URL;
                 } else if (act === "cart") {
-                    renderCartDrawer();
-                    openOverlay("cartDrawer");
+                    window.location.href = "cart.html";
                 } else if (act === "wishlist") {
                     renderWishlistDrawer();
                     openOverlay("wishlistDrawer");
