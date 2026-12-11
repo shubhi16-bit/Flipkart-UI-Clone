@@ -148,16 +148,6 @@ body {
     flex-shrink: 0;
 }
 
-.demo-auth-pill {
-    background: rgba(255, 255, 255, 0.14);
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    border-radius: 12px;
-    padding: 12px 14px;
-    font-size: 12.5px;
-    line-height: 1.5;
-    color: #f8fafc;
-}
-
 /* RIGHT FORM PANEL */
 
 .login-right-panel {
@@ -165,18 +155,6 @@ body {
     display: flex;
     flex-direction: column;
     justify-content: center;
-}
-
-.demo-warning-banner {
-    background: #f8fafc;
-    border: 1px solid #dbe4f0;
-    border-left: 4px solid #2874f0;
-    border-radius: 8px;
-    padding: 10px 12px;
-    font-size: 12.5px;
-    color: #475569;
-    line-height: 1.45;
-    margin-bottom: 22px;
 }
 
 .login-form {

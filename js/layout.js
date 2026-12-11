@@ -647,18 +647,23 @@
             else window.location.href = Store.LOGIN_PAGE_URL;
         });
 
-        document.getElementById("logoutBtn").addEventListener("click", () => {
+        function resetAllUI() {
             currentUser = null;
             currentLocation = null;
             notifPrefs.orders = true;
             notifPrefs.offers = true;
             notifPrefs.priceDrops = false;
-            Store.logoutUser();
             syncUserUI();
             syncLocationUI();
             renderCartDrawer();
             renderWishlistDrawer();
+            syncBadges(false, false);
             notifyChange();
+        }
+
+        document.getElementById("logoutBtn").addEventListener("click", () => {
+            Store.logoutUser();
+            resetAllUI();
             closeActiveOverlay();
             Store.showToast("Logged out — all saved details reset to default");
         });
@@ -909,8 +914,19 @@
         syncLocationUI();
         syncBadges(false, false);
 
+        // Keep header/location/badges in sync when restored from browser history / bfcache
+        window.addEventListener("pageshow", () => {
+            currentUser = Store.readLoggedInUser();
+            currentLocation = Store.getLocation();
+            syncUserUI();
+            syncLocationUI();
+            syncBadges(false, false);
+            if (typeof options.onStoreChange === "function") options.onStoreChange();
+        });
+
         return {
             syncBadges,
+            resetAllUI,
             openLocationModal,
             openCartDrawer: () => { renderCartDrawer(); openOverlay("cartDrawer"); },
             openOverlay,

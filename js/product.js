@@ -33,7 +33,6 @@
 
         addToCartBtn: document.getElementById("pdpAddToCartBtn"),
         buyNowBtn: document.getElementById("pdpBuyNowBtn"),
-        buyNowPrice: document.getElementById("pdpBuyNowPrice"),
 
         brandLink: document.getElementById("pdpBrandLink"),
         title: document.getElementById("pdpTitle"),
@@ -120,9 +119,6 @@
 
         dom.qtyValue.textContent = selectedQty;
         dom.qtyDec.disabled = selectedQty <= 1;
-        if (dom.buyNowPrice) {
-            dom.buyNowPrice.textContent = `at ${Store.formatINR(totalPrice)}`;
-        }
         renderDeliveryInfo(Store.getLocation());
     }
 

@@ -135,6 +135,16 @@
             });
             localStorage.removeItem("flipkart_clone_remembered_user");
             localStorage.removeItem("flipkart_clone_user");
+            // Clear any additional app-prefixed keys so every detail returns to default
+            const toRemove = [];
+            for (let i = 0; i < localStorage.length; i += 1) {
+                const k = localStorage.key(i);
+                if (k && (k.startsWith("flipkart_clone_") || k === "loggedInUser")) {
+                    toRemove.push(k);
+                }
+            }
+            toRemove.forEach((k) => localStorage.removeItem(k));
+            sessionStorage.clear();
         } catch (err) {
             // Ignore
         }

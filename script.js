@@ -335,9 +335,12 @@
             dom.productsHeading.textContent = "On Everybody's List";
         }
 
-        dom.resultsCount.textContent = isFiltered
-            ? `${filtered.length} ${filtered.length === 1 ? "item" : "items"}`
-            : `${PRODUCTS.length} products across 15 categories`;
+        if (dom.resultsCount) {
+            dom.resultsCount.textContent = isFiltered
+                ? `${filtered.length} ${filtered.length === 1 ? "item" : "items"}`
+                : "";
+            dom.resultsCount.hidden = !isFiltered;
+        }
         dom.resetFiltersBtn.hidden = !isFiltered;
 
         // Sync active underline on category navbar
@@ -1382,6 +1385,22 @@
         renderFeaturedBrands();
         renderAllProductViews();
         initEventListeners();
+
+        // Keep homepage UI in sync if navigated back via browser history / bfcache after logout
+        window.addEventListener("pageshow", () => {
+            state.user = Store.readLoggedInUser();
+            state.location = Store.getLocation();
+            state.notifPrefs = Store.readStorage(Store.STORAGE_KEYS.notifPrefs, {
+                orders: true,
+                offers: true,
+                priceDrops: false
+            });
+            syncUserHeader();
+            syncLocationBar();
+            syncCartBadges(false);
+            syncWishlistBadges(false);
+            renderAllProductViews();
+        });
     }
 
     init();
