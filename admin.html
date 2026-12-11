@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard — Flipkart</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffe500'/%3E%3Ctext x='16' y='24' text-anchor='middle' font-family='Arial,sans-serif' font-size='22' font-weight='900' font-style='italic' fill='%232874f0'%3Ef%3C/text%3E%3C/svg%3E">
-    <link rel="stylesheet" href="admin.css?v=1">
+    <link rel="stylesheet" href="admin.css?v=2">
 </head>
 
 <body>
@@ -163,10 +163,23 @@
                 <div class="page-header">
                     <div>
                         <h1>Products Catalog</h1>
-                        <p class="page-subtitle">All products currently available in the store.</p>
+                        <p class="page-subtitle">Add, edit, or delete products. Changes sync immediately to the customer storefront.</p>
+                    </div>
+                    <div class="page-actions">
+                        <button type="button" class="btn btn-secondary" id="connectFolderBtnProducts">Connect Project Folder</button>
+                        <button type="button" class="btn btn-primary" id="openAddProductBtn">+ Add Product</button>
                     </div>
                 </div>
                 <div class="panel-card">
+                    <div class="section-toolbar">
+                        <div class="toolbar-filters">
+                            <input type="search" id="productSearchInput" class="admin-input" placeholder="Search by name or brand..." style="min-width: 220px;">
+                            <select id="productCategoryFilter" class="admin-select" aria-label="Filter by category">
+                                <option value="all">All Categories</option>
+                            </select>
+                        </div>
+                        <span id="productFilterSummary" class="form-help"></span>
+                    </div>
                     <div class="table-wrap" id="productsTableContainer"></div>
                 </div>
             </section>
@@ -176,7 +189,12 @@
                 <div class="page-header">
                     <div>
                         <h1>Homepage Banners</h1>
-                        <p class="page-subtitle">Promotional banners rendered on the customer homepage at original aspect ratio.</p>
+                        <p class="page-subtitle">Add, replace, activate/deactivate, or delete banners. All banners display at original aspect ratio without cropping.</p>
+                    </div>
+                    <div class="page-actions">
+                        <span class="folder-status-pill" id="folderStatusBadge">Folder: Not Connected</span>
+                        <button type="button" class="btn btn-secondary" id="connectFolderBtnBanners">Connect Project Folder</button>
+                        <button type="button" class="btn btn-primary" id="openAddBannerBtn">+ Add Banner</button>
                     </div>
                 </div>
                 <div class="panel-card">
@@ -189,7 +207,10 @@
                 <div class="page-header">
                     <div>
                         <h1>Store Offers</h1>
-                        <p class="page-subtitle">Active promotional offers and discount campaigns.</p>
+                        <p class="page-subtitle">Create, edit, activate/deactivate, or delete promotional offers shown on product pages.</p>
+                    </div>
+                    <div class="page-actions">
+                        <button type="button" class="btn btn-primary" id="openAddOfferBtn">+ Create Offer</button>
                     </div>
                 </div>
                 <div class="panel-card">
@@ -238,10 +259,189 @@
         </main>
     </div>
 
+    <!-- PRODUCT MODAL -->
+    <div class="admin-modal-backdrop" id="productModalBackdrop" hidden>
+        <div class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+            <div class="admin-modal-header">
+                <h2 id="productModalTitle">Add Product</h2>
+                <button type="button" class="modal-close-x" data-close-modal="productModalBackdrop" aria-label="Close">&times;</button>
+            </div>
+            <form id="productForm">
+                <div class="admin-modal-body">
+                    <input type="hidden" id="prodId">
+                    <div class="form-grid">
+                        <div class="form-field full">
+                            <label for="prodName">Product Name *</label>
+                            <input type="text" id="prodName" class="admin-input" required placeholder="e.g. Sony WH-1000XM5 Wireless Headphones">
+                        </div>
+                        <div class="form-field">
+                            <label for="prodBrand">Brand *</label>
+                            <input type="text" id="prodBrand" class="admin-input" required placeholder="e.g. Sony">
+                        </div>
+                        <div class="form-field">
+                            <label for="prodCategory">Category *</label>
+                            <select id="prodCategory" class="admin-select" required></select>
+                        </div>
+                        <div class="form-field">
+                            <label for="prodPrice">Selling Price (₹) *</label>
+                            <input type="number" id="prodPrice" class="admin-input" min="1" required placeholder="e.g. 2499">
+                        </div>
+                        <div class="form-field">
+                            <label for="prodMrp">Original MRP (₹) *</label>
+                            <input type="number" id="prodMrp" class="admin-input" min="1" required placeholder="e.g. 3999">
+                        </div>
+                        <div class="form-field">
+                            <label for="prodRating">Rating (1.0 – 5.0)</label>
+                            <input type="number" id="prodRating" class="admin-input" min="1" max="5" step="0.1" value="4.4">
+                        </div>
+                        <div class="form-field">
+                            <label for="prodVariants">Variants (comma-separated, optional)</label>
+                            <input type="text" id="prodVariants" class="admin-input" placeholder="e.g. Black, Blue, Silver">
+                        </div>
+                        <div class="form-field full">
+                            <label for="prodImage">Local Image Path *</label>
+                            <div class="image-upload-box">
+                                <input type="text" id="prodImage" class="admin-input" required placeholder="assets/images/products/my-product.jpg">
+                                <div class="image-upload-row">
+                                    <select id="prodExistingImage" class="admin-select" aria-label="Reuse existing product image">
+                                        <option value="">Reuse existing local product image...</option>
+                                    </select>
+                                    <input type="file" id="prodFileInput" accept="image/png,image/jpeg,image/webp" hidden>
+                                    <button type="button" class="btn btn-secondary btn-sm" id="prodUploadFileBtn">Save Local PNG/JPG to assets/images/products/</button>
+                                </div>
+                                <span class="form-help" id="prodImageHelp">Use a relative path under assets/images/products/ or connect your project folder to save a local file directly.</span>
+                                <div class="image-preview-box" id="prodImagePreviewBox" hidden>
+                                    <img id="prodImagePreview" class="preview-product" src="" alt="Product preview">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-field full">
+                            <label for="prodDescription">Description *</label>
+                            <textarea id="prodDescription" class="admin-textarea" required placeholder="Key highlights and product details..."></textarea>
+                        </div>
+                        <div class="form-field full">
+                            <label class="checkbox-row">
+                                <input type="checkbox" id="prodInStock" checked>
+                                <span>In Stock (available for customers to purchase)</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="admin-modal-footer">
+                    <button type="button" class="btn btn-secondary" data-close-modal="productModalBackdrop">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="productSubmitBtn">Save Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- BANNER MODAL -->
+    <div class="admin-modal-backdrop" id="bannerModalBackdrop" hidden>
+        <div class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="bannerModalTitle">
+            <div class="admin-modal-header">
+                <h2 id="bannerModalTitle">Add Banner</h2>
+                <button type="button" class="modal-close-x" data-close-modal="bannerModalBackdrop" aria-label="Close">&times;</button>
+            </div>
+            <form id="bannerForm">
+                <div class="admin-modal-body">
+                    <input type="hidden" id="bannerId">
+                    <div class="form-grid">
+                        <div class="form-field full">
+                            <label for="bannerTitle">Banner Title *</label>
+                            <input type="text" id="bannerTitle" class="admin-input" required placeholder="e.g. Big Electronics Sale — Up to 60% Off">
+                        </div>
+                        <div class="form-field full">
+                            <label for="bannerLink">Destination Link *</label>
+                            <input type="text" id="bannerLink" class="admin-input" required placeholder="e.g. category.html?cat=electronics or product.html?id=samsung-a36">
+                        </div>
+                        <div class="form-field full">
+                            <label for="bannerImage">Local Banner Image Path *</label>
+                            <div class="image-upload-box">
+                                <input type="text" id="bannerImage" class="admin-input" required placeholder="assets/images/banners/banner5.jpg">
+                                <div class="image-upload-row">
+                                    <select id="bannerExistingImage" class="admin-select" aria-label="Reuse existing banner image">
+                                        <option value="">Reuse existing local banner...</option>
+                                    </select>
+                                    <input type="file" id="bannerFileInput" accept="image/png,image/jpeg,image/webp" hidden>
+                                    <button type="button" class="btn btn-secondary btn-sm" id="bannerUploadFileBtn">Save Local PNG/JPG to assets/images/banners/</button>
+                                </div>
+                                <span class="form-help" id="bannerImageHelp">Displayed at exact original aspect ratio with zero cropping. Never uses Base64.</span>
+                                <div class="image-preview-box" id="bannerImagePreviewBox" hidden>
+                                    <img id="bannerImagePreview" class="preview-banner" src="" alt="Banner preview">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-field full">
+                            <label class="checkbox-row">
+                                <input type="checkbox" id="bannerActive" checked>
+                                <span>Active (display on customer homepage)</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="admin-modal-footer">
+                    <button type="button" class="btn btn-secondary" data-close-modal="bannerModalBackdrop">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="bannerSubmitBtn">Save Banner</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- OFFER MODAL -->
+    <div class="admin-modal-backdrop" id="offerModalBackdrop" hidden>
+        <div class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="offerModalTitle">
+            <div class="admin-modal-header">
+                <h2 id="offerModalTitle">Create Offer</h2>
+                <button type="button" class="modal-close-x" data-close-modal="offerModalBackdrop" aria-label="Close">&times;</button>
+            </div>
+            <form id="offerForm">
+                <div class="admin-modal-body">
+                    <input type="hidden" id="offerId">
+                    <div class="form-grid">
+                        <div class="form-field full">
+                            <label for="offerTitle">Offer Title *</label>
+                            <input type="text" id="offerTitle" class="admin-input" required placeholder="e.g. 10% Instant Discount on ICICI Bank Cards">
+                        </div>
+                        <div class="form-field">
+                            <label for="offerCode">Promo Code</label>
+                            <input type="text" id="offerCode" class="admin-input" placeholder="e.g. ICICI10">
+                        </div>
+                        <div class="form-field">
+                            <label for="offerDiscount">Discount Label *</label>
+                            <input type="text" id="offerDiscount" class="admin-input" required placeholder="e.g. 10% Off up to ₹1,500">
+                        </div>
+                        <div class="form-field full">
+                            <label for="offerCategory">Applicable Category</label>
+                            <select id="offerCategory" class="admin-select">
+                                <option value="all">All Categories</option>
+                            </select>
+                        </div>
+                        <div class="form-field full">
+                            <label for="offerDesc">Terms / Description</label>
+                            <textarea id="offerDesc" class="admin-textarea" placeholder="Short terms & eligibility..."></textarea>
+                        </div>
+                        <div class="form-field full">
+                            <label class="checkbox-row">
+                                <input type="checkbox" id="offerActive" checked>
+                                <span>Active (visible to customers on product pages)</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="admin-modal-footer">
+                    <button type="button" class="btn btn-secondary" data-close-modal="offerModalBackdrop">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="offerSubmitBtn">Save Offer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="admin-toast" id="adminToast" hidden role="status" aria-live="polite"></div>
+
     <script src="js/products-data.js?v=5"></script>
     <script src="js/flights-data.js?v=3"></script>
-    <script src="js/store.js?v=9"></script>
-    <script src="admin.js?v=1"></script>
+    <script src="js/store.js?v=10"></script>
+    <script src="admin.js?v=2"></script>
 </body>
 
 </html>

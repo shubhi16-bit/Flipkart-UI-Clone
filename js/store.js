@@ -19,8 +19,40 @@
         helpfulVotes: "flipkart_clone_helpful_votes",
         buyNow: "flipkart_clone_buy_now",
         banners: "flipkart_clone_banners",
+        products: "flipkart_clone_products",
+        offers: "flipkart_clone_offers",
         users: "flipkart_clone_users"
     };
+
+    const DEFAULT_OFFERS = [
+        {
+            id: "off-bank-10",
+            title: "10% Instant Discount on HDFC Bank Cards",
+            code: "HDFC10",
+            discount: "10% Instant Off up to ₹1,500",
+            category: "all",
+            description: "Valid on orders above ₹2,999 with HDFC Credit & Debit Cards.",
+            active: true
+        },
+        {
+            id: "off-upi-flat",
+            title: "Flat ₹150 Cashback on UPI Payments",
+            code: "FKUPI150",
+            discount: "₹150 Cashback",
+            category: "electronics",
+            description: "Applicable on Electronics & Mobiles orders above ₹1,999.",
+            active: true
+        },
+        {
+            id: "off-fashion-extra",
+            title: "Extra 15% Off on Fashion & Footwear",
+            code: "STYLE15",
+            discount: "Extra 15% Off",
+            category: "fashion",
+            description: "Buy 2 or more Fashion items to unlock extra savings.",
+            active: true
+        }
+    ];
 
     const DEFAULT_BANNERS = [
         {
@@ -92,7 +124,16 @@
     }
 
     function getProducts() {
-        return window.STORE_PRODUCTS || [];
+        const stored = readStorage(STORAGE_KEYS.products, null);
+        if (Array.isArray(stored)) {
+            return stored;
+        }
+        return Array.isArray(window.STORE_PRODUCTS) ? window.STORE_PRODUCTS.map((p) => ({ ...p })) : [];
+    }
+
+    function saveProducts(list) {
+        if (!Array.isArray(list)) return;
+        writeStorage(STORAGE_KEYS.products, list);
     }
 
     function getCategories() {
@@ -693,19 +734,41 @@
         writeStorage(STORAGE_KEYS.banners, list);
     }
 
+    function getOffers() {
+        const stored = readStorage(STORAGE_KEYS.offers, null);
+        if (Array.isArray(stored)) {
+            return stored;
+        }
+        return DEFAULT_OFFERS.map((o) => ({ ...o }));
+    }
+
+    function getActiveOffers() {
+        return getOffers().filter((o) => o && o.active !== false);
+    }
+
+    function saveOffers(list) {
+        if (!Array.isArray(list)) return;
+        writeStorage(STORAGE_KEYS.offers, list);
+    }
+
     window.FlipkartStore = {
         STORAGE_KEYS,
         DEFAULT_BANNERS,
+        DEFAULT_OFFERS,
         LOGIN_PAGE_URL,
         getBanners,
         getActiveBanners,
         saveBanners,
+        getOffers,
+        getActiveOffers,
+        saveOffers,
         readStorage,
         writeStorage,
         escapeHtml,
         formatINR,
         getDiscountPercent,
         getProducts,
+        saveProducts,
         getCategories,
         getCategoryById,
         getProductById,

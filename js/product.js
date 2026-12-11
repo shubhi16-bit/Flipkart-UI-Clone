@@ -329,11 +329,17 @@
 
         renderPricingForQty();
 
-        // Offers
-        const offers = Array.isArray(product.offers) && product.offers.length > 0
+        // Offers (combine active store offers matching category + product-specific offers)
+        const activeStoreOffers = Store.getActiveOffers
+            ? Store.getActiveOffers()
+                  .filter((of) => !of.category || of.category === "all" || of.category === product.category)
+                  .map((of) => `${of.title}${of.code ? ` (Code: ${of.code})` : ""}`)
+            : [];
+        const productOffers = Array.isArray(product.offers) && product.offers.length > 0
             ? product.offers
             : ["Free Delivery on orders ₹499 and above", "10-day easy return & exchange"];
-        dom.offersList.innerHTML = offers.map((o) => `<li>${Store.escapeHtml(o)}</li>`).join("");
+        const combinedOffers = [...activeStoreOffers, ...productOffers];
+        dom.offersList.innerHTML = combinedOffers.map((o) => `<li>${Store.escapeHtml(o)}</li>`).join("");
 
         // Variants
         if (product.variants && Array.isArray(product.variants.options) && product.variants.options.length > 0) {
