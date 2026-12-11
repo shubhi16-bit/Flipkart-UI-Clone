@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout — Flipkart</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffe500'/%3E%3Ctext x='16' y='24' text-anchor='middle' font-family='Arial,sans-serif' font-size='22' font-weight='900' font-style='italic' fill='%232874f0'%3Ef%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css?v=4">
+    <link rel="stylesheet" href="pages.css?v=5">
+</head>
+
+<body>
+
+    <div id="sharedHeaderMount"></div>
+
+    <main class="page-container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span class="breadcrumb-sep">&rsaquo;</span>
+            <a href="cart.html">Cart</a>
+            <span class="breadcrumb-sep">&rsaquo;</span>
+            <span class="breadcrumb-current">Checkout</span>
+        </nav>
+
+        <!-- EMPTY CHECKOUT STATE -->
+        <section class="not-found-card" id="checkoutEmptyState" hidden>
+            <h1>No Items Ready for Checkout</h1>
+            <p class="muted-text">Add products to your cart or use Buy Now on any product page to proceed to checkout.</p>
+            <div class="not-found-actions">
+                <a href="index.html" class="primary-btn" style="text-decoration:none;">Continue Shopping</a>
+                <a href="cart.html" class="secondary-btn" style="text-decoration:none;">View Cart</a>
+            </div>
+        </section>
+
+        <!-- CHECKOUT FORM & SUMMARY -->
+        <form id="checkoutForm" class="checkout-grid" novalidate hidden>
+
+            <!-- LEFT: DELIVERY ADDRESS & DEMO PAYMENT -->
+            <div class="checkout-steps-col">
+
+                <!-- STEP 1: DELIVERY ADDRESS -->
+                <section class="checkout-card" aria-label="Delivery address">
+                    <div class="checkout-step-head">
+                        <span class="checkout-step-num">1</span>
+                        <h2>Delivery Address</h2>
+                    </div>
+
+                    <div class="checkout-card-body">
+                        <div class="address-form-grid">
+                            <div class="form-group">
+                                <label for="addrFullName">Full Name *</label>
+                                <input type="text" id="addrFullName" placeholder="e.g., Shubhi Sharma" required>
+                                <span class="form-error" id="errFullName"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="addrMobile">10-Digit Mobile Number *</label>
+                                <input type="tel" id="addrMobile" maxlength="10" placeholder="e.g., 9876543210" required>
+                                <span class="form-error" id="errMobile"></span>
+                            </div>
+
+                            <div class="form-group full-span">
+                                <label for="addrStreet">Full Address (House No., Building, Street, Area) *</label>
+                                <textarea id="addrStreet" placeholder="e.g., Flat 402, Green Park Residency, MG Road" required></textarea>
+                                <span class="form-error" id="errStreet"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="addrCity">City / Town *</label>
+                                <input type="text" id="addrCity" placeholder="e.g., Bengaluru" required>
+                                <span class="form-error" id="errCity"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="addrState">State *</label>
+                                <select id="addrState" required>
+                                    <option value="">Select State</option>
+                                    <option value="Delhi">Delhi</option>
+                                    <option value="Maharashtra">Maharashtra</option>
+                                    <option value="Karnataka">Karnataka</option>
+                                    <option value="Telangana">Telangana</option>
+                                    <option value="Tamil Nadu">Tamil Nadu</option>
+                                    <option value="Uttar Pradesh">Uttar Pradesh</option>
+                                    <option value="Gujarat">Gujarat</option>
+                                    <option value="West Bengal">West Bengal</option>
+                                    <option value="Rajasthan">Rajasthan</option>
+                                    <option value="Kerala">Kerala</option>
+                                    <option value="Punjab">Punjab</option>
+                                    <option value="Madhya Pradesh">Madhya Pradesh</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                                <span class="form-error" id="errState"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="addrPin">6-Digit PIN Code *</label>
+                                <input type="text" id="addrPin" maxlength="6" placeholder="e.g., 560001" required>
+                                <span class="form-error" id="errPin"></span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- STEP 2: DEMO PAYMENT OPTIONS -->
+                <section class="checkout-card" aria-label="Payment options">
+                    <div class="checkout-step-head">
+                        <span class="checkout-step-num">2</span>
+                        <h2>Payment Options (Frontend Demo Only)</h2>
+                    </div>
+
+                    <div class="checkout-card-body">
+                        <p class="demo-note">
+                            <strong>Learning Project Notice:</strong> This is a simulated demo checkout. Do not enter real bank, UPI, or card credentials — no real payment is processed.
+                        </p>
+
+                        <div class="payment-methods-list" id="paymentMethodsList">
+
+                            <label class="payment-option selected" data-pay-card="cod">
+                                <div class="payment-option-head">
+                                    <input type="radio" name="paymentMethod" value="Cash on Delivery" checked>
+                                    <span>Cash on Delivery (COD)</span>
+                                </div>
+                                <p class="payment-option-sub">Pay in cash or UPI upon doorstep delivery (Demo simulation).</p>
+                            </label>
+
+                            <label class="payment-option" data-pay-card="upi">
+                                <div class="payment-option-head">
+                                    <input type="radio" name="paymentMethod" value="UPI (Demo)">
+                                    <span>UPI (Demo Only)</span>
+                                </div>
+                                <p class="payment-option-sub">Simulated instant UPI approval — no real transaction occurs.</p>
+                                <div class="payment-demo-detail" id="upiDemoDetail" hidden>
+                                    <div>Demo UPI Handle (simulated):</div>
+                                    <input type="text" id="demoUpiInput" value="shopper@demoupi" placeholder="e.g., shopper@demoupi">
+                                </div>
+                            </label>
+
+                            <label class="payment-option" data-pay-card="card">
+                                <div class="payment-option-head">
+                                    <input type="radio" name="paymentMethod" value="Card (Demo)">
+                                    <span>Credit / Debit Card (Demo Only)</span>
+                                </div>
+                                <p class="payment-option-sub">Uses a pre-filled test card token — real card numbers are never collected.</p>
+                                <div class="payment-demo-detail" id="cardDemoDetail" hidden>
+                                    <strong>Simulated Test Card:</strong> VISA Demo •••• •••• •••• 4242 (No real card input required)
+                                </div>
+                            </label>
+
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- RIGHT: STICKY ORDER SUMMARY -->
+            <aside class="cart-summary-card" aria-label="Order summary">
+                <span class="checkout-mode-pill" id="checkoutModeBadge">Cart Checkout</span>
+                <h2>Order Summary</h2>
+
+                <div class="checkout-summary-items" id="checkoutSummaryItems"></div>
+
+                <div class="cart-summary-rows">
+                    <div class="cart-summary-row">
+                        <span id="coItemsLabel">Price (0 items)</span>
+                        <span id="coMrpTotal">₹0</span>
+                    </div>
+                    <div class="cart-summary-row discount-line">
+                        <span>Discount</span>
+                        <span id="coDiscount">-₹0</span>
+                    </div>
+                    <div class="cart-summary-row">
+                        <span>Subtotal</span>
+                        <span id="coSubtotal">₹0</span>
+                    </div>
+                    <div class="cart-summary-row" id="coDeliveryRow">
+                        <span>Delivery Charges</span>
+                        <span id="coDeliveryFee">FREE</span>
+                    </div>
+                    <div class="cart-summary-row grand-total">
+                        <span>Total Payable</span>
+                        <span id="coGrandTotal">₹0</span>
+                    </div>
+                </div>
+
+                <div class="cart-savings-banner" id="coSavingsBanner" hidden></div>
+
+                <button type="submit" class="cart-checkout-cta" id="placeDemoOrderBtn">PLACE DEMO ORDER</button>
+            </aside>
+
+        </form>
+
+        <!-- ORDER CONFIRMATION VIEW -->
+        <section class="confirmation-card" id="orderConfirmationView" hidden aria-label="Order confirmation">
+            <div class="confirmation-hero">
+                <div class="confirmation-check" aria-hidden="true">&#10003;</div>
+                <h1>Order Confirmed!</h1>
+                <p>Your frontend demo order has been placed and saved to your order history.</p>
+            </div>
+
+            <div class="confirmation-body">
+                <div class="confirmation-meta-grid">
+                    <div class="confirmation-meta-box">
+                        <label>Demo Order ID</label>
+                        <strong id="confOrderId">#FK000000</strong>
+                    </div>
+                    <div class="confirmation-meta-box">
+                        <label>Order Date</label>
+                        <strong id="confOrderDate">—</strong>
+                    </div>
+                    <div class="confirmation-meta-box">
+                        <label>Payment Method</label>
+                        <strong id="confPaymentMethod">—</strong>
+                    </div>
+                </div>
+
+                <div class="confirmation-address-box" id="confAddressBox"></div>
+
+                <div>
+                    <h3 style="font-size:15px;margin-bottom:10px;color:#172337;">Ordered Items</h3>
+                    <div class="checkout-summary-items" id="confItemsList" style="max-height:none;"></div>
+                    <div class="cart-summary-row grand-total" style="border-top:1px solid #e5eaf2;">
+                        <span>Final Amount Paid (Demo)</span>
+                        <span id="confTotalPaid">₹0</span>
+                    </div>
+                </div>
+
+                <div class="confirmation-actions">
+                    <a href="profile.html?tab=orders" class="primary-btn" style="text-decoration:none;">View My Orders</a>
+                    <a href="index.html" class="secondary-btn" style="text-decoration:none;">Continue Shopping</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="sharedFooterMount"></div>
+
+    <script src="js/products-data.js?v=3"></script>
+    <script src="js/store.js?v=2"></script>
+    <script src="js/layout.js?v=3"></script>
+    <script src="js/checkout.js?v=1"></script>
+</body>
+
+</html>

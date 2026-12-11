@@ -520,14 +520,14 @@
             Store.showToast(`Added ${selectedQty} × "${product.name}" (${selectedVariant || "Standard"}) to cart`);
         });
 
-        // BUY NOW (does NOT add duplicate items to cart)
+        // BUY NOW -> takes user directly to checkout.html?mode=buynow without touching or duplicating Cart
         dom.buyNowBtn.addEventListener("click", () => {
             Store.setBuyNowItem({
                 id: product.id,
                 variant: selectedVariant,
                 qty: selectedQty
             });
-            openBuyNowPreview();
+            window.location.href = "checkout.html?mode=buynow";
         });
 
         dom.buyNowModal.addEventListener("click", (e) => {

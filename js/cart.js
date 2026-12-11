@@ -160,21 +160,8 @@
     function handleProceedCheckout() {
         const cart = Store.getCart();
         if (cart.length === 0) return;
-
-        // Bridges cleanly to Phase 6 checkout.html (while keeping demo order placement working now)
         Store.clearBuyNowItem();
-        const totals = Store.calculateCartTotals(cart);
-        const newOrder = {
-            id: "FK" + Math.floor(100000 + Math.random() * 900000),
-            date: new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }),
-            itemCount: totals.totalItems,
-            total: totals.grandTotal,
-            items: cart
-        };
-        Store.saveOrder(newOrder);
-        Store.clearCart();
-        renderCartPage();
-        Store.showToast(`Demo Order #${newOrder.id} placed! Full Checkout Page coming in Phase 6.`);
+        window.location.href = "checkout.html?mode=cart";
     }
 
     function initEvents() {
