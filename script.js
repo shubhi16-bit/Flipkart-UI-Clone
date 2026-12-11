@@ -933,7 +933,7 @@
 
             const card = e.target.closest(".product-card");
             if (card && card.dataset.productId) {
-                openProductDetails(card.dataset.productId);
+                window.location.href = `product.html?id=${encodeURIComponent(card.dataset.productId)}`;
             }
         });
 
@@ -942,7 +942,7 @@
             const card = e.target.closest(".product-card");
             if (!card || e.target !== card) return;
             e.preventDefault();
-            openProductDetails(card.dataset.productId);
+            window.location.href = `product.html?id=${encodeURIComponent(card.dataset.productId)}`;
         });
     }
 
@@ -1002,16 +1002,16 @@
             });
         });
 
-        // Search bar + live suggestions
+        // Search bar + live suggestions -> dedicated search results & product pages
         dom.searchForm.addEventListener("submit", (e) => {
             e.preventDefault();
-            state.searchQuery = dom.searchInput.value;
-            state.activeBrand = "";
-            state.activeSectionFilter = "";
-            dom.searchClearBtn.hidden = state.searchQuery.trim().length === 0;
+            const q = dom.searchInput.value.trim();
             hideSearchSuggestions();
-            renderShowcaseProducts();
-            scrollToProductsSection();
+            if (!q) {
+                window.location.href = "category.html?cat=all";
+            } else {
+                window.location.href = `category.html?q=${encodeURIComponent(q)}`;
+            }
         });
 
         dom.searchInput.addEventListener("input", () => {
@@ -1032,16 +1032,13 @@
             const prodBtn = e.target.closest("[data-suggest-product]");
             if (prodBtn) {
                 hideSearchSuggestions();
-                openProductDetails(prodBtn.dataset.suggestProduct);
+                window.location.href = `product.html?id=${encodeURIComponent(prodBtn.dataset.suggestProduct)}`;
                 return;
             }
             const catBtn = e.target.closest("[data-suggest-cat]");
             if (catBtn) {
                 hideSearchSuggestions();
-                selectCategory(catBtn.dataset.suggestCat, {
-                    clearSearch: true,
-                    scrollToProducts: true
-                });
+                window.location.href = `category.html?cat=${encodeURIComponent(catBtn.dataset.suggestCat)}`;
             }
         });
 
@@ -1126,25 +1123,27 @@
             openOverlay("wishlistDrawer");
         });
 
-        // Category navbar click delegation (works for all 16 categories)
+        // Category navbar click delegation -> open dedicated category.html listing page
         dom.categoryNavbar.addEventListener("click", (e) => {
             const btn = e.target.closest(".category");
             if (!btn) return;
-            selectCategory(btn.dataset.category, {
-                clearSearch: true,
-                scrollToProducts: btn.dataset.category !== "all"
-            });
+            const cat = btn.dataset.category;
+            if (cat === "all") {
+                resetAllFilters(true);
+            } else {
+                window.location.href = `category.html?cat=${encodeURIComponent(cat)}`;
+            }
         });
 
-        // Promotional banners
+        // Promotional banners -> open featured smartphone Product Details page
         dom.banners.forEach((banner) => {
             const activateBanner = () => {
-                selectCategory(banner.dataset.bannerCategory, {
-                    clearSearch: true,
-                    scrollToProducts: true,
-                    highlightProductId: banner.dataset.bannerProduct
-                });
-                Store.showToast("Showing featured 5G smartphone deals in Mobiles");
+                const pid = banner.dataset.bannerProduct;
+                if (pid) {
+                    window.location.href = `product.html?id=${encodeURIComponent(pid)}`;
+                } else {
+                    window.location.href = `category.html?cat=${encodeURIComponent(banner.dataset.bannerCategory || "mobiles")}`;
+                }
             };
 
             banner.addEventListener("click", activateBanner);
@@ -1185,15 +1184,17 @@
         });
 
         document.querySelectorAll("[data-section-view]").forEach((btn) => {
-            btn.addEventListener("click", () => filterBySection(btn.dataset.sectionView));
+            btn.addEventListener("click", () => {
+                window.location.href = `category.html?section=${encodeURIComponent(btn.dataset.sectionView)}`;
+            });
         });
 
-        // Featured Brands click delegation
+        // Featured Brands click delegation -> category.html?brand=...
         if (dom.featuredBrandsGrid) {
             dom.featuredBrandsGrid.addEventListener("click", (e) => {
                 const card = e.target.closest("[data-brand-filter]");
                 if (!card) return;
-                filterByBrand(card.dataset.brandFilter);
+                window.location.href = `category.html?brand=${encodeURIComponent(card.dataset.brandFilter)}`;
             });
         }
 
@@ -1233,7 +1234,7 @@
             }
             const detailTrigger = e.target.closest("[data-open-detail]");
             if (detailTrigger) {
-                openProductDetails(detailTrigger.dataset.openDetail);
+                window.location.href = `product.html?id=${encodeURIComponent(detailTrigger.dataset.openDetail)}`;
             }
         });
 
@@ -1286,19 +1287,16 @@
             }
             const detailTrigger = e.target.closest("[data-open-detail]");
             if (detailTrigger) {
-                openProductDetails(detailTrigger.dataset.openDetail);
+                window.location.href = `product.html?id=${encodeURIComponent(detailTrigger.dataset.openDetail)}`;
             }
         });
 
-        // Category Jump Cards (Shop by Category grid, Deals Strip & Footer)
+        // Category Jump Cards (Shop by Category grid, Deals Strip & Footer) -> category.html
         document.addEventListener("click", (e) => {
             const jumpEl = e.target.closest("[data-jump-category]");
             if (!jumpEl) return;
             e.preventDefault();
-            selectCategory(jumpEl.dataset.jumpCategory, {
-                clearSearch: true,
-                scrollToProducts: true
-            });
+            window.location.href = `category.html?cat=${encodeURIComponent(jumpEl.dataset.jumpCategory)}`;
         });
 
         // Footer info & account links

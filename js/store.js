@@ -330,12 +330,31 @@
             rating: Math.min(5, Math.max(1, Number(review.rating) || 5)),
             date: new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }),
             comment: review.comment,
+            image: review.image || "",
             helpful: 0,
             isUserSubmitted: true
         };
         userMap[productId].unshift(newReview);
         writeStorage(STORAGE_KEYS.reviews, userMap);
         return newReview;
+    }
+
+    function getHelpfulVotesMap() {
+        return readStorage(STORAGE_KEYS.helpfulVotes, {});
+    }
+
+    function hasVotedHelpful(reviewId) {
+        const map = getHelpfulVotesMap();
+        return Boolean(map[reviewId]);
+    }
+
+    function toggleHelpfulVote(reviewId) {
+        const map = getHelpfulVotesMap();
+        const voted = !map[reviewId];
+        if (voted) map[reviewId] = true;
+        else delete map[reviewId];
+        writeStorage(STORAGE_KEYS.helpfulVotes, map);
+        return voted;
     }
 
     function setBuyNowItem(item) {
@@ -555,6 +574,8 @@
         saveOrder,
         getReviewsForProduct,
         addReviewForProduct,
+        hasVotedHelpful,
+        toggleHelpfulVote,
         setBuyNowItem,
         getBuyNowItem,
         clearBuyNowItem,

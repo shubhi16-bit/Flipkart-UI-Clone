@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Products — Flipkart</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffe500'/%3E%3Ctext x='16' y='24' text-anchor='middle' font-family='Arial,sans-serif' font-size='22' font-weight='900' font-style='italic' fill='%232874f0'%3Ef%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css?v=4">
+    <link rel="stylesheet" href="pages.css?v=2">
+</head>
+
+<body>
+
+    <div id="sharedHeaderMount"></div>
+
+    <main class="page-container">
+        <nav class="breadcrumb" id="listingBreadcrumb" aria-label="Breadcrumb"></nav>
+
+        <div class="listing-layout">
+
+            <!-- WORKING FILTERS SIDEBAR -->
+            <aside class="filter-sidebar" id="filterSidebar" aria-label="Product filters">
+                <div class="filter-sidebar-header">
+                    <h2>Filters</h2>
+                    <button type="button" class="text-link-btn" id="clearFiltersSidebarBtn">Clear All</button>
+                </div>
+
+                <!-- Price Filter -->
+                <div class="filter-group">
+                    <h3>Price Range</h3>
+                    <div class="filter-options" id="pricePresetGroup">
+                        <label class="filter-check-label"><input type="radio" name="pricePreset" value="all" checked> Any Price</label>
+                        <label class="filter-check-label"><input type="radio" name="pricePreset" value="0-1000"> Under ₹1,000</label>
+                        <label class="filter-check-label"><input type="radio" name="pricePreset" value="1000-5000"> ₹1,000 – ₹5,000</label>
+                        <label class="filter-check-label"><input type="radio" name="pricePreset" value="5000-25000"> ₹5,000 – ₹25,000</label>
+                        <label class="filter-check-label"><input type="radio" name="pricePreset" value="25000-9999999"> Above ₹25,000</label>
+                    </div>
+                    <div class="price-inputs-row">
+                        <input type="number" id="minPriceInput" min="0" placeholder="Min ₹" aria-label="Minimum price">
+                        <input type="number" id="maxPriceInput" min="0" placeholder="Max ₹" aria-label="Maximum price">
+                    </div>
+                    <button type="button" class="price-apply-btn" id="applyCustomPriceBtn">Apply Custom Range</button>
+                </div>
+
+                <!-- Brand Filter -->
+                <div class="filter-group">
+                    <h3>Brand</h3>
+                    <div class="filter-options brand-filter-scroll" id="brandFilterOptions"></div>
+                </div>
+
+                <!-- Customer Rating Filter -->
+                <div class="filter-group">
+                    <h3>Customer Rating</h3>
+                    <div class="filter-options" id="ratingFilterGroup">
+                        <label class="filter-check-label"><input type="radio" name="ratingFilter" value="0" checked> All Ratings</label>
+                        <label class="filter-check-label"><input type="radio" name="ratingFilter" value="4"> 4 &#9733; &amp; above</label>
+                        <label class="filter-check-label"><input type="radio" name="ratingFilter" value="4.5"> 4.5 &#9733; &amp; above</label>
+                    </div>
+                </div>
+
+                <!-- Discount Filter -->
+                <div class="filter-group">
+                    <h3>Discount</h3>
+                    <div class="filter-options" id="discountFilterGroup">
+                        <label class="filter-check-label"><input type="radio" name="discountFilter" value="0" checked> Any Discount</label>
+                        <label class="filter-check-label"><input type="radio" name="discountFilter" value="10"> 10% or more</label>
+                        <label class="filter-check-label"><input type="radio" name="discountFilter" value="25"> 25% or more</label>
+                        <label class="filter-check-label"><input type="radio" name="discountFilter" value="40"> 40% or more</label>
+                        <label class="filter-check-label"><input type="radio" name="discountFilter" value="50"> 50% or more</label>
+                    </div>
+                </div>
+
+                <!-- Availability Filter -->
+                <div class="filter-group">
+                    <h3>Availability</h3>
+                    <div class="filter-options">
+                        <label class="filter-check-label">
+                            <input type="checkbox" id="inStockOnlyCheckbox">
+                            Exclude Out of Stock
+                        </label>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- PRODUCT LISTING MAIN AREA -->
+            <section class="listing-main" aria-label="Filtered products">
+                <div class="listing-toolbar">
+                    <div class="listing-title-block">
+                        <h1 id="listingHeading">All Products</h1>
+                        <p class="listing-subtitle" id="listingCountText">Showing 0 products</p>
+                    </div>
+
+                    <div class="listing-toolbar-actions">
+                        <button type="button" class="mobile-filter-toggle" id="mobileFilterToggle">Filters</button>
+
+                        <label class="listing-sort-box" for="listingSortSelect">
+                            <span>Sort By:</span>
+                            <select id="listingSortSelect" aria-label="Sort products">
+                                <option value="popularity">Popularity</option>
+                                <option value="price-asc">Price: Low to High</option>
+                                <option value="price-desc">Price: High to Low</option>
+                                <option value="rating-desc">Customer Rating</option>
+                                <option value="newest">Newest First</option>
+                            </select>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="active-filters-bar" id="activeFiltersBar" hidden></div>
+
+                <div class="listing-grid" id="listingGrid"></div>
+
+                <div class="empty-results" id="listingEmptyState" hidden>
+                    <h3>No products match these filters</h3>
+                    <p id="listingEmptyMessage">Try adjusting your price range, brand, discount, or search query.</p>
+                    <button type="button" class="primary-btn" id="emptyClearFiltersBtn">Reset All Filters</button>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <div id="sharedFooterMount"></div>
+
+    <script src="js/products-data.js?v=2"></script>
+    <script src="js/store.js?v=2"></script>
+    <script src="js/layout.js?v=1"></script>
+    <script src="js/category.js?v=1"></script>
+</body>
+
+</html>

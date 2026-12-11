@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details — Flipkart</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffe500'/%3E%3Ctext x='16' y='24' text-anchor='middle' font-family='Arial,sans-serif' font-size='22' font-weight='900' font-style='italic' fill='%232874f0'%3Ef%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css?v=4">
+    <link rel="stylesheet" href="pages.css?v=2">
+</head>
+
+<body>
+
+    <div id="sharedHeaderMount"></div>
+
+    <main class="page-container">
+
+        <!-- NOT FOUND FALLBACK (for missing or invalid ?id=) -->
+        <section class="not-found-card" id="pdpNotFound" hidden>
+            <h1>Product Not Found</h1>
+            <p class="muted-text" id="pdpNotFoundText">We couldn't find a product matching that link. It may have been moved or the ID is invalid.</p>
+            <div class="not-found-actions">
+                <a href="index.html" class="primary-btn" style="text-decoration:none;">Return to Homepage</a>
+                <a href="category.html?cat=all" class="secondary-btn" style="text-decoration:none;">Browse All Products</a>
+            </div>
+        </section>
+
+        <!-- PRODUCT DETAILS CONTENT -->
+        <div id="pdpContent" hidden>
+            <nav class="breadcrumb" id="pdpBreadcrumb" aria-label="Breadcrumb"></nav>
+
+            <!-- MAIN PRODUCT CARD -->
+            <section class="pdp-card" aria-label="Product details">
+                <div class="pdp-grid">
+
+                    <!-- LEFT: MULTI-ANGLE IMAGE GALLERY & ACTION BUTTONS -->
+                    <div class="pdp-gallery-col">
+                        <div class="pdp-gallery-stage">
+                            <div class="pdp-thumbs" id="pdpThumbs" role="list" aria-label="Product angles"></div>
+
+                            <div class="pdp-main-image-box" id="pdpMainImageBox" role="button" tabindex="0" aria-label="Click to zoom product image">
+                                <button type="button" class="pdp-gallery-wishlist" id="pdpWishlistBtn" aria-label="Toggle wishlist">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                                    </svg>
+                                </button>
+                                <img id="pdpMainImage" alt="Product main image">
+                                <span class="pdp-zoom-hint">Click to Zoom</span>
+                            </div>
+                        </div>
+
+                        <div class="pdp-cta-row">
+                            <button type="button" class="pdp-btn-cart" id="pdpAddToCartBtn">ADD TO CART</button>
+                            <button type="button" class="pdp-btn-buy" id="pdpBuyNowBtn">BUY NOW</button>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT: COMPLETE PRODUCT INFORMATION -->
+                    <div class="pdp-info-col">
+                        <a href="#" class="pdp-brand-link" id="pdpBrandLink"></a>
+                        <h1 class="pdp-title" id="pdpTitle"></h1>
+
+                        <div class="pdp-rating-bar">
+                            <span class="rating-pill" id="pdpRatingPill"></span>
+                            <span class="rating-reviews" id="pdpReviewsCount"></span>
+                            <span class="pdp-stock-pill" id="pdpStockBadge">In Stock</span>
+                        </div>
+
+                        <div class="pdp-price-block">
+                            <div class="pdp-price-main">
+                                <span class="pdp-selling-price" id="pdpPrice"></span>
+                                <span class="pdp-mrp" id="pdpMrp"></span>
+                                <span class="pdp-discount" id="pdpDiscount"></span>
+                            </div>
+                            <p class="pdp-savings-note" id="pdpSavingsNote"></p>
+                        </div>
+
+                        <!-- Available Offers -->
+                        <div class="pdp-offers-box">
+                            <h3>Available Offers</h3>
+                            <ul class="pdp-offers-list" id="pdpOffersList"></ul>
+                        </div>
+
+                        <!-- Variant & Quantity Selectors -->
+                        <div class="pdp-selector-row">
+                            <div class="pdp-variant-group" id="pdpVariantGroup" hidden>
+                                <h4 id="pdpVariantLabel">Select Option</h4>
+                                <div class="pdp-variant-pills" id="pdpVariantPills"></div>
+                            </div>
+
+                            <div class="pdp-qty-group">
+                                <h4>Quantity</h4>
+                                <div class="qty-controls">
+                                    <button type="button" class="qty-btn" id="pdpQtyDec" aria-label="Decrease quantity">&minus;</button>
+                                    <span class="qty-value" id="pdpQtyValue">1</span>
+                                    <button type="button" class="qty-btn" id="pdpQtyInc" aria-label="Increase quantity">+</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Delivery Panel -->
+                        <div class="pdp-delivery-panel">
+                            <span id="pdpDeliveryText">Checking delivery availability...</span>
+                            <button type="button" class="text-link-btn" id="pdpChangeLocationBtn">Change Pincode</button>
+                        </div>
+
+                        <!-- Detailed Description & Highlights -->
+                        <div class="pdp-section-block">
+                            <h3>Product Description</h3>
+                            <p class="pdp-overview-text" id="pdpDescription"></p>
+                            <ul class="detail-highlights" id="pdpHighlights"></ul>
+                        </div>
+
+                        <!-- Specifications Table -->
+                        <div class="pdp-section-block" id="pdpSpecsBlock">
+                            <h3>Specifications</h3>
+                            <table class="pdp-specs-table">
+                                <tbody id="pdpSpecsBody"></tbody>
+                            </table>
+                        </div>
+
+                        <!-- What's In The Box -->
+                        <div class="pdp-section-block" id="pdpBoxBlock">
+                            <h3>What's Included in the Box</h3>
+                            <div class="pdp-box-tags" id="pdpBoxTags"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- CUSTOMER REVIEWS & RATINGS -->
+            <section class="reviews-card" id="reviewsSection" aria-label="Customer ratings and reviews">
+                <div class="reviews-header">
+                    <h2>Ratings &amp; Customer Reviews</h2>
+                    <span class="reviews-demo-tag">Sample demo reviews &bull; User reviews saved in browser</span>
+                </div>
+
+                <div class="reviews-top-grid">
+                    <!-- Overall Rating + 1 to 5 Star Distribution -->
+                    <div class="rating-summary-box">
+                        <div class="rating-big-score">
+                            <strong id="reviewAvgScore">4.5</strong>
+                            <span class="rating-big-star" aria-hidden="true">&#9733;</span>
+                        </div>
+                        <p class="listing-subtitle" id="reviewSummarySub">Based on ratings &amp; reviews</p>
+                        <div class="rating-bars" id="ratingDistributionBars"></div>
+                    </div>
+
+                    <!-- Submit New Review Form -->
+                    <div class="review-form-box">
+                        <h3>Write a Customer Review</h3>
+                        <form id="reviewSubmitForm" novalidate>
+                            <div class="form-group">
+                                <label>Your Rating</label>
+                                <div class="star-picker" id="starPicker" role="radiogroup" aria-label="Select rating from 1 to 5 stars">
+                                    <button type="button" class="star-pick-btn active" data-star="1" aria-label="1 star">&#9733;</button>
+                                    <button type="button" class="star-pick-btn active" data-star="2" aria-label="2 stars">&#9733;</button>
+                                    <button type="button" class="star-pick-btn active" data-star="3" aria-label="3 stars">&#9733;</button>
+                                    <button type="button" class="star-pick-btn active" data-star="4" aria-label="4 stars">&#9733;</button>
+                                    <button type="button" class="star-pick-btn active" data-star="5" aria-label="5 stars">&#9733;</button>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="reviewAuthorInput">Your Display Name</label>
+                                <input type="text" id="reviewAuthorInput" placeholder="e.g., Shubhi" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="reviewCommentInput">Your Review</label>
+                                <textarea id="reviewCommentInput" placeholder="Share your thoughts on quality, fit, or performance..." required></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="reviewImageInput">Optional Photo URL</label>
+                                <input type="url" id="reviewImageInput" placeholder="https://... (optional)">
+                            </div>
+
+                            <span class="form-error" id="reviewFormError"></span>
+                            <button type="submit" class="primary-btn">Submit Review</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="reviews-list" id="reviewsList"></div>
+            </section>
+
+            <!-- SIMILAR / RELATED PRODUCTS -->
+            <section class="home-section" id="relatedSection" aria-label="Similar products" style="width:100%;">
+                <div class="home-section-header">
+                    <div class="home-section-title-wrap">
+                        <h2>Similar Products You May Like</h2>
+                        <span class="home-section-sub">More top-rated items from this category</span>
+                    </div>
+                    <a href="category.html?cat=all" class="section-view-all-btn" id="relatedViewAllLink">Explore Category &rarr;</a>
+                </div>
+                <div class="product-rail" id="relatedProductsRail"></div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- FULLSCREEN ZOOM LIGHTBOX -->
+    <div class="pdp-lightbox" id="pdpLightbox" role="dialog" aria-modal="true" aria-label="Enlarged product image viewer" hidden>
+        <button type="button" class="lightbox-close" id="lightboxCloseBtn" aria-label="Close image zoom">&times;</button>
+        <div class="lightbox-stage">
+            <img id="lightboxImage" alt="Enlarged product view">
+        </div>
+        <div class="lightbox-nav">
+            <button type="button" class="rail-nav-btn" id="lightboxPrevBtn" aria-label="Previous image">&lsaquo;</button>
+            <span id="lightboxCounter">1 / 1</span>
+            <button type="button" class="rail-nav-btn" id="lightboxNextBtn" aria-label="Next image">&rsaquo;</button>
+        </div>
+    </div>
+
+    <!-- QUICK BUY NOW PREVIEW MODAL (Bridges cleanly until Phase 6 checkout.html) -->
+    <div class="modal compact-modal" id="buyNowPreviewModal" role="dialog" aria-modal="true" aria-labelledby="buyNowModalTitle" hidden>
+        <button type="button" class="modal-close-btn" data-close-buynow aria-label="Close">&times;</button>
+        <h2 id="buyNowModalTitle">Express Buy Now Summary</h2>
+        <div id="buyNowPreviewBody" class="info-modal-body"></div>
+    </div>
+
+    <div id="sharedFooterMount"></div>
+
+    <script src="js/products-data.js?v=2"></script>
+    <script src="js/store.js?v=2"></script>
+    <script src="js/layout.js?v=1"></script>
+    <script src="js/product.js?v=1"></script>
+</body>
+
+</html>
