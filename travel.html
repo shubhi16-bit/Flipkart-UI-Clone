@@ -8,7 +8,7 @@
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffe500'/%3E%3Ctext x='16' y='24' text-anchor='middle' font-family='Arial,sans-serif' font-size='22' font-weight='900' font-style='italic' fill='%232874f0'%3Ef%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="style.css?v=4">
     <link rel="stylesheet" href="pages.css?v=7">
-    <link rel="stylesheet" href="travel.css?v=5">
+    <link rel="stylesheet" href="travel.css?v=6">
 </head>
 
 <body class="travel-page-body">
@@ -720,14 +720,40 @@
 
         </div>
 
-        <!-- MY BOOKINGS PLACEHOLDER VIEW (Populated in Phase 6) -->
+        <!-- MY BOOKINGS DASHBOARD VIEW (Phase 6) -->
         <div class="travel-container travel-stage" id="travelBookingsView" hidden>
-            <section class="flight-search-card">
-                <h2>My Flight Bookings</h2>
-                <p class="muted-text" style="margin-top:8px;">Saved demo flight reservations will appear here once booking history is connected in Phase 6.</p>
-                <div style="margin-top:16px;">
-                    <button type="button" class="primary-btn" id="backToFlightSearchBtn">&larr; Search Flights</button>
+            <section class="my-bookings-shell" aria-label="My saved demo flight bookings">
+
+                <div class="my-bookings-header">
+                    <div>
+                        <h1>My Flight Bookings</h1>
+                        <p>Saved frontend demonstration bookings stored in your browser (not real airline reservations).</p>
+                    </div>
+                    <div class="my-bookings-header-actions">
+                        <button type="button" class="primary-btn" id="backToFlightSearchBtn">&larr; Search Flights</button>
+                        <button type="button" class="text-danger-btn" id="clearDemoBookingsBtn" hidden>Clear Demo History</button>
+                    </div>
                 </div>
+
+                <div class="bookings-filter-bar" id="bookingsFilterBar" hidden>
+                    <div class="bookings-filter-pills" id="bookingsStatusFilterGroup">
+                        <button type="button" class="bookings-filter-pill active" data-bk-filter="all">All Bookings (<span id="bkCountAll">0</span>)</button>
+                        <button type="button" class="bookings-filter-pill" data-bk-filter="confirmed">Confirmed (<span id="bkCountConfirmed">0</span>)</button>
+                        <button type="button" class="bookings-filter-pill" data-bk-filter="cancelled">Cancelled (<span id="bkCountCancelled">0</span>)</button>
+                    </div>
+                    <span class="demo-pill-subtle">Demo History Only</span>
+                </div>
+
+                <!-- Empty Bookings State -->
+                <div class="empty-flights-card" id="myBookingsEmptyState">
+                    <h3>No demo flight bookings yet</h3>
+                    <p>Search for a domestic flight and complete a simulated booking to view your demo itinerary history here.</p>
+                    <button type="button" class="search-flights-btn" id="emptySearchFlightsBtn">Explore Flights</button>
+                </div>
+
+                <!-- Saved Bookings List -->
+                <div class="saved-bookings-stack" id="savedBookingsList"></div>
+
             </section>
         </div>
 
@@ -765,7 +791,7 @@
     <script src="js/store.js?v=6"></script>
     <script src="js/layout.js?v=7"></script>
     <script src="js/flights-data.js?v=2"></script>
-    <script src="travel.js?v=5"></script>
+    <script src="travel.js?v=6"></script>
 </body>
 
 </html>

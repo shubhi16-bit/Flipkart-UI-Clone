@@ -79,6 +79,7 @@
         selectedFlightsByLeg: {}, // { 0: flightObj, 1: flightObj }
         modalFlight: null,
         pendingBooking: null,
+        bookingsFilter: "all",
 
         // Working filters & sort
         filters: {
@@ -99,6 +100,17 @@
         travelBookingView: document.getElementById("travelBookingView"),
         travelBookingsView: document.getElementById("travelBookingsView"),
         backToFlightSearchBtn: document.getElementById("backToFlightSearchBtn"),
+
+        // My Bookings Dashboard DOM (Phase 6)
+        clearDemoBookingsBtn: document.getElementById("clearDemoBookingsBtn"),
+        bookingsFilterBar: document.getElementById("bookingsFilterBar"),
+        bookingsStatusFilterGroup: document.getElementById("bookingsStatusFilterGroup"),
+        bkCountAll: document.getElementById("bkCountAll"),
+        bkCountConfirmed: document.getElementById("bkCountConfirmed"),
+        bkCountCancelled: document.getElementById("bkCountCancelled"),
+        myBookingsEmptyState: document.getElementById("myBookingsEmptyState"),
+        emptySearchFlightsBtn: document.getElementById("emptySearchFlightsBtn"),
+        savedBookingsList: document.getElementById("savedBookingsList"),
 
         // Flight Details Modal DOM (Phase 4)
         fdBackdrop: document.getElementById("flightDetailsBackdrop"),
@@ -268,6 +280,9 @@
         dom.travelBookingsView.hidden = state.activeView !== "bookings";
         dom.tabFlightsBtn.classList.toggle("active", state.activeView !== "bookings");
         dom.tabMyBookingsBtn.classList.toggle("active", state.activeView === "bookings");
+        if (state.activeView === "bookings") {
+            renderMyBookingsView();
+        }
     }
 
     function showError(msg) {
@@ -1444,6 +1459,165 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    /* ================= PHASE 6: MY BOOKINGS & LOCALSTORAGE ================= */
+    function cancelDemoBookingById(bookingId) {
+        const list = getSavedFlightBookings();
+        const target = list.find((b) => b.id === bookingId);
+        if (!target) return;
+        target.status = "Cancelled (Demo)";
+        if (Store) {
+            Store.writeStorage(BOOKINGS_STORAGE_KEY, list);
+        }
+        syncMyBookingsBadge();
+        renderMyBookingsView();
+        Store.showToast(`Demo booking ${target.reference} marked as Cancelled (Demo)`);
+    }
+
+    function clearAllDemoBookings() {
+        if (Store) {
+            Store.writeStorage(BOOKINGS_STORAGE_KEY, []);
+        }
+        syncMyBookingsBadge();
+        renderMyBookingsView();
+        Store.showToast("Demo flight booking history cleared");
+    }
+
+    function renderMyBookingsView() {
+        const allBookings = getSavedFlightBookings();
+        syncMyBookingsBadge();
+
+        const confirmedCount = allBookings.filter((b) => b.status !== "Cancelled (Demo)").length;
+        const cancelledCount = allBookings.filter((b) => b.status === "Cancelled (Demo)").length;
+
+        dom.bkCountAll.textContent = allBookings.length;
+        dom.bkCountConfirmed.textContent = confirmedCount;
+        dom.bkCountCancelled.textContent = cancelledCount;
+
+        if (allBookings.length === 0) {
+            dom.bookingsFilterBar.hidden = true;
+            dom.clearDemoBookingsBtn.hidden = true;
+            dom.myBookingsEmptyState.hidden = false;
+            dom.savedBookingsList.innerHTML = "";
+            return;
+        }
+
+        dom.bookingsFilterBar.hidden = false;
+        dom.clearDemoBookingsBtn.hidden = false;
+        dom.myBookingsEmptyState.hidden = true;
+
+        dom.bookingsStatusFilterGroup.querySelectorAll("[data-bk-filter]").forEach((btn) => {
+            btn.classList.toggle("active", btn.dataset.bkFilter === state.bookingsFilter);
+        });
+
+        const visible = allBookings.filter((b) => {
+            if (state.bookingsFilter === "confirmed") return b.status !== "Cancelled (Demo)";
+            if (state.bookingsFilter === "cancelled") return b.status === "Cancelled (Demo)";
+            return true;
+        });
+
+        if (visible.length === 0) {
+            dom.savedBookingsList.innerHTML = `
+                <div class="empty-flights-card">
+                    <h3>No ${state.bookingsFilter} demo bookings</h3>
+                    <p>Switch filter tabs above to view your other saved demo bookings.</p>
+                </div>
+            `;
+            return;
+        }
+
+        dom.savedBookingsList.innerHTML = visible
+            .map((bk) => {
+                const isCancelled = bk.status === "Cancelled (Demo)";
+                const tripLabel =
+                    bk.tripType === "roundtrip"
+                        ? "Round Trip"
+                        : bk.tripType === "multicity"
+                        ? "Multi-City"
+                        : "One Way";
+
+                const legsHtml = (bk.flights || [])
+                    .map((leg, idx) => {
+                        const fromA = getAirportByCode(leg.from);
+                        const toA = getAirportByCode(leg.to);
+                        const legTag =
+                            bk.tripType === "roundtrip"
+                                ? idx === 0
+                                    ? "Outbound"
+                                    : "Return"
+                                : bk.tripType === "multicity"
+                                ? `Flight ${idx + 1}`
+                                : "Flight";
+                        return `
+                            <div class="itinerary-leg-card">
+                                <div class="itinerary-leg-top">
+                                    <span class="itinerary-leg-badge">${legTag}</span>
+                                    <span class="itinerary-leg-meta">${formatDisplayDate(leg.date)} &bull; ${Store.escapeHtml(bk.cabinClass)}</span>
+                                </div>
+                                <div class="itinerary-leg-body">
+                                    <div class="airline-identity">
+                                        <div class="airline-logo-badge" style="--al-bg:${leg.airlineBg};--al-color:${leg.airlineColor};">${Store.escapeHtml(leg.airlineCode)}</div>
+                                        <div>
+                                            <span class="airline-name">${Store.escapeHtml(leg.airline)} ${Store.escapeHtml(leg.flightNumber)}</span>
+                                            <span class="flight-num-sub">${leg.stops === 0 ? "Non-stop" : `1 Stop via ${Store.escapeHtml(leg.layoverCity || "Hub")}`} &bull; ${Store.escapeHtml(leg.durationLabel)}</span>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <strong>${Store.escapeHtml(leg.departureTime)} ${fromA ? Store.escapeHtml(fromA.city) : leg.from} (${leg.from}) &rarr; ${Store.escapeHtml(leg.arrivalTime)} ${toA ? Store.escapeHtml(toA.city) : leg.to} (${leg.to})</strong>
+                                        <div class="flight-num-sub">Check-in: ${Store.escapeHtml(leg.checkInBaggage || "15 kg (Sample)")}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    })
+                    .join("");
+
+                const paxChips = (bk.passengers || [])
+                    .map(
+                        (p) =>
+                            `<span class="saved-bk-pax-chip">${Store.escapeHtml(p.fullName)} (${Store.escapeHtml(p.type)}, ${p.age}y, ${Store.escapeHtml(p.gender)})</span>`
+                    )
+                    .join("");
+
+                return `
+                    <article class="saved-booking-card${isCancelled ? " is-cancelled" : ""}" data-saved-booking-id="${Store.escapeHtml(bk.id)}">
+                        <div class="saved-bk-head">
+                            <div class="saved-bk-ref-group">
+                                <span class="saved-bk-ref">Ref: ${Store.escapeHtml(bk.reference)}</span>
+                                <span class="saved-bk-date">&bull; ${tripLabel} &bull; Booked ${Store.escapeHtml(bk.bookedAt)}</span>
+                            </div>
+                            <span class="bk-status-pill ${isCancelled ? "cancelled" : "confirmed"}">${Store.escapeHtml(bk.status)}</span>
+                        </div>
+
+                        <div class="saved-bk-body">
+                            <div class="saved-bk-legs">${legsHtml}</div>
+
+                            <div class="saved-bk-meta-row">
+                                <div class="saved-bk-passengers">
+                                    <strong>Passengers (${(bk.passengers || []).length})</strong>
+                                    <div class="saved-bk-pax-chips">${paxChips}</div>
+                                    <span class="flight-num-sub" style="margin-top:4px;">Contact: ${Store.escapeHtml(bk.contact?.email || "")} &bull; ${Store.escapeHtml(bk.contact?.mobile || "")}</span>
+                                </div>
+
+                                <div class="saved-bk-fare-box">
+                                    <span>${Store.escapeHtml(bk.paymentMethod || "Demo Payment")}</span>
+                                    <strong>${Store.formatINR(bk.fare?.finalPayable || 0)}</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="saved-bk-footer">
+                            <span class="saved-bk-demo-note">Frontend demonstration booking &mdash; not a real airline ticket</span>
+                            <div class="saved-bk-actions">
+                                <button type="button" class="text-link-btn" data-view-booking-ticket="${Store.escapeHtml(bk.id)}">View Confirmation</button>
+                                ${!isCancelled ? `<button type="button" class="text-danger-btn" data-cancel-booking-id="${Store.escapeHtml(bk.id)}">Cancel Demo Booking</button>` : ""}
+                            </div>
+                        </div>
+                    </article>
+                `;
+            })
+            .join("");
+    }
+
     /* ================= PROMO & POPULAR ROUTE CARDS ================= */
     function renderPromoOffers() {
         dom.promoOffersGrid.innerHTML = PROMO_OFFERS.map(
@@ -1939,6 +2113,37 @@
             window.scrollTo({ top: 0, behavior: "smooth" });
         });
 
+        // My Bookings Dashboard Events (Phase 6)
+        dom.emptySearchFlightsBtn.addEventListener("click", () => {
+            switchTravelView("search");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        dom.clearDemoBookingsBtn.addEventListener("click", clearAllDemoBookings);
+
+        dom.bookingsStatusFilterGroup.addEventListener("click", (e) => {
+            const btn = e.target.closest("[data-bk-filter]");
+            if (!btn) return;
+            state.bookingsFilter = btn.dataset.bkFilter;
+            renderMyBookingsView();
+        });
+
+        dom.savedBookingsList.addEventListener("click", (e) => {
+            const cancelBtn = e.target.closest("[data-cancel-booking-id]");
+            if (cancelBtn) {
+                cancelDemoBookingById(cancelBtn.dataset.cancelBookingId);
+                return;
+            }
+            const viewBtn = e.target.closest("[data-view-booking-ticket]");
+            if (viewBtn) {
+                const bk = getSavedFlightBookings().find((b) => b.id === viewBtn.dataset.viewBookingTicket);
+                if (bk) {
+                    switchTravelView("booking");
+                    renderBookingConfirmation(bk);
+                }
+            }
+        });
+
         // Outside click & Escape
         document.addEventListener("click", (e) => {
             if (
@@ -1969,17 +2174,17 @@
             window.FlipkartLayout.initPageShell({ isTravelPage: true });
         }
 
-        const saved = Store ? Store.readStorage("flipkart_clone_flight_bookings", []) : [];
-        if (dom.myBookingsCountBadge) {
-            dom.myBookingsCountBadge.textContent = Array.isArray(saved) ? saved.length : 0;
-        }
-
+        syncMyBookingsBadge();
         syncAirportDisplay();
         syncTripTypeUI();
         syncTravellersUI();
         renderPromoOffers();
         renderPopularRoutes();
         initEvents();
+
+        if (new URLSearchParams(window.location.search).get("view") === "bookings") {
+            switchTravelView("bookings");
+        }
     }
 
     init();

@@ -2361,7 +2361,237 @@
 }
 
 /* =========================================================
-   7. PROMO OFFERS & POPULAR DOMESTIC ROUTES
+   7. MY BOOKINGS DASHBOARD (Phase 6)
+========================================================= */
+
+.my-bookings-shell {
+    background: #ffffff;
+    border: 1px solid #d9e6f9;
+    border-radius: 18px;
+    padding: 24px 26px;
+    box-shadow: 0 12px 34px rgba(15, 39, 86, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.my-bookings-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e6eef9;
+}
+
+.my-bookings-header h1 {
+    font-size: 23px;
+    font-weight: 800;
+    color: #172337;
+}
+
+.my-bookings-header p {
+    font-size: 13.5px;
+    color: #64748b;
+    margin-top: 3px;
+}
+
+.my-bookings-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.bookings-filter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.bookings-filter-pills {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.bookings-filter-pill {
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1.5px solid #dbe7f8;
+    background: #f8fbff;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.16s ease;
+}
+
+.bookings-filter-pill.active {
+    background: #2874f0;
+    border-color: #2874f0;
+    color: #ffffff;
+}
+
+.saved-bookings-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.saved-booking-card {
+    border: 1.5px solid #dbe7f8;
+    border-radius: 15px;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 4px 14px rgba(15, 39, 86, 0.04);
+}
+
+.saved-booking-card.is-cancelled {
+    opacity: 0.88;
+    border-color: #e2e8f0;
+}
+
+.saved-bk-head {
+    padding: 14px 18px;
+    background: #f5f9ff;
+    border-bottom: 1px solid #e2ecfa;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.saved-bk-ref-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.saved-bk-ref {
+    font-size: 15.5px;
+    font-weight: 900;
+    color: #172337;
+    letter-spacing: 0.3px;
+}
+
+.saved-bk-date {
+    font-size: 12.5px;
+    color: #64748b;
+}
+
+.bk-status-pill {
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.bk-status-pill.confirmed {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.bk-status-pill.cancelled {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.saved-bk-body {
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.saved-bk-legs {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.saved-bk-meta-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-top: 12px;
+    border-top: 1px dashed #e2ecfa;
+}
+
+.saved-bk-passengers {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 13px;
+    color: #334155;
+}
+
+.saved-bk-pax-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+}
+
+.saved-bk-pax-chip {
+    padding: 4px 10px;
+    border-radius: 7px;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    font-size: 12px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.saved-bk-fare-box {
+    text-align: right;
+}
+
+.saved-bk-fare-box span {
+    display: block;
+    font-size: 12px;
+    color: #64748b;
+}
+
+.saved-bk-fare-box strong {
+    font-size: 20px;
+    font-weight: 900;
+    color: #2874f0;
+}
+
+.saved-bk-footer {
+    padding: 12px 18px;
+    background: #fafcff;
+    border-top: 1px solid #e6eef9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.saved-bk-demo-note {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.saved-bk-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* =========================================================
+   8. PROMO OFFERS & POPULAR DOMESTIC ROUTES
 ========================================================= */
 
 .travel-section {
