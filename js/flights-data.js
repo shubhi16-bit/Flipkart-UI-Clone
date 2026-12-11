@@ -137,6 +137,7 @@ window.TRAVEL_PROMO_OFFERS = [
             meals,
             refundable,
             seatsLeft,
+            active: true,
             baggage: {
                 cabin: "7 kg (1 piece)",
                 checkIn: `${checkInKg} kg (1 piece)`
@@ -233,13 +234,51 @@ window.TRAVEL_PROMO_OFFERS = [
         buildFlight({ id: "fl-ccu-del-3", code: "AI", num: "402", from: "CCU", to: "DEL", dep: "19:40", dur: 145, stops: 0, price: 5190, meals: "Complimentary Refreshments", checkInKg: 20, seatsLeft: 5 })
     ];
 
+    const FLIGHTS_STORAGE_KEY = "flipkart_clone_flights";
+
     window.TRAVEL_FLIGHTS = SEED_FLIGHTS;
+    window.buildFlightRecord = function (opts) {
+        const record = buildFlight(opts);
+        if (opts && typeof opts.active === "boolean") {
+            record.active = opts.active;
+        }
+        return record;
+    };
+
+    window.getStoredFlights = function () {
+        try {
+            const raw = localStorage.getItem(FLIGHTS_STORAGE_KEY);
+            if (raw) {
+                const parsed = JSON.parse(raw);
+                if (Array.isArray(parsed)) return parsed;
+            }
+        } catch (err) {
+            // Fallback to seed flights
+        }
+        return SEED_FLIGHTS.map((f) => ({ ...f }));
+    };
+
+    window.saveStoredFlights = function (list) {
+        if (!Array.isArray(list)) return;
+        try {
+            localStorage.setItem(FLIGHTS_STORAGE_KEY, JSON.stringify(list));
+        } catch (err) {
+            // Ignore storage errors
+        }
+    };
 
     window.getFlightsForRoute = function (fromCode, toCode) {
-        const directMatches = window.TRAVEL_FLIGHTS.filter(
-            (f) => f.from === fromCode && f.to === toCode
+        const allFlights = window.getStoredFlights();
+        const activeDirectMatches = allFlights.filter(
+            (f) => f && f.active !== false && f.from === fromCode && f.to === toCode
         );
-        if (directMatches.length > 0) return directMatches;
+        if (activeDirectMatches.length > 0) return activeDirectMatches;
+
+        // If admin explicitly manages flights on this route and deactivated all of them, return empty
+        const routeExistsInCatalog = allFlights.some(
+            (f) => f && f.from === fromCode && f.to === toCode
+        );
+        if (routeExistsInCatalog) return [];
 
         const hub =
             fromCode !== "BOM" && toCode !== "BOM"

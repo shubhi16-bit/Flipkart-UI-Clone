@@ -250,10 +250,24 @@
                 <div class="page-header">
                     <div>
                         <h1>Flight Schedules</h1>
-                        <p class="page-subtitle">Available flights displayed on the Flipkart Travel page.</p>
+                        <p class="page-subtitle">Add, edit, activate/deactivate, or delete flights displayed on Flipkart Travel.</p>
+                    </div>
+                    <div class="page-actions">
+                        <button type="button" class="btn btn-primary" id="openAddFlightBtn">+ Add Flight</button>
                     </div>
                 </div>
                 <div class="panel-card">
+                    <div class="section-toolbar">
+                        <div class="toolbar-filters">
+                            <input type="search" id="flightSearchInput" class="admin-input" placeholder="Search flight no., airline, or route (e.g. DEL)..." style="min-width: 240px;">
+                            <select id="flightStatusFilter" class="admin-select" aria-label="Filter flights by status">
+                                <option value="all">All Flights</option>
+                                <option value="active">Active Only</option>
+                                <option value="inactive">Inactive Only</option>
+                            </select>
+                        </div>
+                        <span id="flightFilterSummary" class="form-help"></span>
+                    </div>
                     <div class="table-wrap" id="flightsTableContainer"></div>
                 </div>
             </section>
@@ -263,10 +277,23 @@
                 <div class="page-header">
                     <div>
                         <h1>Flight Bookings</h1>
-                        <p class="page-subtitle">All customer flight bookings recorded on Flipkart Travel.</p>
+                        <p class="page-subtitle">View all customer flight bookings, inspect passenger &amp; seat details, and update booking status.</p>
                     </div>
                 </div>
                 <div class="panel-card">
+                    <div class="section-toolbar">
+                        <div class="toolbar-filters">
+                            <input type="search" id="bookingSearchInput" class="admin-input" placeholder="Search by Reference, passenger, or route..." style="min-width: 240px;">
+                            <select id="bookingStatusFilter" class="admin-select" aria-label="Filter bookings by status">
+                                <option value="all">All Statuses</option>
+                                <option value="Confirmed">Confirmed</option>
+                                <option value="Pending">Pending</option>
+                                <option value="Completed">Completed</option>
+                                <option value="Cancelled">Cancelled</option>
+                            </select>
+                        </div>
+                        <span id="bookingFilterSummary" class="form-help"></span>
+                    </div>
                     <div class="table-wrap" id="flightBookingsTableContainer"></div>
                 </div>
             </section>
@@ -464,12 +491,96 @@
         </div>
     </div>
 
+    <!-- FLIGHT MODAL -->
+    <div class="admin-modal-backdrop" id="flightModalBackdrop" hidden>
+        <div class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="flightModalTitle">
+            <div class="admin-modal-header">
+                <h2 id="flightModalTitle">Add Flight</h2>
+                <button type="button" class="modal-close-x" data-close-modal="flightModalBackdrop" aria-label="Close">&times;</button>
+            </div>
+            <form id="flightForm">
+                <div class="admin-modal-body">
+                    <input type="hidden" id="flightId">
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label for="flightAirline">Airline *</label>
+                            <select id="flightAirline" class="admin-select" required></select>
+                        </div>
+                        <div class="form-field">
+                            <label for="flightNum">Flight Number Digits *</label>
+                            <input type="text" id="flightNum" class="admin-input" required placeholder="e.g. 2045">
+                        </div>
+                        <div class="form-field">
+                            <label for="flightFrom">Origin Airport *</label>
+                            <select id="flightFrom" class="admin-select" required></select>
+                        </div>
+                        <div class="form-field">
+                            <label for="flightTo">Destination Airport *</label>
+                            <select id="flightTo" class="admin-select" required></select>
+                        </div>
+                        <div class="form-field">
+                            <label for="flightDep">Departure Time (24h) *</label>
+                            <input type="time" id="flightDep" class="admin-input" required value="09:30">
+                        </div>
+                        <div class="form-field">
+                            <label for="flightDur">Duration (Minutes) *</label>
+                            <input type="number" id="flightDur" class="admin-input" min="30" max="900" required value="135">
+                        </div>
+                        <div class="form-field">
+                            <label for="flightStops">Stops</label>
+                            <select id="flightStops" class="admin-select">
+                                <option value="0">Non-stop</option>
+                                <option value="1">1 Stop</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="flightPrice">Base Fare (₹) *</label>
+                            <input type="number" id="flightPrice" class="admin-input" min="500" required placeholder="e.g. 4499">
+                        </div>
+                        <div class="form-field">
+                            <label for="flightAircraft">Aircraft</label>
+                            <input type="text" id="flightAircraft" class="admin-input" value="Airbus A320neo">
+                        </div>
+                        <div class="form-field">
+                            <label for="flightSeatsLeft">Seats Available</label>
+                            <input type="number" id="flightSeatsLeft" class="admin-input" min="1" max="180" value="8">
+                        </div>
+                        <div class="form-field full">
+                            <label class="checkbox-row">
+                                <input type="checkbox" id="flightActive" checked>
+                                <span>Active (visible in Flipkart Travel flight search)</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="admin-modal-footer">
+                    <button type="button" class="btn btn-secondary" data-close-modal="flightModalBackdrop">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Flight</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- FLIGHT BOOKING DETAILS MODAL -->
+    <div class="admin-modal-backdrop" id="flightBookingModalBackdrop" hidden>
+        <div class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="flightBookingModalTitle">
+            <div class="admin-modal-header">
+                <h2 id="flightBookingModalTitle">Flight Booking Details</h2>
+                <button type="button" class="modal-close-x" data-close-modal="flightBookingModalBackdrop" aria-label="Close">&times;</button>
+            </div>
+            <div class="admin-modal-body" id="flightBookingModalBody"></div>
+            <div class="admin-modal-footer">
+                <button type="button" class="btn btn-secondary" data-close-modal="flightBookingModalBackdrop">Close</button>
+            </div>
+        </div>
+    </div>
+
     <div class="admin-toast" id="adminToast" hidden role="status" aria-live="polite"></div>
 
     <script src="js/products-data.js?v=5"></script>
-    <script src="js/flights-data.js?v=3"></script>
+    <script src="js/flights-data.js?v=4"></script>
     <script src="js/store.js?v=11"></script>
-    <script src="admin.js?v=3"></script>
+    <script src="admin.js?v=4"></script>
 </body>
 
 </html>

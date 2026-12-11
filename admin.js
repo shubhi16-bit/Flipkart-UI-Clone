@@ -145,7 +145,35 @@
         orderFilterSummary: document.getElementById("orderFilterSummary"),
         orderDetailsModalBackdrop: document.getElementById("orderDetailsModalBackdrop"),
         orderDetailsModalTitle: document.getElementById("orderDetailsModalTitle"),
-        orderDetailsModalBody: document.getElementById("orderDetailsModalBody")
+        orderDetailsModalBody: document.getElementById("orderDetailsModalBody"),
+
+        // Flight & Flight Booking controls (Phase 7)
+        openAddFlightBtn: document.getElementById("openAddFlightBtn"),
+        flightSearchInput: document.getElementById("flightSearchInput"),
+        flightStatusFilter: document.getElementById("flightStatusFilter"),
+        flightFilterSummary: document.getElementById("flightFilterSummary"),
+        flightModalBackdrop: document.getElementById("flightModalBackdrop"),
+        flightModalTitle: document.getElementById("flightModalTitle"),
+        flightForm: document.getElementById("flightForm"),
+        flightId: document.getElementById("flightId"),
+        flightAirline: document.getElementById("flightAirline"),
+        flightNum: document.getElementById("flightNum"),
+        flightFrom: document.getElementById("flightFrom"),
+        flightTo: document.getElementById("flightTo"),
+        flightDep: document.getElementById("flightDep"),
+        flightDur: document.getElementById("flightDur"),
+        flightStops: document.getElementById("flightStops"),
+        flightPrice: document.getElementById("flightPrice"),
+        flightAircraft: document.getElementById("flightAircraft"),
+        flightSeatsLeft: document.getElementById("flightSeatsLeft"),
+        flightActive: document.getElementById("flightActive"),
+
+        bookingSearchInput: document.getElementById("bookingSearchInput"),
+        bookingStatusFilter: document.getElementById("bookingStatusFilter"),
+        bookingFilterSummary: document.getElementById("bookingFilterSummary"),
+        flightBookingModalBackdrop: document.getElementById("flightBookingModalBackdrop"),
+        flightBookingModalTitle: document.getElementById("flightBookingModalTitle"),
+        flightBookingModalBody: document.getElementById("flightBookingModalBody")
     };
 
     function showToast(msg) {
@@ -240,15 +268,50 @@
         boxEl.hidden = false;
     }
 
+    const BOOKING_STATUSES = ["Confirmed", "Pending", "Completed", "Cancelled"];
+
     function getFlightsList() {
+        if (typeof window.getStoredFlights === "function") {
+            return window.getStoredFlights();
+        }
         const stored = Store.readStorage(FLIGHTS_STORAGE_KEY, null);
         if (Array.isArray(stored)) return stored;
         return Array.isArray(window.TRAVEL_FLIGHTS) ? window.TRAVEL_FLIGHTS : [];
     }
 
+    function saveFlightsList(list) {
+        if (typeof window.saveStoredFlights === "function") {
+            window.saveStoredFlights(list);
+        } else {
+            Store.writeStorage(FLIGHTS_STORAGE_KEY, list);
+        }
+    }
+
     function getFlightBookingsList() {
         const stored = Store.readStorage(FLIGHT_BOOKINGS_KEY, []);
         return Array.isArray(stored) ? stored : [];
+    }
+
+    function saveFlightBookingsList(list) {
+        Store.writeStorage(FLIGHT_BOOKINGS_KEY, list);
+    }
+
+    function populateFlightDropdowns() {
+        const airlines = window.TRAVEL_AIRLINES || {};
+        dom.flightAirline.innerHTML = Object.values(airlines)
+            .map((a) => `<option value="${Store.escapeHtml(a.code)}">${Store.escapeHtml(a.name)} (${Store.escapeHtml(a.code)})</option>`)
+            .join("");
+
+        const airports = window.TRAVEL_AIRPORTS || [];
+        const airportOpts = airports
+            .map((ap) => `<option value="${Store.escapeHtml(ap.code)}">${Store.escapeHtml(ap.city)} (${Store.escapeHtml(ap.code)})</option>`)
+            .join("");
+        dom.flightFrom.innerHTML = airportOpts;
+        dom.flightTo.innerHTML = airportOpts;
+        if (airports.length >= 2) {
+            dom.flightFrom.value = airports[0].code;
+            dom.flightTo.value = airports[1].code;
+        }
     }
 
     function normalizeOrderStatus(order) {
@@ -1001,11 +1064,34 @@
         openModal(dom.orderDetailsModalBackdrop);
     }
 
-    function renderFlightsTable(flights) {
-        if (!flights.length) {
-            dom.flightsTableContainer.innerHTML = `<div class="empty-state"><strong>No flights scheduled</strong></div>`;
+    /* ================= FLIGHTS MANAGEMENT (PHASE 7) ================= */
+    function renderFlightsTable(allFlights) {
+        const query = (dom.flightSearchInput ? dom.flightSearchInput.value : "").trim().toLowerCase();
+        const statusFilter = dom.flightStatusFilter ? dom.flightStatusFilter.value : "all";
+
+        const filtered = allFlights.filter((f) => {
+            const isActive = f.active !== false;
+            const matchSt =
+                statusFilter === "all" ||
+                (statusFilter === "active" && isActive) ||
+                (statusFilter === "inactive" && !isActive);
+            const hay = `${f.flightNumber || ""} ${f.airline || ""} ${f.from || ""} ${f.to || ""}`.toLowerCase();
+            return matchSt && (!query || hay.includes(query));
+        });
+
+        if (dom.flightFilterSummary) {
+            dom.flightFilterSummary.textContent = `Showing ${filtered.length} of ${allFlights.length} flights`;
+        }
+
+        if (!filtered.length) {
+            dom.flightsTableContainer.innerHTML = `
+                <div class="empty-state">
+                    <strong>No matching flights</strong>
+                    Try clearing the filter or click "+ Add Flight" to schedule a new flight.
+                </div>`;
             return;
         }
+
         dom.flightsTableContainer.innerHTML = `
             <table class="admin-table">
                 <thead>
@@ -1013,69 +1099,262 @@
                         <th>Flight</th>
                         <th>Airline</th>
                         <th>Route</th>
-                        <th>Departure</th>
+                        <th>Schedule</th>
                         <th>Duration</th>
                         <th>Base Fare</th>
                         <th>Status</th>
+                        <th>Actions</th>
                     </tr>
                 </thead>
                 <tbody>
-                    ${flights.map((f) => {
+                    ${filtered.map((f) => {
                         const active = f.active !== false;
+                        const stopsLabel = Number(f.stops || 0) === 0 ? "Non-stop" : `${f.stops} stop`;
                         return `
                             <tr>
-                                <td><strong>${Store.escapeHtml(f.flightNo || f.id)}</strong></td>
+                                <td><strong>${Store.escapeHtml(f.flightNumber || f.id)}</strong></td>
                                 <td>${Store.escapeHtml(f.airline || f.airlineCode || "-")}</td>
-                                <td>${Store.escapeHtml(f.from)} &rarr; ${Store.escapeHtml(f.to)}</td>
-                                <td>${Store.escapeHtml(f.departure || "-")}</td>
-                                <td>${Store.escapeHtml(f.durationText || `${f.durationMins || 0}m`)}</td>
-                                <td><strong>${Store.formatINR(f.price)}</strong></td>
+                                <td><strong>${Store.escapeHtml(f.from)} &rarr; ${Store.escapeHtml(f.to)}</strong></td>
+                                <td>${Store.escapeHtml(f.departureTime || "-")} &ndash; ${Store.escapeHtml(f.arrivalTime || "-")}</td>
+                                <td>${Store.escapeHtml(f.durationLabel || `${f.durationMinutes || 0}m`)} <span class="form-help">(${stopsLabel})</span></td>
+                                <td><strong>${Store.formatINR(f.basePrice)}</strong></td>
                                 <td><span class="status-badge ${active ? "status-active" : "status-inactive"}">${active ? "Active" : "Inactive"}</span></td>
+                                <td>
+                                    <div class="action-group">
+                                        <button type="button" class="btn btn-secondary btn-sm" data-edit-flight="${Store.escapeHtml(f.id)}">Edit</button>
+                                        <button type="button" class="btn btn-sm ${active ? "btn-toggle-off" : "btn-toggle-on"}" data-toggle-flight="${Store.escapeHtml(f.id)}">${active ? "Deactivate" : "Activate"}</button>
+                                        <button type="button" class="btn btn-danger btn-sm" data-delete-flight="${Store.escapeHtml(f.id)}">Delete</button>
+                                    </div>
+                                </td>
                             </tr>`;
                     }).join("")}
                 </tbody>
             </table>`;
     }
 
-    function renderFlightBookingsTable(bookings) {
-        if (!bookings.length) {
+    function openFlightModal(flight) {
+        dom.flightForm.reset();
+        if (flight) {
+            dom.flightModalTitle.textContent = "Edit Flight";
+            dom.flightId.value = flight.id;
+            dom.flightAirline.value = flight.airlineCode || "6E";
+            const digits = String(flight.flightNumber || "").split("-")[1] || String(flight.flightNumber || "").replace(/[^0-9]/g, "");
+            dom.flightNum.value = digits || "1001";
+            dom.flightFrom.value = flight.from || "DEL";
+            dom.flightTo.value = flight.to || "BOM";
+            dom.flightDep.value = flight.departureTime || "09:30";
+            dom.flightDur.value = flight.durationMinutes || 135;
+            dom.flightStops.value = String(flight.stops || 0);
+            dom.flightPrice.value = flight.basePrice || 4499;
+            dom.flightAircraft.value = flight.aircraft || "Airbus A320neo";
+            dom.flightSeatsLeft.value = flight.seatsLeft || 8;
+            dom.flightActive.checked = flight.active !== false;
+        } else {
+            dom.flightModalTitle.textContent = "Add New Flight";
+            dom.flightId.value = "";
+            dom.flightAirline.value = "6E";
+            dom.flightFrom.value = "DEL";
+            dom.flightTo.value = "BOM";
+            dom.flightDep.value = "09:30";
+            dom.flightDur.value = "135";
+            dom.flightStops.value = "0";
+            dom.flightPrice.value = "4499";
+            dom.flightAircraft.value = "Airbus A320neo";
+            dom.flightSeatsLeft.value = "8";
+            dom.flightActive.checked = true;
+        }
+        openModal(dom.flightModalBackdrop);
+        dom.flightNum.focus();
+    }
+
+    function handleFlightSubmit(e) {
+        e.preventDefault();
+        const code = dom.flightAirline.value;
+        const num = dom.flightNum.value.trim().replace(/[^0-9A-Za-z]/g, "");
+        const from = dom.flightFrom.value;
+        const to = dom.flightTo.value;
+        const dep = dom.flightDep.value || "09:30";
+        const dur = Math.max(30, parseInt(dom.flightDur.value, 10) || 120);
+        const stops = parseInt(dom.flightStops.value, 10) || 0;
+        const price = Math.max(500, parseInt(dom.flightPrice.value, 10) || 3999);
+        const aircraft = dom.flightAircraft.value.trim() || "Airbus A320neo";
+        const seatsLeft = Math.max(1, parseInt(dom.flightSeatsLeft.value, 10) || 6);
+        const active = dom.flightActive.checked;
+
+        if (!num) {
+            showToast("Please enter a valid flight number.");
+            return;
+        }
+        if (from === to) {
+            showToast("Origin and destination airports cannot be the same.");
+            return;
+        }
+
+        const layover = stops > 0
+            ? {
+                  airport: from !== "BOM" && to !== "BOM" ? "BOM" : "HYD",
+                  city: from !== "BOM" && to !== "BOM" ? "Mumbai" : "Hyderabad",
+                  duration: "1h 10m"
+              }
+            : null;
+
+        const flights = getFlightsList();
+        const existingId = dom.flightId.value.trim();
+        const id = existingId || `fl-${from.toLowerCase()}-${to.toLowerCase()}-${Date.now().toString(36).slice(-4)}`;
+
+        const built = typeof window.buildFlightRecord === "function"
+            ? window.buildFlightRecord({ id, code, num, from, to, dep, dur, stops, layover, price, aircraft, seatsLeft, active })
+            : { id, airlineCode: code, flightNumber: `${code}-${num}`, from, to, departureTime: dep, durationMinutes: dur, stops, basePrice: price, aircraft, seatsLeft, active };
+
+        if (existingId) {
+            const idx = flights.findIndex((f) => f.id === existingId);
+            if (idx >= 0) flights[idx] = built;
+            showToast(`Updated flight ${built.flightNumber} (${from} → ${to}).`);
+        } else {
+            flights.unshift(built);
+            showToast(`Added flight ${built.flightNumber} (${from} → ${to}).`);
+        }
+
+        saveFlightsList(flights);
+        closeModal(dom.flightModalBackdrop);
+        renderOverviewAndStats();
+    }
+
+    function toggleFlightActive(flightId) {
+        const flights = getFlightsList();
+        const target = flights.find((f) => f.id === flightId);
+        if (!target) return;
+        target.active = target.active === false;
+        saveFlightsList(flights);
+        renderOverviewAndStats();
+        showToast(`Flight ${target.flightNumber} ${target.active ? "activated" : "deactivated"}.`);
+    }
+
+    function deleteFlightById(flightId) {
+        const flights = getFlightsList();
+        const target = flights.find((f) => f.id === flightId);
+        if (!target) return;
+        saveFlightsList(flights.filter((f) => f.id !== flightId));
+        renderOverviewAndStats();
+        showToast(`Deleted flight ${target.flightNumber}.`);
+    }
+
+    /* ================= FLIGHT BOOKINGS MANAGEMENT (PHASE 7) ================= */
+    function renderFlightBookingsTable(allBookings) {
+        const query = (dom.bookingSearchInput ? dom.bookingSearchInput.value : "").trim().toLowerCase();
+        const statusFilter = dom.bookingStatusFilter ? dom.bookingStatusFilter.value : "all";
+
+        const filtered = allBookings.filter((bk) => {
+            const status = bk.status || "Confirmed";
+            const matchSt = statusFilter === "all" || status.toLowerCase() === statusFilter.toLowerCase();
+            const firstLeg = Array.isArray(bk.flights) && bk.flights[0] ? bk.flights[0] : null;
+            const paxNames = Array.isArray(bk.passengers) ? bk.passengers.map((p) => p.fullName || p.name || "").join(" ") : "";
+            const hay = `${bk.reference || bk.id || ""} ${paxNames} ${bk.userId || ""} ${firstLeg ? `${firstLeg.from} ${firstLeg.to} ${firstLeg.flightNumber}` : ""}`.toLowerCase();
+            return matchSt && (!query || hay.includes(query));
+        });
+
+        if (dom.bookingFilterSummary) {
+            dom.bookingFilterSummary.textContent = `Showing ${filtered.length} of ${allBookings.length} bookings`;
+        }
+
+        if (!filtered.length) {
             dom.flightBookingsTableContainer.innerHTML = `
                 <div class="empty-state">
-                    <strong>No flight bookings yet</strong>
-                    Flight bookings made on Flipkart Travel will appear here.
+                    <strong>No flight bookings found</strong>
+                    ${allBookings.length ? "Try clearing the search or status filter." : "Flight bookings made on Flipkart Travel will appear here."}
                 </div>`;
             return;
         }
+
         dom.flightBookingsTableContainer.innerHTML = `
             <table class="admin-table">
                 <thead>
                     <tr>
                         <th>Reference</th>
-                        <th>Route</th>
-                        <th>Flight</th>
-                        <th>Passengers</th>
+                        <th>Route &amp; Flight</th>
+                        <th>Customer / Pax</th>
+                        <th>Booked On</th>
                         <th>Total Fare</th>
-                        <th>Status</th>
+                        <th>Update Status</th>
+                        <th>Details</th>
                     </tr>
                 </thead>
                 <tbody>
-                    ${bookings.map((bk) => {
+                    ${filtered.map((bk) => {
+                        const ref = bk.reference || bk.id || "-";
                         const status = bk.status || "Confirmed";
-                        const flightLabel = bk.outbound ? `${bk.outbound.flightNo || ""} (${bk.outbound.airline || ""})` : "-";
-                        const routeLabel = bk.search ? `${bk.search.from} → ${bk.search.to}` : "-";
+                        const legs = Array.isArray(bk.flights) ? bk.flights : [];
+                        const legSummary = legs.length
+                            ? legs.map((l) => `${l.from} → ${l.to} (${l.flightNumber})`).join(" • ")
+                            : "-";
                         const paxCount = Array.isArray(bk.passengers) ? bk.passengers.length : 1;
+                        const primaryPax = Array.isArray(bk.passengers) && bk.passengers[0]
+                            ? bk.passengers[0].fullName || bk.passengers[0].name || "Passenger"
+                            : "Passenger";
+                        const totalFare = (bk.fare && bk.fare.grandTotal) || bk.totalFare || 0;
                         return `
                             <tr>
-                                <td><strong>${Store.escapeHtml(bk.ref || bk.id || "-")}</strong></td>
-                                <td>${Store.escapeHtml(routeLabel)}</td>
-                                <td>${Store.escapeHtml(flightLabel)}</td>
-                                <td>${paxCount}</td>
-                                <td><strong>${Store.formatINR(bk.totalFare || 0)}</strong></td>
-                                <td><span class="status-badge ${statusClass(status)}">${Store.escapeHtml(status)}</span></td>
+                                <td><strong>${Store.escapeHtml(ref)}</strong></td>
+                                <td>${Store.escapeHtml(legSummary)}</td>
+                                <td>
+                                    ${Store.escapeHtml(primaryPax)} (${paxCount} pax)
+                                    ${bk.userId ? `<div class="form-help">${Store.escapeHtml(bk.userId)}</div>` : ""}
+                                </td>
+                                <td>${Store.escapeHtml(bk.bookedAt || "-")}</td>
+                                <td><strong>${Store.formatINR(totalFare)}</strong></td>
+                                <td>
+                                    <select class="admin-select" data-booking-status="${Store.escapeHtml(bk.id || ref)}" aria-label="Booking status for ${Store.escapeHtml(ref)}">
+                                        ${BOOKING_STATUSES.map((st) => `<option value="${st}"${st.toLowerCase() === status.toLowerCase() ? " selected" : ""}>${st}</option>`).join("")}
+                                    </select>
+                                </td>
+                                <td>
+                                    <button type="button" class="btn btn-secondary btn-sm" data-view-booking="${Store.escapeHtml(bk.id || ref)}">View</button>
+                                </td>
                             </tr>`;
                     }).join("")}
                 </tbody>
             </table>`;
+    }
+
+    function openFlightBookingModal(bookingKey) {
+        const bk = getFlightBookingsList().find((item) => item && (item.id === bookingKey || item.reference === bookingKey));
+        if (!bk) return;
+        const ref = bk.reference || bk.id || "-";
+        const status = bk.status || "Confirmed";
+        const legs = Array.isArray(bk.flights) ? bk.flights : [];
+        const paxList = Array.isArray(bk.passengers) ? bk.passengers : [];
+        const totalFare = (bk.fare && bk.fare.grandTotal) || bk.totalFare || 0;
+
+        dom.flightBookingModalTitle.textContent = `Flight Booking ${ref}`;
+        dom.flightBookingModalBody.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                <div>
+                    <strong>${Store.escapeHtml(bk.tripType || "One Way")} &bull; ${Store.escapeHtml(bk.cabinClass || "Economy")}</strong>
+                    <div class="form-help">Booked: ${Store.escapeHtml(bk.bookedAt || "-")}${bk.userId ? ` • User: ${Store.escapeHtml(bk.userId)}` : ""}</div>
+                </div>
+                <span class="status-badge ${statusClass(status)}">${Store.escapeHtml(status)}</span>
+            </div>
+            <div style="background:#fafafa;border:1px solid #eeeeee;border-radius:4px;padding:10px 12px;margin-bottom:12px;font-size:13px;">
+                <strong>Flight Legs</strong>
+                ${legs.map((l) => `
+                    <div style="margin-top:6px;">
+                        <strong>${Store.escapeHtml(l.airline)} ${Store.escapeHtml(l.flightNumber)}</strong>: ${Store.escapeHtml(l.from)} &rarr; ${Store.escapeHtml(l.to)}
+                        (${Store.escapeHtml(l.departureTime)} &ndash; ${Store.escapeHtml(l.arrivalTime)}, ${Store.escapeHtml(l.date || "")})
+                    </div>`).join("")}
+            </div>
+            <div style="margin-bottom:12px;font-size:13px;">
+                <strong>Passengers (${paxList.length})</strong>
+                ${paxList.map((p) => `
+                    <div style="padding:6px 0;border-bottom:1px solid #f0f0f0;display:flex;justify-content:space-between;">
+                        <span>${Store.escapeHtml(p.fullName || p.name || "Passenger")} (${Store.escapeHtml(p.gender || "-")}, Age ${Store.escapeHtml(p.age || "-")})</span>
+                        <span>Seat: <strong>${Store.escapeHtml(p.seatLabel || "Auto")}</strong></span>
+                    </div>`).join("")}
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:14px;padding-top:8px;border-top:1px solid #e6e6e6;">
+                <span>Payment: ${Store.escapeHtml(bk.paymentMethod || "-")}</span>
+                <strong>Total Fare: ${Store.formatINR(totalFare)}</strong>
+            </div>`;
+        openModal(dom.flightBookingModalBackdrop);
     }
 
     /* ================= INIT & EVENTS ================= */
@@ -1086,6 +1365,7 @@
         dom.sidebarAdminMeta.textContent = `${adminUser.email} • ${adminUser.userId}`;
 
         populateCategoryDropdowns();
+        populateFlightDropdowns();
         updateFolderUI();
 
         // Sidebar navigation
@@ -1123,10 +1403,64 @@
                 closeModal(document.getElementById(btn.dataset.closeModal));
             });
         });
-        [dom.productModalBackdrop, dom.bannerModalBackdrop, dom.offerModalBackdrop, dom.orderDetailsModalBackdrop].forEach((bd) => {
+        [
+            dom.productModalBackdrop,
+            dom.bannerModalBackdrop,
+            dom.offerModalBackdrop,
+            dom.orderDetailsModalBackdrop,
+            dom.flightModalBackdrop,
+            dom.flightBookingModalBackdrop
+        ].forEach((bd) => {
             bd.addEventListener("click", (e) => {
                 if (e.target === bd) closeModal(bd);
             });
+        });
+
+        // Flight events (Phase 7)
+        dom.openAddFlightBtn.addEventListener("click", () => openFlightModal(null));
+        dom.flightSearchInput.addEventListener("input", () => renderFlightsTable(getFlightsList()));
+        dom.flightStatusFilter.addEventListener("change", () => renderFlightsTable(getFlightsList()));
+        dom.flightForm.addEventListener("submit", handleFlightSubmit);
+        dom.flightsTableContainer.addEventListener("click", (e) => {
+            const editBtn = e.target.closest("[data-edit-flight]");
+            if (editBtn) {
+                const fl = getFlightsList().find((item) => item.id === editBtn.dataset.editFlight);
+                if (fl) openFlightModal(fl);
+                return;
+            }
+            const toggleBtn = e.target.closest("[data-toggle-flight]");
+            if (toggleBtn) {
+                toggleFlightActive(toggleBtn.dataset.toggleFlight);
+                return;
+            }
+            const delBtn = e.target.closest("[data-delete-flight]");
+            if (delBtn) {
+                deleteFlightById(delBtn.dataset.deleteFlight);
+            }
+        });
+
+        // Flight Booking events (Phase 7)
+        dom.bookingSearchInput.addEventListener("input", () => renderFlightBookingsTable(getFlightBookingsList()));
+        dom.bookingStatusFilter.addEventListener("change", () => renderFlightBookingsTable(getFlightBookingsList()));
+        dom.flightBookingsTableContainer.addEventListener("change", (e) => {
+            const sel = e.target.closest("[data-booking-status]");
+            if (!sel) return;
+            const key = sel.dataset.bookingStatus;
+            const nextStatus = sel.value;
+            const bookings = getFlightBookingsList();
+            const target = bookings.find((bk) => bk && (bk.id === key || bk.reference === key));
+            if (target) {
+                target.status = nextStatus;
+                saveFlightBookingsList(bookings);
+                renderOverviewAndStats();
+                showToast(`Booking ${target.reference || target.id} updated to ${nextStatus}.`);
+            }
+        });
+        dom.flightBookingsTableContainer.addEventListener("click", (e) => {
+            const viewBtn = e.target.closest("[data-view-booking]");
+            if (viewBtn) {
+                openFlightBookingModal(viewBtn.dataset.viewBooking);
+            }
         });
 
         // Order events (Phase 6)
