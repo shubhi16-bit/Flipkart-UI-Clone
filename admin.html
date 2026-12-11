@@ -6,62 +6,242 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard — Flipkart</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffe500'/%3E%3Ctext x='16' y='24' text-anchor='middle' font-family='Arial,sans-serif' font-size='22' font-weight='900' font-style='italic' fill='%232874f0'%3Ef%3C/text%3E%3C/svg%3E">
-    <link rel="stylesheet" href="style.css?v=8">
-    <style>
-        body { background: #f1f3f6; margin: 0; font-family: "Inter", "Segoe UI", Arial, sans-serif; color: #212121; }
-        .admin-topbar { background: #2874f0; color: #fff; height: 56px; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; box-shadow: 0 1px 4px rgba(0,0,0,0.12); }
-        .admin-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; color: #fff; text-decoration: none; }
-        .admin-brand-f { width: 26px; height: 26px; border-radius: 4px; background: #ffe500; color: #2874f0; display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-style: italic; }
-        .admin-topbar-actions { display: flex; align-items: center; gap: 14px; font-size: 13px; }
-        .admin-btn { padding: 7px 14px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.35); background: transparent; color: #fff; font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none; }
-        .admin-btn:hover { background: rgba(255,255,255,0.12); }
-        .admin-shell { max-width: 1180px; margin: 24px auto; padding: 0 20px; }
-        .admin-welcome-card { background: #fff; border: 1px solid #e0e0e0; border-radius: 4px; padding: 24px; }
-        .admin-welcome-card h1 { margin: 0 0 8px; font-size: 20px; }
-        .admin-welcome-card p { margin: 0; color: #616161; font-size: 14px; }
-    </style>
+    <link rel="stylesheet" href="admin.css?v=1">
 </head>
 
 <body>
+    <!-- Top Bar -->
     <header class="admin-topbar">
-        <a href="admin.html" class="admin-brand">
-            <span class="admin-brand-f">f</span>
-            <span>Flipkart Admin</span>
-        </a>
-        <div class="admin-topbar-actions">
-            <span id="adminUserLabel">Admin</span>
-            <a href="index.html" class="admin-btn">View Storefront</a>
-            <button type="button" class="admin-btn" id="adminLogoutBtn">Logout</button>
+        <div class="admin-topbar-left">
+            <button type="button" class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Toggle navigation">&#9776;</button>
+            <a href="admin.html" class="admin-brand">
+                <span class="admin-brand-f">f</span>
+                <span>Flipkart</span>
+                <span class="admin-brand-tag">Admin</span>
+            </a>
+        </div>
+        <div class="admin-topbar-right">
+            <div class="admin-user-chip">
+                <span class="admin-avatar" id="adminAvatar">A</span>
+                <span id="adminUserLabel">Admin</span>
+            </div>
+            <a href="index.html" class="topbar-btn">Storefront</a>
+            <button type="button" class="topbar-btn topbar-btn-logout" id="adminLogoutBtn">Logout</button>
         </div>
     </header>
 
-    <main class="admin-shell">
-        <section class="admin-welcome-card">
-            <h1 id="adminWelcomeTitle">Admin Dashboard</h1>
-            <p id="adminWelcomeMeta">Authorized administrator session active.</p>
-        </section>
-    </main>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Dashboard Shell -->
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar" id="adminSidebar" aria-label="Admin Navigation">
+            <div>
+                <div class="sidebar-group-label">Dashboard</div>
+                <nav class="sidebar-nav">
+                    <button type="button" class="nav-item active" data-section="overview">
+                        <span>Overview</span>
+                    </button>
+                </nav>
+
+                <div class="sidebar-group-label">Storefront</div>
+                <nav class="sidebar-nav">
+                    <button type="button" class="nav-item" data-section="products">
+                        <span>Products</span>
+                        <span class="nav-count" id="navCountProducts">0</span>
+                    </button>
+                    <button type="button" class="nav-item" data-section="banners">
+                        <span>Banners</span>
+                        <span class="nav-count" id="navCountBanners">0</span>
+                    </button>
+                    <button type="button" class="nav-item" data-section="offers">
+                        <span>Offers</span>
+                        <span class="nav-count" id="navCountOffers">0</span>
+                    </button>
+                    <button type="button" class="nav-item" data-section="orders">
+                        <span>Orders</span>
+                        <span class="nav-count" id="navCountOrders">0</span>
+                    </button>
+                </nav>
+
+                <div class="sidebar-group-label">Travel</div>
+                <nav class="sidebar-nav">
+                    <button type="button" class="nav-item" data-section="flights">
+                        <span>Flights</span>
+                        <span class="nav-count" id="navCountFlights">0</span>
+                    </button>
+                    <button type="button" class="nav-item" data-section="flight-bookings">
+                        <span>Flight Bookings</span>
+                        <span class="nav-count" id="navCountFlightBookings">0</span>
+                    </button>
+                </nav>
+            </div>
+
+            <div class="sidebar-footer">
+                <strong id="sidebarAdminName">Admin</strong>
+                <span id="sidebarAdminMeta">ID: usr-admin</span>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="admin-main">
+            <!-- OVERVIEW SECTION -->
+            <section class="admin-section" id="section-overview" data-panel="overview">
+                <div class="page-header">
+                    <div>
+                        <h1>Dashboard Overview</h1>
+                        <p class="page-subtitle">Live summary of products, orders, banners, and flights stored locally.</p>
+                    </div>
+                    <div class="page-actions">
+                        <button type="button" class="btn btn-secondary" id="refreshDashboardBtn">Refresh Data</button>
+                        <a href="index.html" class="btn btn-primary">Open Storefront</a>
+                    </div>
+                </div>
+
+                <!-- 6 Live Summary Cards -->
+                <div class="kpi-grid" aria-label="Key metrics">
+                    <button type="button" class="kpi-card" data-jump="products">
+                        <div class="kpi-label">Products</div>
+                        <div class="kpi-value" id="kpiProducts">0</div>
+                        <div class="kpi-sub" id="kpiProductsSub">In catalog</div>
+                    </button>
+
+                    <button type="button" class="kpi-card kpi-orders" data-jump="orders">
+                        <div class="kpi-label">Orders</div>
+                        <div class="kpi-value" id="kpiOrders">0</div>
+                        <div class="kpi-sub" id="kpiOrdersSub">Total placed</div>
+                    </button>
+
+                    <button type="button" class="kpi-card kpi-pending" data-jump="orders">
+                        <div class="kpi-label">Pending Orders</div>
+                        <div class="kpi-value" id="kpiPendingOrders">0</div>
+                        <div class="kpi-sub">Awaiting delivery</div>
+                    </button>
+
+                    <button type="button" class="kpi-card kpi-delivered" data-jump="orders">
+                        <div class="kpi-label">Delivered Orders</div>
+                        <div class="kpi-value" id="kpiDeliveredOrders">0</div>
+                        <div class="kpi-sub">Completed</div>
+                    </button>
+
+                    <button type="button" class="kpi-card kpi-banners" data-jump="banners">
+                        <div class="kpi-label">Active Banners</div>
+                        <div class="kpi-value" id="kpiActiveBanners">0</div>
+                        <div class="kpi-sub" id="kpiBannersSub">Of 0 total</div>
+                    </button>
+
+                    <button type="button" class="kpi-card kpi-flights" data-jump="flights">
+                        <div class="kpi-label">Available Flights</div>
+                        <div class="kpi-value" id="kpiFlights">0</div>
+                        <div class="kpi-sub" id="kpiFlightsSub">Active schedules</div>
+                    </button>
+                </div>
+
+                <div class="overview-grid">
+                    <!-- Recent Orders Snapshot -->
+                    <div class="panel-card">
+                        <div class="panel-card-header">
+                            <h2>Recent Customer Orders</h2>
+                            <button type="button" class="btn btn-secondary" data-jump="orders">View All</button>
+                        </div>
+                        <div class="table-wrap" id="overviewRecentOrders"></div>
+                    </div>
+
+                    <!-- Active Banners Snapshot -->
+                    <div class="panel-card">
+                        <div class="panel-card-header">
+                            <h2>Active Homepage Banners</h2>
+                            <button type="button" class="btn btn-secondary" data-jump="banners">Manage</button>
+                        </div>
+                        <div class="panel-card-body" id="overviewBannersPreview"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PRODUCTS SECTION -->
+            <section class="admin-section" id="section-products" data-panel="products" hidden>
+                <div class="page-header">
+                    <div>
+                        <h1>Products Catalog</h1>
+                        <p class="page-subtitle">All products currently available in the store.</p>
+                    </div>
+                </div>
+                <div class="panel-card">
+                    <div class="table-wrap" id="productsTableContainer"></div>
+                </div>
+            </section>
+
+            <!-- BANNERS SECTION -->
+            <section class="admin-section" id="section-banners" data-panel="banners" hidden>
+                <div class="page-header">
+                    <div>
+                        <h1>Homepage Banners</h1>
+                        <p class="page-subtitle">Promotional banners rendered on the customer homepage at original aspect ratio.</p>
+                    </div>
+                </div>
+                <div class="panel-card">
+                    <div class="panel-card-body" id="bannersListContainer"></div>
+                </div>
+            </section>
+
+            <!-- OFFERS SECTION -->
+            <section class="admin-section" id="section-offers" data-panel="offers" hidden>
+                <div class="page-header">
+                    <div>
+                        <h1>Store Offers</h1>
+                        <p class="page-subtitle">Active promotional offers and discount campaigns.</p>
+                    </div>
+                </div>
+                <div class="panel-card">
+                    <div class="table-wrap" id="offersTableContainer"></div>
+                </div>
+            </section>
+
+            <!-- ORDERS SECTION -->
+            <section class="admin-section" id="section-orders" data-panel="orders" hidden>
+                <div class="page-header">
+                    <div>
+                        <h1>Customer Orders</h1>
+                        <p class="page-subtitle">All orders placed by customers across the storefront.</p>
+                    </div>
+                </div>
+                <div class="panel-card">
+                    <div class="table-wrap" id="ordersTableContainer"></div>
+                </div>
+            </section>
+
+            <!-- FLIGHTS SECTION -->
+            <section class="admin-section" id="section-flights" data-panel="flights" hidden>
+                <div class="page-header">
+                    <div>
+                        <h1>Flight Schedules</h1>
+                        <p class="page-subtitle">Available flights displayed on the Flipkart Travel page.</p>
+                    </div>
+                </div>
+                <div class="panel-card">
+                    <div class="table-wrap" id="flightsTableContainer"></div>
+                </div>
+            </section>
+
+            <!-- FLIGHT BOOKINGS SECTION -->
+            <section class="admin-section" id="section-flight-bookings" data-panel="flight-bookings" hidden>
+                <div class="page-header">
+                    <div>
+                        <h1>Flight Bookings</h1>
+                        <p class="page-subtitle">All customer flight bookings recorded on Flipkart Travel.</p>
+                    </div>
+                </div>
+                <div class="panel-card">
+                    <div class="table-wrap" id="flightBookingsTableContainer"></div>
+                </div>
+            </section>
+        </main>
+    </div>
 
     <script src="js/products-data.js?v=5"></script>
+    <script src="js/flights-data.js?v=3"></script>
     <script src="js/store.js?v=9"></script>
-    <script>
-        (function () {
-            const Store = window.FlipkartStore;
-            const admin = Store && Store.requireAdmin();
-            if (!admin) return;
-            const label = document.getElementById("adminUserLabel");
-            const meta = document.getElementById("adminWelcomeMeta");
-            if (label) label.textContent = `${admin.name} (${admin.userId})`;
-            if (meta) meta.textContent = `Signed in as ${admin.email} • Role: ${admin.role} • ID: ${admin.userId}`;
-            const logoutBtn = document.getElementById("adminLogoutBtn");
-            if (logoutBtn) {
-                logoutBtn.addEventListener("click", function () {
-                    Store.logoutUser();
-                    window.location.href = "login.html";
-                });
-            }
-        })();
-    </script>
+    <script src="admin.js?v=1"></script>
 </body>
 
 </html>
