@@ -4,11 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Flipkart Travel — Flight Booking</title>
+    <title>Flipkart Travel — Book Domestic Flights</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffe500'/%3E%3Ctext x='16' y='24' text-anchor='middle' font-family='Arial,sans-serif' font-size='22' font-weight='900' font-style='italic' fill='%232874f0'%3Ef%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="style.css?v=4">
     <link rel="stylesheet" href="pages.css?v=7">
-    <link rel="stylesheet" href="travel.css?v=1">
+    <link rel="stylesheet" href="travel.css?v=2">
 </head>
 
 <body class="travel-page-body">
@@ -35,25 +35,262 @@
     </nav>
 
     <main class="travel-main">
+
+        <!-- HERO & PROMOTIONAL BANNER -->
         <section class="travel-hero-banner" aria-label="Flipkart Travel Flights">
-            <div class="travel-container">
+            <div class="travel-container travel-hero-grid">
                 <div class="travel-hero-content">
-                    <span class="travel-hero-badge">Flipkart Travel &bull; Demo Flight Booking</span>
-                    <h1>Book Domestic Flights Across India</h1>
-                    <p>Compare demo fares, explore schedules across major Indian cities, and experience end-to-end flight booking right inside Flipkart.</p>
+                    <span class="travel-hero-badge">Flipkart Travel &bull; Interactive Demo Flight Portal</span>
+                    <h1>Fly Smarter Across India</h1>
+                    <p>Search One-Way, Round-Trip, or Multi-City domestic flights with instant fare comparison and quick demo booking.</p>
+                </div>
+
+                <div class="travel-hero-promo" aria-label="Featured travel promo">
+                    <span class="promo-pill-tag">DEMO TRAVEL OFFER</span>
+                    <strong>Save up to ₹1,200 on Domestic Flights</strong>
+                    <p>Use demo code <code>FKFLY</code> &bull; Zero convenience fee preview</p>
                 </div>
             </div>
         </section>
 
-        <div class="travel-container travel-stage" id="travelStage">
-            <div class="travel-init-card">
-                <h2>Flight Booking Portal Connected</h2>
-                <p>Navigation from the Flipkart Travel header button is live. The full flight search card, live filters, passenger checkout, and booking history will be built step-by-step in Phases 2&ndash;6.</p>
-                <div class="travel-init-actions">
-                    <a href="index.html" class="primary-btn" style="text-decoration:none;">&larr; Return to Shopping Homepage</a>
+        <!-- MAIN FLIGHT SEARCH VIEW -->
+        <div class="travel-container travel-stage" id="travelSearchView">
+
+            <!-- ROUNDED FLIGHT SEARCH CARD -->
+            <section class="flight-search-card" aria-label="Flight search form">
+                <form id="flightSearchForm" novalidate>
+
+                    <!-- Row 1: Trip Type + Demo Tag -->
+                    <div class="search-card-top">
+                        <div class="trip-type-group" role="radiogroup" aria-label="Trip type">
+                            <label class="trip-pill active" data-trip-pill="oneway">
+                                <input type="radio" name="tripType" value="oneway" checked>
+                                <span class="trip-dot"></span>
+                                <span>One Way</span>
+                            </label>
+                            <label class="trip-pill" data-trip-pill="roundtrip">
+                                <input type="radio" name="tripType" value="roundtrip">
+                                <span class="trip-dot"></span>
+                                <span>Round Trip</span>
+                            </label>
+                            <label class="trip-pill" data-trip-pill="multicity">
+                                <input type="radio" name="tripType" value="multicity">
+                                <span class="trip-dot"></span>
+                                <span>Multi-City</span>
+                            </label>
+                        </div>
+
+                        <span class="search-demo-caption">Domestic Demo Flights &bull; Instant Confirmation Simulation</span>
+                    </div>
+
+                    <!-- Row 2A: STANDARD ONE-WAY / ROUND-TRIP GRID -->
+                    <div class="search-fields-grid" id="standardSearchGrid">
+
+                        <!-- FROM AIRPORT -->
+                        <div class="search-field-box airport-field" id="fromFieldBox">
+                            <label class="field-kicker" for="fromAirportInput">FROM</label>
+                            <input
+                                type="text"
+                                id="fromAirportInput"
+                                class="airport-main-input"
+                                autocomplete="off"
+                                value="Delhi (DEL)"
+                                placeholder="City or Airport"
+                                aria-label="Departure city or airport"
+                                aria-expanded="false"
+                            >
+                            <span class="field-subtext" id="fromAirportSub">DEL, Indira Gandhi International Airport</span>
+                            <div class="airport-dropdown" id="fromAirportDropdown" role="listbox" hidden></div>
+                        </div>
+
+                        <!-- SWAP BUTTON -->
+                        <button type="button" class="swap-airports-btn" id="swapAirportsBtn" aria-label="Swap departure and destination airports" title="Swap From &amp; To">
+                            &#8646;
+                        </button>
+
+                        <!-- TO AIRPORT -->
+                        <div class="search-field-box airport-field" id="toFieldBox">
+                            <label class="field-kicker" for="toAirportInput">TO</label>
+                            <input
+                                type="text"
+                                id="toAirportInput"
+                                class="airport-main-input"
+                                autocomplete="off"
+                                value="Mumbai (BOM)"
+                                placeholder="City or Airport"
+                                aria-label="Destination city or airport"
+                                aria-expanded="false"
+                            >
+                            <span class="field-subtext" id="toAirportSub">BOM, Chhatrapati Shivaji Maharaj Intl</span>
+                            <div class="airport-dropdown" id="toAirportDropdown" role="listbox" hidden></div>
+                        </div>
+
+                        <!-- DEPARTURE DATE -->
+                        <div class="search-field-box date-field">
+                            <label class="field-kicker" for="departureDateInput">DEPARTURE</label>
+                            <input type="date" id="departureDateInput" class="date-native-input" required>
+                            <span class="field-subtext" id="departureDateSub">Select date</span>
+                        </div>
+
+                        <!-- RETURN DATE -->
+                        <div class="search-field-box date-field return-field disabled-return" id="returnDateBox">
+                            <div class="return-kicker-row">
+                                <label class="field-kicker" for="returnDateInput">RETURN</label>
+                                <button type="button" class="clear-return-btn" id="clearReturnBtn" title="Switch to One Way" aria-label="Remove return date" hidden>&times;</button>
+                            </div>
+                            <input type="date" id="returnDateInput" class="date-native-input" disabled>
+                            <span class="field-subtext" id="returnDateSub">Tap to add return date</span>
+                        </div>
+
+                        <!-- TRAVELLERS & CLASS -->
+                        <div class="search-field-box traveller-field" id="travellerFieldBox">
+                            <button type="button" class="traveller-trigger-btn" id="travellerTriggerBtn" aria-expanded="false" aria-haspopup="dialog">
+                                <span class="field-kicker">TRAVELLERS &amp; CLASS</span>
+                                <span class="traveller-primary" id="travellerSummaryMain">1 Traveller</span>
+                                <span class="field-subtext" id="travellerSummarySub">Economy</span>
+                            </button>
+
+                            <!-- TRAVELLERS & CLASS POPOVER -->
+                            <div class="traveller-popover" id="travellerPopover" role="dialog" aria-label="Select travellers and cabin class" hidden>
+                                <div class="popover-section">
+                                    <div class="pax-counter-row">
+                                        <div>
+                                            <strong>Adults</strong>
+                                            <span>12+ years</span>
+                                        </div>
+                                        <div class="pax-stepper">
+                                            <button type="button" class="pax-btn" data-pax-dec="adults" aria-label="Decrease adults">&minus;</button>
+                                            <span id="adultsCount">1</span>
+                                            <button type="button" class="pax-btn" data-pax-inc="adults" aria-label="Increase adults">+</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="pax-counter-row">
+                                        <div>
+                                            <strong>Children</strong>
+                                            <span>2 &ndash; 12 years</span>
+                                        </div>
+                                        <div class="pax-stepper">
+                                            <button type="button" class="pax-btn" data-pax-dec="children" aria-label="Decrease children">&minus;</button>
+                                            <span id="childrenCount">0</span>
+                                            <button type="button" class="pax-btn" data-pax-inc="children" aria-label="Increase children">+</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="pax-counter-row">
+                                        <div>
+                                            <strong>Infants</strong>
+                                            <span>Under 2 years (max 1 per adult)</span>
+                                        </div>
+                                        <div class="pax-stepper">
+                                            <button type="button" class="pax-btn" data-pax-dec="infants" aria-label="Decrease infants">&minus;</button>
+                                            <span id="infantsCount">0</span>
+                                            <button type="button" class="pax-btn" data-pax-inc="infants" aria-label="Increase infants">+</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="popover-section">
+                                    <span class="popover-label">CHOOSE CABIN CLASS</span>
+                                    <div class="cabin-class-pills" id="cabinClassGroup">
+                                        <button type="button" class="cabin-pill active" data-cabin="Economy">Economy</button>
+                                        <button type="button" class="cabin-pill" data-cabin="Premium Economy">Premium Economy</button>
+                                        <button type="button" class="cabin-pill" data-cabin="Business Class">Business Class</button>
+                                    </div>
+                                </div>
+
+                                <p class="popover-hint" id="paxRuleHint">Maximum 9 seated travellers (Adults + Children).</p>
+
+                                <div class="popover-footer">
+                                    <button type="button" class="primary-btn" id="applyTravellersBtn">Apply</button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Row 2B: MULTI-CITY LEGS CONTAINER (Hidden unless Multi-City selected) -->
+                    <div class="multicity-wrap" id="multiCityWrap" hidden>
+                        <div class="multicity-legs" id="multiCityLegs"></div>
+                        <div class="multicity-footer-row">
+                            <button type="button" class="add-city-btn" id="addCityLegBtn">+ Add Another City</button>
+                            <button type="button" class="mc-traveller-btn" id="mcTravellerShortcutBtn">
+                                Travellers &amp; Class: <strong id="mcTravellerSummary">1 Traveller, Economy</strong>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Row 3: Special Fare Chips + Search Button -->
+                    <div class="search-card-bottom">
+                        <div class="special-fares-row" role="radiogroup" aria-label="Special fare type">
+                            <span class="special-fare-label">Special Fares:</span>
+                            <label class="fare-chip active" data-fare-chip="regular">
+                                <input type="radio" name="specialFare" value="regular" checked>
+                                <span>Regular</span>
+                            </label>
+                            <label class="fare-chip" data-fare-chip="student">
+                                <input type="radio" name="specialFare" value="student">
+                                <span>Student</span>
+                            </label>
+                            <label class="fare-chip" data-fare-chip="senior">
+                                <input type="radio" name="specialFare" value="senior">
+                                <span>Senior Citizen</span>
+                            </label>
+                            <label class="fare-chip" data-fare-chip="armed">
+                                <input type="radio" name="specialFare" value="armed">
+                                <span>Armed Forces</span>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="search-flights-btn" id="searchFlightsBtn">
+                            SEARCH FLIGHTS
+                        </button>
+                    </div>
+
+                    <!-- Validation Feedback Banner -->
+                    <div class="search-error-banner" id="searchValidationError" role="alert" hidden></div>
+
+                </form>
+            </section>
+
+            <!-- VALIDATED SEARCH READY STATUS / PHASE 3 RESULTS MOUNT -->
+            <section class="search-status-panel" id="searchStatusPanel" hidden aria-live="polite"></section>
+
+            <!-- PROMOTIONAL FLIGHT OFFERS -->
+            <section class="travel-section" aria-label="Exclusive flight deals">
+                <div class="travel-section-head">
+                    <div>
+                        <h2>Flight Offers &amp; Deals</h2>
+                        <p>Demo savings available across popular domestic routes</p>
+                    </div>
                 </div>
-            </div>
+                <div class="promo-offers-grid" id="promoOffersGrid"></div>
+            </section>
+
+            <!-- POPULAR DOMESTIC ROUTES (ONE-CLICK FILL) -->
+            <section class="travel-section" aria-label="Popular domestic flight routes">
+                <div class="travel-section-head">
+                    <div>
+                        <h2>Popular Domestic Routes</h2>
+                        <p>Click any route to autofill the flight search bar</p>
+                    </div>
+                </div>
+                <div class="popular-routes-grid" id="popularRoutesGrid"></div>
+            </section>
+
         </div>
+
+        <!-- MY BOOKINGS PLACEHOLDER VIEW (Populated in Phase 6) -->
+        <div class="travel-container travel-stage" id="travelBookingsView" hidden>
+            <section class="flight-search-card">
+                <h2>My Flight Bookings</h2>
+                <p class="muted-text" style="margin-top:8px;">Saved demo flight reservations will appear here once booking history is connected in Phase 6.</p>
+                <div style="margin-top:16px;">
+                    <button type="button" class="primary-btn" id="backToFlightSearchBtn">&larr; Search Flights</button>
+                </div>
+            </section>
+        </div>
+
     </main>
 
     <!-- Reused Flipkart Footer & Modals -->
@@ -62,7 +299,8 @@
     <script src="js/products-data.js?v=3"></script>
     <script src="js/store.js?v=6"></script>
     <script src="js/layout.js?v=7"></script>
-    <script src="travel.js?v=1"></script>
+    <script src="js/flights-data.js?v=1"></script>
+    <script src="travel.js?v=2"></script>
 </body>
 
 </html>
