@@ -8,7 +8,7 @@
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffe500'/%3E%3Ctext x='16' y='24' text-anchor='middle' font-family='Arial,sans-serif' font-size='22' font-weight='900' font-style='italic' fill='%232874f0'%3Ef%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="style.css?v=4">
     <link rel="stylesheet" href="pages.css?v=7">
-    <link rel="stylesheet" href="travel.css?v=3">
+    <link rel="stylesheet" href="travel.css?v=4">
 </head>
 
 <body class="travel-page-body">
@@ -432,6 +432,121 @@
 
         </div>
 
+        <!-- PASSENGER DETAILS & BOOKING VIEW (Phase 4) -->
+        <div class="travel-container travel-stage" id="travelBookingView" hidden>
+
+            <!-- Booking Progress Stepper -->
+            <div class="booking-stepper" aria-label="Booking progress">
+                <div class="booking-step done">
+                    <span class="step-circle">&#10003;</span>
+                    <span>Flight Selected</span>
+                </div>
+                <div class="booking-step-line done"></div>
+                <div class="booking-step active" id="stepIndicatorPax">
+                    <span class="step-circle">2</span>
+                    <span>Passenger Details</span>
+                </div>
+                <div class="booking-step-line" id="stepLinePay"></div>
+                <div class="booking-step" id="stepIndicatorPay">
+                    <span class="step-circle">3</span>
+                    <span>Demo Payment</span>
+                </div>
+                <div class="booking-step-line" id="stepLineConfirm"></div>
+                <div class="booking-step" id="stepIndicatorConfirm">
+                    <span class="step-circle">4</span>
+                    <span>Confirmation</span>
+                </div>
+            </div>
+
+            <div class="booking-layout-grid" id="passengerStepWrap">
+
+                <!-- LEFT: SELECTED ITINERARY + PASSENGER & CONTACT FORM -->
+                <div class="booking-main-col">
+
+                    <!-- Selected Flight(s) Itinerary -->
+                    <section class="booking-panel" aria-label="Selected flight itinerary">
+                        <div class="booking-panel-head">
+                            <div>
+                                <h2>Selected Flight Itinerary</h2>
+                                <p id="bookingItinerarySub">Review your flight schedule before entering passenger details</p>
+                            </div>
+                            <button type="button" class="secondary-btn" id="changeFlightBtn">&larr; Change Flight</button>
+                        </div>
+                        <div class="selected-itinerary-list" id="selectedItineraryList"></div>
+                    </section>
+
+                    <!-- Passenger Information Form -->
+                    <form id="passengerBookingForm" class="booking-form-stack" novalidate>
+
+                        <!-- Contact Details -->
+                        <section class="booking-panel" aria-label="Contact information">
+                            <div class="booking-panel-head">
+                                <div>
+                                    <h2>Contact Details</h2>
+                                    <p>Demo booking reference and flight summary will be displayed using these details</p>
+                                </div>
+                            </div>
+
+                            <div class="pax-form-grid two-col">
+                                <div class="pax-field">
+                                    <label for="bookingEmail">Email Address *</label>
+                                    <input type="email" id="bookingEmail" placeholder="e.g., alex@example.com" required>
+                                    <span class="pax-error" id="errBookingEmail"></span>
+                                </div>
+                                <div class="pax-field">
+                                    <label for="bookingMobile">10-Digit Mobile Number *</label>
+                                    <input type="tel" id="bookingMobile" maxlength="10" placeholder="e.g., 9876543210" required>
+                                    <span class="pax-error" id="errBookingMobile"></span>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Dynamic Per-Traveller Cards -->
+                        <section class="booking-panel" aria-label="Passenger details">
+                            <div class="booking-panel-head">
+                                <div>
+                                    <h2>Traveller Details</h2>
+                                    <p id="travellerFormSubtitle">Enter details for all selected travellers</p>
+                                </div>
+                                <span class="demo-pill-subtle">Demo Booking Only</span>
+                            </div>
+
+                            <div class="passenger-cards-list" id="passengerCardsList"></div>
+                            <div class="search-error-banner" id="passengerFormSummaryError" role="alert" hidden></div>
+
+                            <div class="booking-form-actions">
+                                <button type="button" class="secondary-btn" id="cancelBookingBackBtn">&larr; Back to Flight Results</button>
+                                <button type="submit" class="search-flights-btn" id="continueToPaymentBtn">Continue to Payment &rarr;</button>
+                            </div>
+                        </section>
+
+                    </form>
+
+                    <!-- Phase 4 Validated Ready-for-Payment Banner (replaced by Demo Payment UI in Phase 5) -->
+                    <section class="search-status-panel" id="bookingReadyPreview" hidden aria-live="polite"></section>
+
+                </div>
+
+                <!-- RIGHT: STICKY FARE SUMMARY -->
+                <aside class="fare-summary-card" aria-label="Fare summary">
+                    <h2>Fare Summary</h2>
+                    <p class="fare-summary-caption" id="fareSummaryCaption">Demo fare breakdown</p>
+
+                    <div class="fare-rows" id="fareBreakdownRows"></div>
+
+                    <div class="fare-total-row">
+                        <span>Final Payable Amount</span>
+                        <strong id="fareFinalTotal">₹0</strong>
+                    </div>
+
+                    <div class="fare-demo-note">
+                        <strong>Demonstration Notice:</strong> Fares, taxes, and fees shown above are simulated sample calculations &mdash; no real airline ticket is issued.
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+
         <!-- MY BOOKINGS PLACEHOLDER VIEW (Populated in Phase 6) -->
         <div class="travel-container travel-stage" id="travelBookingsView" hidden>
             <section class="flight-search-card">
@@ -445,6 +560,31 @@
 
     </main>
 
+    <!-- FLIGHT DETAILS MODAL (Phase 4) -->
+    <div class="travel-modal-backdrop" id="flightDetailsBackdrop" hidden></div>
+    <div class="flight-details-modal" id="flightDetailsModal" role="dialog" aria-modal="true" aria-labelledby="fdModalTitle" hidden>
+        <div class="fd-modal-header">
+            <div>
+                <h2 id="fdModalTitle">Flight Details</h2>
+                <p id="fdModalSub">Complete flight schedule, sample baggage &amp; cancellation policy</p>
+            </div>
+            <button type="button" class="fd-close-btn" id="closeFlightDetailsBtn" aria-label="Close flight details">&times;</button>
+        </div>
+
+        <div class="fd-modal-body" id="flightDetailsBody"></div>
+
+        <div class="fd-modal-footer">
+            <div class="fd-footer-fare">
+                <span>Demo Fare (per adult)</span>
+                <strong id="fdModalFare">₹0</strong>
+            </div>
+            <div class="fd-footer-actions">
+                <button type="button" class="secondary-btn" id="fdCloseSecondaryBtn">Close</button>
+                <button type="button" class="book-flight-btn" id="fdModalBookBtn">Book Now</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Reused Flipkart Footer & Modals -->
     <div id="sharedFooterMount"></div>
 
@@ -452,7 +592,7 @@
     <script src="js/store.js?v=6"></script>
     <script src="js/layout.js?v=7"></script>
     <script src="js/flights-data.js?v=2"></script>
-    <script src="travel.js?v=3"></script>
+    <script src="travel.js?v=4"></script>
 </body>
 
 </html>

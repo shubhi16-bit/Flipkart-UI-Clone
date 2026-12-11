@@ -1497,7 +1497,562 @@
 }
 
 /* =========================================================
-   5. PROMO OFFERS & POPULAR DOMESTIC ROUTES
+   5. FLIGHT DETAILS MODAL & PASSENGER BOOKING (Phase 4)
+========================================================= */
+
+.travel-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.56);
+    backdrop-filter: blur(2px);
+    z-index: 1200;
+}
+
+.flight-details-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(740px, 94vw);
+    max-height: 88vh;
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+    z-index: 1210;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.fd-modal-header {
+    padding: 18px 22px;
+    background: linear-gradient(135deg, #0b3b91 0%, #1d64e0 100%);
+    color: #ffffff;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.fd-modal-header h2 {
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.fd-modal-header p {
+    font-size: 12.5px;
+    color: #dbeafe;
+    margin-top: 2px;
+}
+
+.fd-close-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.fd-close-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.fd-modal-body {
+    padding: 20px 22px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.fd-flight-banner {
+    background: #f5f9ff;
+    border: 1px solid #d5e3f8;
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.fd-airline-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+.fd-timeline-grid {
+    display: grid;
+    grid-template-columns: 1fr 140px 1fr;
+    gap: 12px;
+    align-items: center;
+}
+
+.fd-airport-full {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 2px;
+}
+
+.fd-layover-box {
+    margin-top: 12px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    color: #92400e;
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.fd-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.fd-info-box {
+    background: #ffffff;
+    border: 1px solid #e2ecfa;
+    border-radius: 12px;
+    padding: 14px 16px;
+}
+
+.fd-info-box h4 {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #172337;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.sample-info-tag {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #eef4ff;
+    color: #1d4ed8;
+}
+
+.fd-info-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    color: #475569;
+}
+
+.fd-info-list strong {
+    color: #172337;
+}
+
+.fd-fare-breakdown-box {
+    background: #f8fbff;
+    border: 1px solid #d9e6f9;
+    border-radius: 12px;
+    padding: 14px 16px;
+}
+
+.fd-fare-breakdown-box h4 {
+    font-size: 13.5px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.fd-modal-footer {
+    padding: 14px 22px;
+    border-top: 1px solid #e2ecfa;
+    background: #f8fbff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.fd-footer-fare span {
+    display: block;
+    font-size: 11.5px;
+    color: #64748b;
+}
+
+.fd-footer-fare strong {
+    font-size: 20px;
+    font-weight: 900;
+    color: #172337;
+}
+
+.fd-footer-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Booking Progress Stepper */
+.booking-stepper {
+    background: #ffffff;
+    border: 1px solid #d9e6f9;
+    border-radius: 14px;
+    padding: 14px 22px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 4px 16px rgba(15, 39, 86, 0.06);
+}
+
+.booking-step {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #64748b;
+    white-space: nowrap;
+}
+
+.step-circle {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    color: #475569;
+    font-size: 12.5px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.booking-step.done {
+    color: #15803d;
+}
+
+.booking-step.done .step-circle {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.booking-step.active {
+    color: #1d4ed8;
+}
+
+.booking-step.active .step-circle {
+    background: #2874f0;
+    color: #ffffff;
+}
+
+.booking-step-line {
+    flex: 1;
+    height: 2px;
+    background: #e2e8f0;
+    min-width: 18px;
+}
+
+.booking-step-line.done {
+    background: #2874f0;
+}
+
+/* Booking 2-Column Layout */
+.booking-layout-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 20px;
+    align-items: start;
+}
+
+.booking-main-col,
+.booking-form-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.booking-panel {
+    background: #ffffff;
+    border: 1px solid #d9e6f9;
+    border-radius: 16px;
+    padding: 20px 22px;
+    box-shadow: 0 6px 20px rgba(15, 39, 86, 0.05);
+}
+
+.booking-panel-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #e7eef9;
+}
+
+.booking-panel-head h2 {
+    font-size: 18px;
+    font-weight: 800;
+    color: #172337;
+}
+
+.booking-panel-head p {
+    font-size: 13px;
+    color: #64748b;
+    margin-top: 2px;
+}
+
+.demo-pill-subtle {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #eff6ff;
+    border: 1px solid #cfe0fa;
+    color: #1d4ed8;
+    font-size: 11.5px;
+    font-weight: 700;
+}
+
+.selected-itinerary-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.itinerary-leg-card {
+    background: #f8fbff;
+    border: 1px solid #d9e6f9;
+    border-radius: 12px;
+    padding: 14px 16px;
+}
+
+.itinerary-leg-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+.itinerary-leg-badge {
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: #2874f0;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.itinerary-leg-meta {
+    font-size: 12.5px;
+    color: #475569;
+    font-weight: 600;
+}
+
+.itinerary-leg-body {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+/* Passenger Form Cards */
+.passenger-cards-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.passenger-entry-card {
+    border: 1px solid #dbe7f8;
+    border-radius: 12px;
+    padding: 16px;
+    background: #fafcff;
+}
+
+.passenger-entry-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.passenger-entry-head strong {
+    font-size: 14.5px;
+    color: #172337;
+}
+
+.passenger-type-tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #e8f1ff;
+    color: #1d4ed8;
+}
+
+.pax-form-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 12px;
+}
+
+.pax-form-grid.two-col {
+    grid-template-columns: 1fr 1fr;
+}
+
+.pax-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.pax-field label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #334155;
+}
+
+.pax-field input,
+.pax-field select {
+    height: 42px;
+    padding: 0 12px;
+    border: 1.5px solid #cbd9ef;
+    border-radius: 9px;
+    background: #ffffff;
+    font-size: 14px;
+    color: #172337;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.pax-field input:focus,
+.pax-field select:focus {
+    outline: none;
+    border-color: #2874f0;
+    box-shadow: 0 0 0 3px rgba(40, 116, 240, 0.14);
+}
+
+.pax-field input.input-invalid,
+.pax-field select.input-invalid {
+    border-color: #dc2626;
+    background: #fffafa;
+}
+
+.pax-error {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #dc2626;
+    min-height: 15px;
+}
+
+.booking-form-actions {
+    margin-top: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* Sticky Fare Summary Card */
+.fare-summary-card {
+    background: #ffffff;
+    border: 1px solid #d9e6f9;
+    border-radius: 16px;
+    padding: 20px 22px;
+    box-shadow: 0 6px 22px rgba(15, 39, 86, 0.07);
+    position: sticky;
+    top: 86px;
+}
+
+.fare-summary-card h2 {
+    font-size: 18px;
+    font-weight: 800;
+    color: #172337;
+}
+
+.fare-summary-caption {
+    font-size: 12.5px;
+    color: #64748b;
+    margin-top: 2px;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #e7eef9;
+}
+
+.fare-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.fare-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13.5px;
+    color: #334155;
+}
+
+.fare-line.sub-line {
+    font-size: 12.5px;
+    color: #64748b;
+    padding-left: 8px;
+}
+
+.fare-line.discount-line {
+    color: #15803d;
+    font-weight: 700;
+}
+
+.fare-divider {
+    height: 1px;
+    background: #e7eef9;
+    margin: 4px 0;
+}
+
+.fare-total-row {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1.5px solid #dbe7f8;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 15px;
+    font-weight: 800;
+    color: #172337;
+}
+
+.fare-total-row strong {
+    font-size: 22px;
+    font-weight: 900;
+    color: #2874f0;
+}
+
+.fare-demo-note {
+    margin-top: 14px;
+    padding: 10px 12px;
+    border-radius: 9px;
+    background: #f4f8ff;
+    border: 1px solid #d8e5fb;
+    font-size: 12px;
+    color: #475569;
+    line-height: 1.45;
+}
+
+/* =========================================================
+   6. PROMO OFFERS & POPULAR DOMESTIC ROUTES
 ========================================================= */
 
 .travel-section {
@@ -1693,6 +2248,14 @@
         grid-template-columns: 1fr;
     }
 
+    .booking-layout-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .fare-summary-card {
+        position: static;
+    }
+
     .rt-slot {
         border-right: none;
         border-bottom: 1px solid rgba(255, 255, 255, 0.16);
@@ -1713,6 +2276,21 @@
 
     .mc-leg-badge {
         grid-column: span 2;
+    }
+
+    .fd-info-grid,
+    .pax-form-grid,
+    .pax-form-grid.two-col {
+        grid-template-columns: 1fr;
+    }
+
+    .fd-timeline-grid {
+        grid-template-columns: 1fr;
+        text-align: left;
+    }
+
+    .booking-stepper {
+        overflow-x: auto;
     }
 }
 

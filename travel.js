@@ -77,6 +77,8 @@
         activeQuery: null,
         activeLegIndex: 0, // 0 = Outbound / Leg 1, 1 = Return / Leg 2, etc.
         selectedFlightsByLeg: {}, // { 0: flightObj, 1: flightObj }
+        modalFlight: null,
+        pendingBooking: null,
 
         // Working filters & sort
         filters: {
@@ -94,8 +96,38 @@
         tabMyBookingsBtn: document.getElementById("tabMyBookingsBtn"),
         myBookingsCountBadge: document.getElementById("myBookingsCountBadge"),
         travelSearchView: document.getElementById("travelSearchView"),
+        travelBookingView: document.getElementById("travelBookingView"),
         travelBookingsView: document.getElementById("travelBookingsView"),
         backToFlightSearchBtn: document.getElementById("backToFlightSearchBtn"),
+
+        // Flight Details Modal DOM (Phase 4)
+        fdBackdrop: document.getElementById("flightDetailsBackdrop"),
+        fdModal: document.getElementById("flightDetailsModal"),
+        fdModalTitle: document.getElementById("fdModalTitle"),
+        fdModalSub: document.getElementById("fdModalSub"),
+        fdModalBody: document.getElementById("flightDetailsBody"),
+        fdModalFare: document.getElementById("fdModalFare"),
+        fdModalBookBtn: document.getElementById("fdModalBookBtn"),
+        closeFlightDetailsBtn: document.getElementById("closeFlightDetailsBtn"),
+        fdCloseSecondaryBtn: document.getElementById("fdCloseSecondaryBtn"),
+
+        // Passenger Booking DOM (Phase 4)
+        changeFlightBtn: document.getElementById("changeFlightBtn"),
+        cancelBookingBackBtn: document.getElementById("cancelBookingBackBtn"),
+        bookingItinerarySub: document.getElementById("bookingItinerarySub"),
+        selectedItineraryList: document.getElementById("selectedItineraryList"),
+        passengerBookingForm: document.getElementById("passengerBookingForm"),
+        bookingEmail: document.getElementById("bookingEmail"),
+        bookingMobile: document.getElementById("bookingMobile"),
+        errBookingEmail: document.getElementById("errBookingEmail"),
+        errBookingMobile: document.getElementById("errBookingMobile"),
+        travellerFormSubtitle: document.getElementById("travellerFormSubtitle"),
+        passengerCardsList: document.getElementById("passengerCardsList"),
+        passengerFormSummaryError: document.getElementById("passengerFormSummaryError"),
+        bookingReadyPreview: document.getElementById("bookingReadyPreview"),
+        fareSummaryCaption: document.getElementById("fareSummaryCaption"),
+        fareBreakdownRows: document.getElementById("fareBreakdownRows"),
+        fareFinalTotal: document.getElementById("fareFinalTotal"),
 
         searchForm: document.getElementById("flightSearchForm"),
         standardSearchGrid: document.getElementById("standardSearchGrid"),
@@ -191,10 +223,12 @@
 
     /* ================= VIEW SWITCHING ================= */
     function switchTravelView(viewName) {
-        state.activeView = viewName === "bookings" ? "bookings" : "search";
+        const allowed = ["search", "booking", "bookings"];
+        state.activeView = allowed.includes(viewName) ? viewName : "search";
         dom.travelSearchView.hidden = state.activeView !== "search";
+        if (dom.travelBookingView) dom.travelBookingView.hidden = state.activeView !== "booking";
         dom.travelBookingsView.hidden = state.activeView !== "bookings";
-        dom.tabFlightsBtn.classList.toggle("active", state.activeView === "search");
+        dom.tabFlightsBtn.classList.toggle("active", state.activeView !== "bookings");
         dom.tabMyBookingsBtn.classList.toggle("active", state.activeView === "bookings");
     }
 
@@ -776,6 +810,422 @@
         }
     }
 
+    /* ================= PHASE 4: FLIGHT DETAILS MODAL & PASSENGER BOOKING ================= */
+    function calculateDetailedFare(selectedLegs, query) {
+        const q = query || state.activeQuery;
+        const seatedCount = q.adults + q.children;
+        let adultBaseTotal = 0;
+        let childBaseTotal = 0;
+        let infantBaseTotal = 0;
+        let perAdultSum = 0;
+        let perChildSum = 0;
+        let perInfantSum = 0;
+
+        selectedLegs.forEach((entry) => {
+            const adultFare = computeAdultFare(entry.flight, q);
+            const childFare = Math.round(adultFare * 0.8);
+            const infantFare = 1250;
+            perAdultSum += adultFare;
+            perChildSum += childFare;
+            perInfantSum += infantFare;
+            adultBaseTotal += adultFare * q.adults;
+            childBaseTotal += childFare * q.children;
+            infantBaseTotal += infantFare * q.infants;
+        });
+
+        const baseFareTotal = adultBaseTotal + childBaseTotal + infantBaseTotal;
+        const gstTax = Math.round(baseFareTotal * 0.12);
+        const airportFees = 349 * seatedCount * selectedLegs.length;
+        const totalTaxesAndFees = gstTax + airportFees;
+        const roundTripPromo = q.tripType === "roundtrip" && selectedLegs.length >= 2 ? 800 : 0;
+        const finalPayable = Math.max(0, baseFareTotal + totalTaxesAndFees - roundTripPromo);
+
+        return {
+            perAdultSum,
+            perChildSum,
+            perInfantSum,
+            adultBaseTotal,
+            childBaseTotal,
+            infantBaseTotal,
+            baseFareTotal,
+            gstTax,
+            airportFees,
+            totalTaxesAndFees,
+            roundTripPromo,
+            finalPayable
+        };
+    }
+
+    function openFlightDetailsModal(flight) {
+        if (!flight || !state.activeQuery) return;
+        state.modalFlight = flight;
+        const leg = getActiveLeg();
+        const fromA = getAirportByCode(flight.from);
+        const toA = getAirportByCode(flight.to);
+        const studentExtra = state.activeQuery.specialFare === "student" ? " + 10 kg extra (Student demo perk)" : "";
+        const singleLegFare = calculateDetailedFare([{ leg, flight }], state.activeQuery);
+
+        dom.fdModalTitle.textContent = `${flight.airline} ${flight.flightNumber} — ${fromA.city} to ${toA.city}`;
+        dom.fdModalSub.textContent = `${formatDisplayDate(leg.date)} • ${state.activeQuery.cabinClass} • Sample Flight Information`;
+        dom.fdModalFare.textContent = Store.formatINR(flight.computedAdultFare);
+        dom.fdModalBookBtn.textContent = state.activeQuery.legs.length > 1 ? "Select This Flight" : "Book Now";
+
+        const layoverHtml =
+            flight.stops > 0 && flight.layover
+                ? `<div class="fd-layover-box">1 Stop Layover at <strong>${Store.escapeHtml(flight.layover.city)} (${Store.escapeHtml(flight.layover.airport)})</strong> &bull; Layover duration: ${Store.escapeHtml(flight.layover.duration)} (Sample schedule)</div>`
+                : `<div class="fd-layover-box" style="background:#f0fdf4;border-color:#bbf7d0;color:#166534;">Direct Non-stop Flight &bull; No layover required</div>`;
+
+        dom.fdModalBody.innerHTML = `
+            <div class="fd-flight-banner">
+                <div class="fd-airline-row">
+                    <div class="airline-identity">
+                        <div class="airline-logo-badge" style="--al-bg:${flight.airlineBg};--al-color:${flight.airlineColor};">${Store.escapeHtml(flight.airlineCode)}</div>
+                        <div>
+                            <span class="airline-name">${Store.escapeHtml(flight.airline)} (${Store.escapeHtml(flight.flightNumber)})</span>
+                            <span class="flight-num-sub">${Store.escapeHtml(flight.aircraft)} &bull; ${Store.escapeHtml(state.activeQuery.cabinClass)}</span>
+                        </div>
+                    </div>
+                    <span class="seats-left-pill">${flight.seatsLeft} demo seats left</span>
+                </div>
+
+                <div class="fd-timeline-grid">
+                    <div>
+                        <div class="flight-time-big">${Store.escapeHtml(flight.departureTime)}</div>
+                        <div class="flight-airport-label">${Store.escapeHtml(fromA.city)} (${fromA.code})</div>
+                        <div class="fd-airport-full">${Store.escapeHtml(fromA.name)}</div>
+                    </div>
+                    <div class="flight-duration-col">
+                        <span class="flight-dur-text">${Store.escapeHtml(flight.durationLabel)}</span>
+                        <div class="flight-route-line${flight.stops > 0 ? " has-stop" : ""}"></div>
+                        <span class="flight-stops-tag${flight.stops > 0 ? " one-stop" : ""}">${flight.stops === 0 ? "Non-stop" : "1 Stop"}</span>
+                    </div>
+                    <div>
+                        <div class="flight-time-big">${Store.escapeHtml(flight.arrivalTime)}${flight.nextDayArrival ? `<span class="flight-nextday">+1d</span>` : ""}</div>
+                        <div class="flight-airport-label">${Store.escapeHtml(toA.city)} (${toA.code})</div>
+                        <div class="fd-airport-full">${Store.escapeHtml(toA.name)}</div>
+                    </div>
+                </div>
+                ${layoverHtml}
+            </div>
+
+            <div class="fd-info-grid">
+                <div class="fd-info-box">
+                    <h4>Baggage Allowance <span class="sample-info-tag">Sample Info</span></h4>
+                    <ul class="fd-info-list">
+                        <li><strong>Cabin Bag:</strong> ${Store.escapeHtml(flight.baggage.cabin)}</li>
+                        <li><strong>Check-in Bag:</strong> ${Store.escapeHtml(flight.baggage.checkIn)}${studentExtra}</li>
+                        <li><strong>In-flight Meals:</strong> ${Store.escapeHtml(flight.meals)}</li>
+                    </ul>
+                </div>
+
+                <div class="fd-info-box">
+                    <h4>Cancellation &amp; Date Change <span class="sample-info-tag">Sample Policy</span></h4>
+                    <ul class="fd-info-list">
+                        <li><strong>Cancellation:</strong> ${Store.escapeHtml(flight.cancellation.policy)}</li>
+                        <li><strong>Rescheduling:</strong> ${Store.escapeHtml(flight.cancellation.reschedule)}</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="fd-fare-breakdown-box">
+                <h4>Estimated Fare Details (Demo)</h4>
+                <div class="fare-rows">
+                    <div class="fare-line">
+                        <span>Adult Fare (${state.activeQuery.adults} × ${Store.formatINR(singleLegFare.perAdultSum)})</span>
+                        <span>${Store.formatINR(singleLegFare.adultBaseTotal)}</span>
+                    </div>
+                    ${state.activeQuery.children > 0 ? `<div class="fare-line"><span>Child Fare (${state.activeQuery.children} × ${Store.formatINR(singleLegFare.perChildSum)})</span><span>${Store.formatINR(singleLegFare.childBaseTotal)}</span></div>` : ""}
+                    ${state.activeQuery.infants > 0 ? `<div class="fare-line"><span>Infant Fare (${state.activeQuery.infants} × ${Store.formatINR(singleLegFare.perInfantSum)})</span><span>${Store.formatINR(singleLegFare.infantBaseTotal)}</span></div>` : ""}
+                    <div class="fare-line">
+                        <span>Demo Taxes &amp; Airport Fees (12% GST + UDF)</span>
+                        <span>${Store.formatINR(singleLegFare.totalTaxesAndFees)}</span>
+                    </div>
+                    <div class="fare-divider"></div>
+                    <div class="fare-line" style="font-weight:800;color:#172337;">
+                        <span>Estimated Total (This Flight)</span>
+                        <span>${Store.formatINR(singleLegFare.finalPayable)}</span>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        dom.fdBackdrop.hidden = false;
+        dom.fdModal.hidden = false;
+        document.body.classList.add("modal-open");
+    }
+
+    function closeFlightDetailsModal() {
+        dom.fdBackdrop.hidden = true;
+        dom.fdModal.hidden = true;
+        document.body.classList.remove("modal-open");
+        state.modalFlight = null;
+    }
+
+    function buildTravellerSlots(query) {
+        const slots = [];
+        for (let i = 1; i <= query.adults; i += 1) {
+            slots.push({ type: "Adult", label: `Adult ${i}`, minAge: 12, maxAge: 110, hint: "Age 12+ yrs" });
+        }
+        for (let i = 1; i <= query.children; i += 1) {
+            slots.push({ type: "Child", label: `Child ${i}`, minAge: 2, maxAge: 11, hint: "Age 2–11 yrs" });
+        }
+        for (let i = 1; i <= query.infants; i += 1) {
+            slots.push({ type: "Infant", label: `Infant ${i}`, minAge: 0, maxAge: 1, hint: "Age 0–1 yr" });
+        }
+        return slots;
+    }
+
+    function openBookingSection() {
+        if (!state.activeQuery) return;
+        const selectedLegs = state.activeQuery.legs
+            .map((leg, idx) => ({ leg, flight: state.selectedFlightsByLeg[idx] }))
+            .filter((entry) => Boolean(entry.flight));
+
+        if (selectedLegs.length !== state.activeQuery.legs.length) {
+            Store.showToast("Please select a flight for every leg before proceeding.");
+            return;
+        }
+
+        const fare = calculateDetailedFare(selectedLegs, state.activeQuery);
+        const totalPax = state.activeQuery.adults + state.activeQuery.children + state.activeQuery.infants;
+        const loggedUser = Store ? Store.readLoggedInUser() : null;
+
+        // 1. Render Selected Itinerary
+        dom.bookingItinerarySub.textContent = `${selectedLegs.length} ${selectedLegs.length === 1 ? "flight" : "flights"} • ${totalPax} ${totalPax === 1 ? "Traveller" : "Travellers"} • ${state.activeQuery.cabinClass}`;
+        dom.selectedItineraryList.innerHTML = selectedLegs
+            .map(({ leg, flight }, idx) => {
+                const fromA = getAirportByCode(flight.from);
+                const toA = getAirportByCode(flight.to);
+                const legTag =
+                    state.activeQuery.tripType === "roundtrip"
+                        ? idx === 0
+                            ? "Outbound Flight"
+                            : "Return Flight"
+                        : state.activeQuery.tripType === "multicity"
+                        ? `Flight ${idx + 1}`
+                        : "Departure Flight";
+                return `
+                    <article class="itinerary-leg-card">
+                        <div class="itinerary-leg-top">
+                            <span class="itinerary-leg-badge">${legTag}</span>
+                            <span class="itinerary-leg-meta">${formatDisplayDate(leg.date)} &bull; ${Store.escapeHtml(state.activeQuery.cabinClass)}</span>
+                        </div>
+                        <div class="itinerary-leg-body">
+                            <div class="airline-identity">
+                                <div class="airline-logo-badge" style="--al-bg:${flight.airlineBg};--al-color:${flight.airlineColor};">${Store.escapeHtml(flight.airlineCode)}</div>
+                                <div>
+                                    <span class="airline-name">${Store.escapeHtml(flight.airline)} ${Store.escapeHtml(flight.flightNumber)}</span>
+                                    <span class="flight-num-sub">${Store.escapeHtml(flight.aircraft)} &bull; ${flight.stops === 0 ? "Non-stop" : `1 Stop via ${flight.layover.city}`}</span>
+                                </div>
+                            </div>
+                            <div>
+                                <strong>${Store.escapeHtml(flight.departureTime)} ${Store.escapeHtml(fromA.city)} (${flight.from}) &rarr; ${Store.escapeHtml(flight.arrivalTime)} ${Store.escapeHtml(toA.city)} (${flight.to})</strong>
+                                <div class="flight-num-sub">Duration: ${Store.escapeHtml(flight.durationLabel)} &bull; Check-in: ${Store.escapeHtml(flight.baggage.checkIn)}</div>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            })
+            .join("");
+
+        // 2. Prefill Contact Email if user is logged in
+        dom.errBookingEmail.textContent = "";
+        dom.errBookingMobile.textContent = "";
+        if (loggedUser && loggedUser.email && !dom.bookingEmail.value) {
+            dom.bookingEmail.value = loggedUser.email;
+        }
+
+        // 3. Build Dynamic Per-Traveller Form Cards
+        const slots = buildTravellerSlots(state.activeQuery);
+        dom.travellerFormSubtitle.textContent = `Please enter details for all ${slots.length} selected ${slots.length === 1 ? "traveller" : "travellers"}`;
+        dom.passengerCardsList.innerHTML = slots
+            .map((slot, idx) => {
+                const defaultName = idx === 0 && loggedUser && loggedUser.name ? loggedUser.name : "";
+                return `
+                    <div class="passenger-entry-card" data-pax-idx="${idx}" data-pax-type="${slot.type}" data-min-age="${slot.minAge}" data-max-age="${slot.maxAge}">
+                        <div class="passenger-entry-head">
+                            <strong>Traveller ${idx + 1}: ${slot.label}</strong>
+                            <span class="passenger-type-tag">${slot.hint}</span>
+                        </div>
+                        <div class="pax-form-grid">
+                            <div class="pax-field">
+                                <label for="paxName_${idx}">Full Name *</label>
+                                <input type="text" id="paxName_${idx}" data-pax-name="${idx}" value="${Store.escapeHtml(defaultName)}" placeholder="Full name as on ID" required>
+                                <span class="pax-error" id="errPaxName_${idx}"></span>
+                            </div>
+                            <div class="pax-field">
+                                <label for="paxAge_${idx}">Age (${slot.minAge}–${slot.maxAge}) *</label>
+                                <input type="number" id="paxAge_${idx}" data-pax-age="${idx}" min="${slot.minAge}" max="${slot.maxAge}" placeholder="${slot.type === "Adult" ? "26" : slot.type === "Child" ? "8" : "1"}" required>
+                                <span class="pax-error" id="errPaxAge_${idx}"></span>
+                            </div>
+                            <div class="pax-field">
+                                <label for="paxGender_${idx}">Gender *</label>
+                                <select id="paxGender_${idx}" data-pax-gender="${idx}" required>
+                                    <option value="">Select</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                                <span class="pax-error" id="errPaxGender_${idx}"></span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            })
+            .join("");
+
+        // 4. Populate Sticky Fare Summary
+        dom.fareSummaryCaption.textContent = `${selectedLegs.length} ${selectedLegs.length === 1 ? "Leg" : "Legs"} • ${totalPax} ${totalPax === 1 ? "Passenger" : "Passengers"} • ${state.activeQuery.cabinClass}`;
+        dom.fareBreakdownRows.innerHTML = `
+            <div class="fare-line">
+                <span>Adult Fare (${state.activeQuery.adults} × ${Store.formatINR(fare.perAdultSum)})</span>
+                <strong>${Store.formatINR(fare.adultBaseTotal)}</strong>
+            </div>
+            ${state.activeQuery.children > 0 ? `<div class="fare-line"><span>Child Fare (${state.activeQuery.children} × ${Store.formatINR(fare.perChildSum)})</span><strong>${Store.formatINR(fare.childBaseTotal)}</strong></div>` : ""}
+            ${state.activeQuery.infants > 0 ? `<div class="fare-line"><span>Infant Fare (${state.activeQuery.infants} × ${Store.formatINR(fare.perInfantSum)})</span><strong>${Store.formatINR(fare.infantBaseTotal)}</strong></div>` : ""}
+            <div class="fare-divider"></div>
+            <div class="fare-line">
+                <span>Base Fare Subtotal</span>
+                <span>${Store.formatINR(fare.baseFareTotal)}</span>
+            </div>
+            <div class="fare-line">
+                <span>Demo Taxes &amp; Fees</span>
+                <span>${Store.formatINR(fare.totalTaxesAndFees)}</span>
+            </div>
+            <div class="fare-line sub-line">
+                <span>Sample GST (12%)</span>
+                <span>${Store.formatINR(fare.gstTax)}</span>
+            </div>
+            <div class="fare-line sub-line">
+                <span>Sample Airport UDF &amp; PSF</span>
+                <span>${Store.formatINR(fare.airportFees)}</span>
+            </div>
+            ${fare.roundTripPromo > 0 ? `<div class="fare-line discount-line"><span>Round-Trip Demo Promo (FKFLY)</span><span>-${Store.formatINR(fare.roundTripPromo)}</span></div>` : ""}
+        `;
+        dom.fareFinalTotal.textContent = Store.formatINR(fare.finalPayable);
+
+        dom.passengerFormSummaryError.hidden = true;
+        dom.bookingReadyPreview.hidden = true;
+
+        switchTravelView("booking");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function selectFlightAndAdvance(flight) {
+        if (!flight || !state.activeQuery) return;
+        state.selectedFlightsByLeg[state.activeLegIndex] = flight;
+
+        if (state.activeQuery.legs.length > 1) {
+            const nextMissing = state.activeQuery.legs.findIndex((_, i) => !state.selectedFlightsByLeg[i]);
+            if (nextMissing !== -1) {
+                state.activeLegIndex = nextMissing;
+                const nextBase = getBaseFlightsForActiveLeg();
+                resetAllFlightFilters(nextBase);
+                populateDynamicFilterFacets(nextBase);
+                renderFlightCards();
+                Store.showToast(`Selected ${flight.airline} ${flight.flightNumber}. Now pick ${state.activeQuery.legs[nextMissing].label}.`);
+                return;
+            }
+            renderFlightCards();
+            if (state.activeQuery.tripType === "multicity") {
+                openBookingSection();
+            } else {
+                Store.showToast("Both flights selected! Click 'Book Round Trip' to enter passenger details.");
+                dom.roundTripBar.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
+        } else {
+            renderFlightCards();
+            openBookingSection();
+        }
+    }
+
+    function validatePassengerForm() {
+        let valid = true;
+        dom.errBookingEmail.textContent = "";
+        dom.errBookingMobile.textContent = "";
+        dom.bookingEmail.classList.remove("input-invalid");
+        dom.bookingMobile.classList.remove("input-invalid");
+        dom.passengerFormSummaryError.hidden = true;
+
+        const email = dom.bookingEmail.value.trim();
+        const mobile = dom.bookingMobile.value.trim();
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            dom.errBookingEmail.textContent = "Please enter a valid email address.";
+            dom.bookingEmail.classList.add("input-invalid");
+            valid = false;
+        }
+        if (!/^[0-9]{10}$/.test(mobile)) {
+            dom.errBookingMobile.textContent = "Enter a valid 10-digit mobile number.";
+            dom.bookingMobile.classList.add("input-invalid");
+            valid = false;
+        }
+
+        const passengers = [];
+        dom.passengerCardsList.querySelectorAll(".passenger-entry-card").forEach((card) => {
+            const idx = Number(card.dataset.paxIdx);
+            const type = card.dataset.paxType;
+            const minAge = Number(card.dataset.minAge);
+            const maxAge = Number(card.dataset.maxAge);
+
+            const nameInp = card.querySelector(`[data-pax-name="${idx}"]`);
+            const ageInp = card.querySelector(`[data-pax-age="${idx}"]`);
+            const genSel = card.querySelector(`[data-pax-gender="${idx}"]`);
+
+            const errName = document.getElementById(`errPaxName_${idx}`);
+            const errAge = document.getElementById(`errPaxAge_${idx}`);
+            const errGen = document.getElementById(`errPaxGender_${idx}`);
+
+            [nameInp, ageInp, genSel].forEach((el) => el.classList.remove("input-invalid"));
+            errName.textContent = "";
+            errAge.textContent = "";
+            errGen.textContent = "";
+
+            const fullName = nameInp.value.trim();
+            const ageVal = ageInp.value.trim();
+            const ageNum = Number(ageVal);
+            const gender = genSel.value;
+
+            if (fullName.length < 2) {
+                errName.textContent = "Enter full name (min 2 characters).";
+                nameInp.classList.add("input-invalid");
+                valid = false;
+            }
+            if (ageVal === "" || isNaN(ageNum) || !Number.isInteger(ageNum) || ageNum < minAge || ageNum > maxAge) {
+                errAge.textContent = `Enter age between ${minAge} and ${maxAge}.`;
+                ageInp.classList.add("input-invalid");
+                valid = false;
+            }
+            if (!gender) {
+                errGen.textContent = "Select gender.";
+                genSel.classList.add("input-invalid");
+                valid = false;
+            }
+
+            passengers.push({ type, fullName, age: ageNum, gender });
+        });
+
+        if (!valid) {
+            dom.passengerFormSummaryError.textContent = "Please fix the highlighted passenger or contact fields before continuing to payment.";
+            dom.passengerFormSummaryError.hidden = false;
+            return null;
+        }
+
+        const selectedLegs = state.activeQuery.legs.map((leg, idx) => ({
+            leg,
+            flight: state.selectedFlightsByLeg[idx]
+        }));
+        const fare = calculateDetailedFare(selectedLegs, state.activeQuery);
+
+        return {
+            query: state.activeQuery,
+            selectedLegs,
+            contact: { email, mobile },
+            passengers,
+            fare
+        };
+    }
+
     /* ================= PROMO & POPULAR ROUTE CARDS ================= */
     function renderPromoOffers() {
         dom.promoOffersGrid.innerHTML = PROMO_OFFERS.map(
@@ -1128,41 +1578,61 @@
             renderFlightCards();
         });
 
-        // Flight card actions (Phase 3 handles Round-Trip leg selection; Phase 4 wires full Details & Passenger modal/view)
+        // Flight card actions (Phase 4: opens Flight Details Modal & Passenger Booking view)
         dom.flightCardsList.addEventListener("click", (e) => {
             const viewBtn = e.target.closest("[data-view-flight-id]");
             if (viewBtn) {
                 const flight = getBaseFlightsForActiveLeg().find((f) => f.id === viewBtn.dataset.viewFlightId);
-                if (flight) {
-                    Store.showToast(`${flight.airline} ${flight.flightNumber} • ${flight.durationLabel} • Check-in ${flight.baggage.checkIn}`);
-                }
+                if (flight) openFlightDetailsModal(flight);
                 return;
             }
 
             const bookBtn = e.target.closest("[data-book-flight-id]");
             if (bookBtn) {
                 const flight = getBaseFlightsForActiveLeg().find((f) => f.id === bookBtn.dataset.bookFlightId);
-                if (!flight) return;
-
-                state.selectedFlightsByLeg[state.activeLegIndex] = flight;
-                if (state.activeQuery.legs.length > 1) {
-                    const nextMissing = state.activeQuery.legs.findIndex((_, i) => !state.selectedFlightsByLeg[i]);
-                    if (nextMissing !== -1) {
-                        state.activeLegIndex = nextMissing;
-                        const nextBase = getBaseFlightsForActiveLeg();
-                        resetAllFlightFilters(nextBase);
-                        populateDynamicFilterFacets(nextBase);
-                        renderFlightCards();
-                        Store.showToast(`Selected ${flight.airline} ${flight.flightNumber}. Now pick ${state.activeQuery.legs[nextMissing].label}.`);
-                        return;
-                    }
-                    renderFlightCards();
-                    Store.showToast("All flight legs selected! Full Passenger Details & Booking opens in Phase 4.");
-                } else {
-                    renderFlightCards();
-                    Store.showToast(`Selected ${flight.airline} ${flight.flightNumber} (${Store.formatINR(flight.computedTotalFare)}). Passenger booking form comes in Phase 4.`);
-                }
+                if (flight) selectFlightAndAdvance(flight);
             }
+        });
+
+        // Round-Trip proceed to passenger details button
+        dom.rtProceedBookBtn.addEventListener("click", () => {
+            openBookingSection();
+        });
+
+        // Flight Details Modal events
+        dom.closeFlightDetailsBtn.addEventListener("click", closeFlightDetailsModal);
+        dom.fdCloseSecondaryBtn.addEventListener("click", closeFlightDetailsModal);
+        dom.fdBackdrop.addEventListener("click", closeFlightDetailsModal);
+        dom.fdModalBookBtn.addEventListener("click", () => {
+            const chosen = state.modalFlight;
+            closeFlightDetailsModal();
+            if (chosen) selectFlightAndAdvance(chosen);
+        });
+
+        // Booking section Back buttons & Passenger Form Submit
+        dom.changeFlightBtn.addEventListener("click", () => {
+            switchTravelView("search");
+            dom.resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+
+        dom.cancelBookingBackBtn.addEventListener("click", () => {
+            switchTravelView("search");
+            dom.resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+
+        dom.passengerBookingForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const bookingDraft = validatePassengerForm();
+            if (!bookingDraft) return;
+
+            state.pendingBooking = bookingDraft;
+            dom.bookingReadyPreview.hidden = false;
+            dom.bookingReadyPreview.innerHTML = `
+                <h3>Passenger Details Verified (${bookingDraft.passengers.length} ${bookingDraft.passengers.length === 1 ? "Traveller" : "Travellers"})</h3>
+                <p>Contact: <strong>${Store.escapeHtml(bookingDraft.contact.email)}</strong> &bull; ${Store.escapeHtml(bookingDraft.contact.mobile)} &bull; Final Payable (Demo): <strong>${Store.formatINR(bookingDraft.fare.finalPayable)}</strong>. Ready for Phase 5 Demo Payment!</p>
+            `;
+            dom.bookingReadyPreview.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            Store.showToast("Passenger details validated! Ready for Demo Payment.");
         });
 
         // Outside click & Escape
@@ -1183,7 +1653,10 @@
         });
 
         document.addEventListener("keydown", (e) => {
-            if (e.key === "Escape") closeAllPopovers();
+            if (e.key === "Escape") {
+                closeAllPopovers();
+                closeFlightDetailsModal();
+            }
         });
     }
 
