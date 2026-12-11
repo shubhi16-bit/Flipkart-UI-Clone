@@ -8,7 +8,7 @@
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffe500'/%3E%3Ctext x='16' y='24' text-anchor='middle' font-family='Arial,sans-serif' font-size='22' font-weight='900' font-style='italic' fill='%232874f0'%3Ef%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="style.css?v=4">
     <link rel="stylesheet" href="pages.css?v=7">
-    <link rel="stylesheet" href="travel.css?v=2">
+    <link rel="stylesheet" href="travel.css?v=3">
 </head>
 
 <body class="travel-page-body">
@@ -253,8 +253,160 @@
                 </form>
             </section>
 
-            <!-- VALIDATED SEARCH READY STATUS / PHASE 3 RESULTS MOUNT -->
-            <section class="search-status-panel" id="searchStatusPanel" hidden aria-live="polite"></section>
+            <!-- FLIGHT SEARCH RESULTS, FILTERS & SORTING -->
+            <section class="flight-results-section" id="flightResultsSection" hidden aria-label="Flight search results">
+
+                <!-- Route Summary Banner & Round-Trip / Multi-City Leg Switcher -->
+                <div class="results-summary-bar" id="resultsSummaryBar">
+                    <div class="results-route-info">
+                        <h2 id="resultsRouteHeading">Delhi (DEL) &rarr; Mumbai (BOM)</h2>
+                        <p id="resultsRouteMeta">1 Traveller &bull; Economy &bull; Demo Flights &amp; Sample Fares</p>
+                    </div>
+                    <div class="results-leg-tabs" id="resultsLegTabs" hidden></div>
+                </div>
+
+                <!-- Round-Trip Selection Sticky Strip (shown when Round Trip is active) -->
+                <div class="roundtrip-selection-bar" id="roundTripSelectionBar" hidden>
+                    <div class="rt-slot" id="rtOutboundSlot">
+                        <span class="rt-slot-label">OUTBOUND FLIGHT</span>
+                        <strong id="rtOutboundText">Select an outbound flight</strong>
+                    </div>
+                    <div class="rt-slot" id="rtReturnSlot">
+                        <span class="rt-slot-label">RETURN FLIGHT</span>
+                        <strong id="rtReturnText">Select a return flight</strong>
+                    </div>
+                    <div class="rt-action-col">
+                        <div class="rt-total-wrap">
+                            <span>Combined Demo Fare</span>
+                            <strong id="rtCombinedFare">₹0</strong>
+                        </div>
+                        <button type="button" class="book-flight-btn" id="rtProceedBookBtn" disabled>Book Round Trip</button>
+                    </div>
+                </div>
+
+                <div class="results-layout-grid">
+
+                    <!-- LEFT COLUMN: WORKING FLIGHT FILTERS -->
+                    <aside class="flight-filters-sidebar" id="flightFiltersSidebar" aria-label="Flight filters">
+                        <div class="filters-header">
+                            <h3>Filters</h3>
+                            <button type="button" class="text-link-btn" id="resetFlightFiltersBtn">Reset All</button>
+                        </div>
+
+                        <!-- Stops Filter -->
+                        <div class="filter-block">
+                            <h4>Stops</h4>
+                            <label class="flight-check-row">
+                                <input type="checkbox" name="filterStops" value="0">
+                                <span>Non-stop</span>
+                                <span class="filter-count-tag" id="countStop0">0</span>
+                            </label>
+                            <label class="flight-check-row">
+                                <input type="checkbox" name="filterStops" value="1">
+                                <span>1 Stop</span>
+                                <span class="filter-count-tag" id="countStop1">0</span>
+                            </label>
+                        </div>
+
+                        <!-- Price Range Filter -->
+                        <div class="filter-block">
+                            <div class="price-filter-head">
+                                <h4>Price (per adult)</h4>
+                                <strong id="priceRangeValue">Up to ₹15,000</strong>
+                            </div>
+                            <input type="range" id="priceRangeSlider" class="price-slider" min="2000" max="15000" step="100" value="15000" aria-label="Maximum ticket price">
+                            <div class="price-range-bounds">
+                                <span id="priceRangeMin">₹2,000</span>
+                                <span id="priceRangeMax">₹15,000</span>
+                            </div>
+                        </div>
+
+                        <!-- Airlines Filter -->
+                        <div class="filter-block">
+                            <h4>Airlines</h4>
+                            <div class="airline-filter-list" id="airlineFilterList"></div>
+                        </div>
+
+                        <!-- Departure Time Filter -->
+                        <div class="filter-block">
+                            <h4>Departure Time</h4>
+                            <div class="time-slot-grid" id="depTimeFilterGrid">
+                                <button type="button" class="time-slot-btn" data-dep-slot="early">
+                                    <strong>Before 6 AM</strong>
+                                    <span>00:00 &ndash; 06:00</span>
+                                </button>
+                                <button type="button" class="time-slot-btn" data-dep-slot="morning">
+                                    <strong>6 AM &ndash; 12 PM</strong>
+                                    <span>Morning</span>
+                                </button>
+                                <button type="button" class="time-slot-btn" data-dep-slot="afternoon">
+                                    <strong>12 PM &ndash; 6 PM</strong>
+                                    <span>Afternoon</span>
+                                </button>
+                                <button type="button" class="time-slot-btn" data-dep-slot="night">
+                                    <strong>After 6 PM</strong>
+                                    <span>18:00 &ndash; 24:00</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Arrival Time Filter -->
+                        <div class="filter-block">
+                            <h4>Arrival Time</h4>
+                            <div class="time-slot-grid" id="arrTimeFilterGrid">
+                                <button type="button" class="time-slot-btn" data-arr-slot="early">
+                                    <strong>Before 6 AM</strong>
+                                    <span>00:00 &ndash; 06:00</span>
+                                </button>
+                                <button type="button" class="time-slot-btn" data-arr-slot="morning">
+                                    <strong>6 AM &ndash; 12 PM</strong>
+                                    <span>Morning</span>
+                                </button>
+                                <button type="button" class="time-slot-btn" data-arr-slot="afternoon">
+                                    <strong>12 PM &ndash; 6 PM</strong>
+                                    <span>Afternoon</span>
+                                </button>
+                                <button type="button" class="time-slot-btn" data-arr-slot="night">
+                                    <strong>After 6 PM</strong>
+                                    <span>18:00 &ndash; 24:00</span>
+                                </button>
+                            </div>
+                        </div>
+                    </aside>
+
+                    <!-- RIGHT COLUMN: SORTING BAR & FLIGHT CARDS -->
+                    <div class="flight-results-col">
+
+                        <div class="results-toolbar">
+                            <div class="results-toolbar-left">
+                                <button type="button" class="mobile-filters-btn" id="mobileFiltersToggleBtn">Filters</button>
+                                <span class="results-found-count" id="resultsFoundCount">Showing 0 demo flights</span>
+                            </div>
+
+                            <div class="sort-tabs-group" id="flightSortGroup" role="tablist" aria-label="Sort flights">
+                                <button type="button" class="sort-tab-btn active" data-sort="cheapest">Cheapest First</button>
+                                <button type="button" class="sort-tab-btn" data-sort="earliest">Earliest Departure</button>
+                                <button type="button" class="sort-tab-btn" data-sort="shortest">Shortest Duration</button>
+                                <button type="button" class="sort-tab-btn" data-sort="latest">Latest Departure</button>
+                            </div>
+                        </div>
+
+                        <div class="demo-disclaimer-strip">
+                            <strong>Demo Flight Inventory:</strong> Displayed schedules and fares are sample demonstration data &mdash; not real-time airline availability.
+                        </div>
+
+                        <div class="flight-cards-stack" id="flightCardsList"></div>
+
+                        <div class="empty-flights-card" id="emptyFlightsState" hidden>
+                            <h3>No flights match your selected filters</h3>
+                            <p>Try widening your price range, clearing time slots, or resetting airline/stop filters.</p>
+                            <button type="button" class="primary-btn" id="emptyResetFiltersBtn">Reset All Filters</button>
+                        </div>
+
+                    </div>
+
+                </div>
+            </section>
 
             <!-- PROMOTIONAL FLIGHT OFFERS -->
             <section class="travel-section" aria-label="Exclusive flight deals">
@@ -299,8 +451,8 @@
     <script src="js/products-data.js?v=3"></script>
     <script src="js/store.js?v=6"></script>
     <script src="js/layout.js?v=7"></script>
-    <script src="js/flights-data.js?v=1"></script>
-    <script src="travel.js?v=2"></script>
+    <script src="js/flights-data.js?v=2"></script>
+    <script src="travel.js?v=3"></script>
 </body>
 
 </html>
