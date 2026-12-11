@@ -130,8 +130,11 @@
 
     function logoutUser() {
         try {
-            localStorage.removeItem(STORAGE_KEYS.user);
-            localStorage.removeItem(STORAGE_KEYS.userMeta);
+            Object.values(STORAGE_KEYS).forEach((key) => {
+                localStorage.removeItem(key);
+            });
+            localStorage.removeItem("flipkart_clone_remembered_user");
+            localStorage.removeItem("flipkart_clone_user");
         } catch (err) {
             // Ignore
         }

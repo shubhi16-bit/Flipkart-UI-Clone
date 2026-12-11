@@ -1062,10 +1062,18 @@
 
         dom.logoutBtn.addEventListener("click", () => {
             state.user = null;
+            state.location = null;
+            state.notifPrefs = { orders: true, offers: true, priceDrops: false };
             Store.logoutUser();
             syncUserHeader();
+            syncLocationBar();
+            syncCartBadges(false);
+            syncWishlistBadges(false);
+            renderAllProductViews();
+            renderCartDrawer();
+            renderWishlistDrawer();
             closeActiveOverlay();
-            Store.showToast("Logged out successfully");
+            Store.showToast("Logged out — all saved details reset to default");
         });
 
         dom.openWishlistFromAccount.addEventListener("click", () => {

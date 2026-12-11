@@ -649,10 +649,18 @@
 
         document.getElementById("logoutBtn").addEventListener("click", () => {
             currentUser = null;
+            currentLocation = null;
+            notifPrefs.orders = true;
+            notifPrefs.offers = true;
+            notifPrefs.priceDrops = false;
             Store.logoutUser();
             syncUserUI();
+            syncLocationUI();
+            renderCartDrawer();
+            renderWishlistDrawer();
+            notifyChange();
             closeActiveOverlay();
-            Store.showToast("Logged out successfully");
+            Store.showToast("Logged out — all saved details reset to default");
         });
 
         document.getElementById("openWishlistFromAccount").addEventListener("click", () => {

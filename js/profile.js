@@ -205,7 +205,8 @@
 
         dom.logoutBtn.addEventListener("click", () => {
             Store.logoutUser();
-            Store.showToast("Logged out successfully");
+            if (shell) shell.syncBadges(false, false);
+            Store.showToast("Logged out — all saved details reset to default");
             setTimeout(() => {
                 window.location.href = "index.html";
             }, 300);
