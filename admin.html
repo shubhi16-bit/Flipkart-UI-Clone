@@ -223,10 +223,24 @@
                 <div class="page-header">
                     <div>
                         <h1>Customer Orders</h1>
-                        <p class="page-subtitle">All orders placed by customers across the storefront.</p>
+                        <p class="page-subtitle">View all customer orders, inspect delivery details, and update order status live.</p>
                     </div>
                 </div>
                 <div class="panel-card">
+                    <div class="section-toolbar">
+                        <div class="toolbar-filters">
+                            <input type="search" id="orderSearchInput" class="admin-input" placeholder="Search by Order ID or customer..." style="min-width: 220px;">
+                            <select id="orderStatusFilter" class="admin-select" aria-label="Filter by order status">
+                                <option value="all">All Statuses</option>
+                                <option value="Pending">Pending</option>
+                                <option value="Processing">Processing</option>
+                                <option value="Shipped">Shipped</option>
+                                <option value="Delivered">Delivered</option>
+                                <option value="Cancelled">Cancelled</option>
+                            </select>
+                        </div>
+                        <span id="orderFilterSummary" class="form-help"></span>
+                    </div>
                     <div class="table-wrap" id="ordersTableContainer"></div>
                 </div>
             </section>
@@ -436,12 +450,26 @@
         </div>
     </div>
 
+    <!-- ORDER DETAILS MODAL -->
+    <div class="admin-modal-backdrop" id="orderDetailsModalBackdrop" hidden>
+        <div class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="orderDetailsModalTitle">
+            <div class="admin-modal-header">
+                <h2 id="orderDetailsModalTitle">Order Details</h2>
+                <button type="button" class="modal-close-x" data-close-modal="orderDetailsModalBackdrop" aria-label="Close">&times;</button>
+            </div>
+            <div class="admin-modal-body" id="orderDetailsModalBody"></div>
+            <div class="admin-modal-footer">
+                <button type="button" class="btn btn-secondary" data-close-modal="orderDetailsModalBackdrop">Close</button>
+            </div>
+        </div>
+    </div>
+
     <div class="admin-toast" id="adminToast" hidden role="status" aria-live="polite"></div>
 
     <script src="js/products-data.js?v=5"></script>
     <script src="js/flights-data.js?v=3"></script>
-    <script src="js/store.js?v=10"></script>
-    <script src="admin.js?v=2"></script>
+    <script src="js/store.js?v=11"></script>
+    <script src="admin.js?v=3"></script>
 </body>
 
 </html>

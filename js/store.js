@@ -468,16 +468,38 @@
         return loc;
     }
 
+    const ORDER_STATUSES = ["Pending", "Processing", "Shipped", "Delivered", "Cancelled"];
+
     function getOrders() {
         const raw = readStorage(STORAGE_KEYS.orders, []);
         return Array.isArray(raw) ? raw : [];
     }
 
     function saveOrder(order) {
+        const activeUser = readLoggedInUser();
+        const enriched = {
+            ...order,
+            userId: order.userId || (activeUser ? activeUser.userId : "usr-guest"),
+            customerName: order.customerName || (order.address && order.address.fullName) || (activeUser ? activeUser.name : "Customer"),
+            customerEmail: order.customerEmail || (activeUser ? activeUser.email : ""),
+            status: order.status || "Pending",
+            updatedAt: new Date().toISOString()
+        };
         const orders = getOrders();
-        orders.unshift(order);
+        orders.unshift(enriched);
         writeStorage(STORAGE_KEYS.orders, orders);
         return orders;
+    }
+
+    function updateOrderStatus(orderId, nextStatus) {
+        if (!ORDER_STATUSES.includes(nextStatus)) return null;
+        const orders = getOrders();
+        const target = orders.find((o) => o && o.id === orderId);
+        if (!target) return null;
+        target.status = nextStatus;
+        target.updatedAt = new Date().toISOString();
+        writeStorage(STORAGE_KEYS.orders, orders);
+        return target;
     }
 
     function getUserReviewsMap() {
@@ -801,8 +823,10 @@
         toggleWishlist,
         getLocation,
         saveLocation,
+        ORDER_STATUSES,
         getOrders,
         saveOrder,
+        updateOrderStatus,
         getReviewsForProduct,
         addReviewForProduct,
         hasVotedHelpful,

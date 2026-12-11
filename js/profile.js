@@ -90,6 +90,17 @@
                           .join("")
                     : `<p class="listing-subtitle">${ord.itemCount} item(s) ordered</p>`;
 
+                const status = ord.status || "Pending";
+                const statusLower = status.toLowerCase();
+                const statusStyle =
+                    statusLower === "delivered"
+                        ? "background:#e8f5e9;color:#1b5e20;"
+                        : statusLower === "shipped"
+                          ? "background:#e3f2fd;color:#1565c0;"
+                          : statusLower === "cancelled"
+                            ? "background:#ffebee;color:#c62828;"
+                            : "background:#fff8e1;color:#b45309;";
+
                 return `
                     <article class="order-history-card">
                         <div class="order-history-head">
@@ -99,7 +110,7 @@
                             </div>
                             <div style="display:flex;align-items:center;gap:12px;">
                                 <strong>${Store.formatINR(ord.total)}</strong>
-                                <span class="order-status-pill">Confirmed</span>
+                                <span class="order-status-pill" style="${statusStyle}">${Store.escapeHtml(status)}</span>
                             </div>
                         </div>
                         <div class="order-history-items">${itemsHtml}</div>

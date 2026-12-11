@@ -137,7 +137,15 @@
         offerDiscount: document.getElementById("offerDiscount"),
         offerCategory: document.getElementById("offerCategory"),
         offerDesc: document.getElementById("offerDesc"),
-        offerActive: document.getElementById("offerActive")
+        offerActive: document.getElementById("offerActive"),
+
+        // Order toolbar & modal
+        orderSearchInput: document.getElementById("orderSearchInput"),
+        orderStatusFilter: document.getElementById("orderStatusFilter"),
+        orderFilterSummary: document.getElementById("orderFilterSummary"),
+        orderDetailsModalBackdrop: document.getElementById("orderDetailsModalBackdrop"),
+        orderDetailsModalTitle: document.getElementById("orderDetailsModalTitle"),
+        orderDetailsModalBody: document.getElementById("orderDetailsModalBody")
     };
 
     function showToast(msg) {
@@ -866,16 +874,38 @@
         showToast(`Deleted offer "${target.title}".`);
     }
 
-    /* ================= ORDERS, FLIGHTS & BOOKINGS (READ VIEWS) ================= */
-    function renderOrdersTable(orders) {
-        if (!orders.length) {
+    /* ================= ORDERS MANAGEMENT (PHASE 6) ================= */
+    function renderOrdersTable(allOrders) {
+        const query = (dom.orderSearchInput ? dom.orderSearchInput.value : "").trim().toLowerCase();
+        const statusFilter = dom.orderStatusFilter ? dom.orderStatusFilter.value : "all";
+
+        const filtered = allOrders.filter((o) => {
+            const st = normalizeOrderStatus(o);
+            const matchStatus = statusFilter === "all" || st.toLowerCase() === statusFilter.toLowerCase();
+            const customer = ((o.address && o.address.fullName) || o.customerName || "").toLowerCase();
+            const matchQ =
+                !query ||
+                String(o.id || "").toLowerCase().includes(query) ||
+                customer.includes(query) ||
+                String(o.userId || "").toLowerCase().includes(query);
+            return matchStatus && matchQ;
+        });
+
+        if (dom.orderFilterSummary) {
+            dom.orderFilterSummary.textContent = `Showing ${filtered.length} of ${allOrders.length} orders`;
+        }
+
+        if (!filtered.length) {
             dom.ordersTableContainer.innerHTML = `
                 <div class="empty-state">
-                    <strong>No customer orders found</strong>
-                    Customer orders will appear here once placed from Checkout.
+                    <strong>No customer orders match</strong>
+                    ${allOrders.length ? "Try clearing the search or status filter." : "Customer orders will appear here once placed from Checkout."}
                 </div>`;
             return;
         }
+
+        const statuses = Store.ORDER_STATUSES || ["Pending", "Processing", "Shipped", "Delivered", "Cancelled"];
+
         dom.ordersTableContainer.innerHTML = `
             <table class="admin-table">
                 <thead>
@@ -886,26 +916,89 @@
                         <th>Payment</th>
                         <th>Items</th>
                         <th>Total</th>
-                        <th>Status</th>
+                        <th>Update Status</th>
+                        <th>Details</th>
                     </tr>
                 </thead>
                 <tbody>
-                    ${orders.map((o) => {
+                    ${filtered.map((o) => {
                         const status = normalizeOrderStatus(o);
                         const customer = (o.address && o.address.fullName) || o.customerName || "Customer";
+                        const userSub = o.userId ? `<div class="form-help">${Store.escapeHtml(o.userId)}</div>` : "";
                         return `
                             <tr>
                                 <td><strong>${Store.escapeHtml(o.id)}</strong></td>
                                 <td>${Store.escapeHtml(o.date || "-")}</td>
-                                <td>${Store.escapeHtml(customer)}</td>
+                                <td>${Store.escapeHtml(customer)}${userSub}</td>
                                 <td>${Store.escapeHtml(o.paymentMethod || "-")}</td>
                                 <td>${Number(o.itemCount || (o.items ? o.items.length : 0))}</td>
                                 <td><strong>${Store.formatINR(o.total)}</strong></td>
-                                <td><span class="status-badge ${statusClass(status)}">${Store.escapeHtml(status)}</span></td>
+                                <td>
+                                    <select class="admin-select" data-order-status="${Store.escapeHtml(o.id)}" aria-label="Status for order ${Store.escapeHtml(o.id)}">
+                                        ${statuses.map((st) => `<option value="${st}"${st.toLowerCase() === status.toLowerCase() ? " selected" : ""}>${st}</option>`).join("")}
+                                    </select>
+                                </td>
+                                <td>
+                                    <button type="button" class="btn btn-secondary btn-sm" data-view-order="${Store.escapeHtml(o.id)}">View</button>
+                                </td>
                             </tr>`;
                     }).join("")}
                 </tbody>
             </table>`;
+    }
+
+    function openOrderDetailsModal(orderId) {
+        const order = Store.getOrders().find((o) => o && o.id === orderId);
+        if (!order) return;
+        const status = normalizeOrderStatus(order);
+        const addr = order.address || {};
+        const addrLine = [addr.street || addr.address, addr.city, addr.state, addr.pin].filter(Boolean).join(", ");
+        const items = Array.isArray(order.items) ? order.items : [];
+
+        const itemsHtml = items.length
+            ? items.map((entry) => {
+                  const prod = Store.getProductById(entry.id);
+                  const name = prod ? prod.name : entry.name || entry.id;
+                  const img = prod ? prod.image : "";
+                  const unitPrice = prod ? prod.price : entry.price || 0;
+                  return `
+                      <div class="thumb-cell" style="padding:8px 0;border-bottom:1px solid #f0f0f0;justify-content:space-between;">
+                          <div class="thumb-cell">
+                              ${img ? `<img class="table-thumb" src="${Store.escapeHtml(img)}" alt="${Store.escapeHtml(name)}">` : ""}
+                              <div>
+                                  <strong>${Store.escapeHtml(name)}</strong>
+                                  <div class="form-help">${entry.variant ? Store.escapeHtml(entry.variant) + " • " : ""}Qty: ${entry.qty || 1}</div>
+                              </div>
+                          </div>
+                          <strong>${Store.formatINR(unitPrice * (entry.qty || 1))}</strong>
+                      </div>`;
+              }).join("")
+            : `<p class="form-help">Item breakdown not recorded for this order.</p>`;
+
+        dom.orderDetailsModalTitle.textContent = `Order #${order.id}`;
+        dom.orderDetailsModalBody.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                <div>
+                    <strong>Placed on ${Store.escapeHtml(order.date || "-")}</strong>
+                    <div class="form-help">Customer: ${Store.escapeHtml(addr.fullName || order.customerName || "Customer")}${order.userId ? ` (${Store.escapeHtml(order.userId)})` : ""}</div>
+                </div>
+                <span class="status-badge ${statusClass(status)}">${Store.escapeHtml(status)}</span>
+            </div>
+            <div style="background:#fafafa;border:1px solid #eeeeee;border-radius:4px;padding:10px 12px;margin-bottom:12px;font-size:13px;">
+                <strong>Delivery Address</strong>
+                <div>${Store.escapeHtml(addrLine || "Not provided")}</div>
+                ${addr.phone ? `<div class="form-help">Mobile: ${Store.escapeHtml(addr.phone)}</div>` : ""}
+                <div class="form-help">Payment: ${Store.escapeHtml(order.paymentMethod || "-")}</div>
+            </div>
+            <div style="margin-bottom:12px;">
+                <strong>Ordered Items (${Number(order.itemCount || items.length)})</strong>
+                <div>${itemsHtml}</div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:14px;padding-top:8px;border-top:1px solid #e6e6e6;">
+                <span>Subtotal: ${Store.formatINR(order.subtotal || order.total)} &bull; Delivery: ${order.deliveryFee ? Store.formatINR(order.deliveryFee) : "FREE"}</span>
+                <strong>Total: ${Store.formatINR(order.total)}</strong>
+            </div>`;
+        openModal(dom.orderDetailsModalBackdrop);
     }
 
     function renderFlightsTable(flights) {
@@ -1030,10 +1123,30 @@
                 closeModal(document.getElementById(btn.dataset.closeModal));
             });
         });
-        [dom.productModalBackdrop, dom.bannerModalBackdrop, dom.offerModalBackdrop].forEach((bd) => {
+        [dom.productModalBackdrop, dom.bannerModalBackdrop, dom.offerModalBackdrop, dom.orderDetailsModalBackdrop].forEach((bd) => {
             bd.addEventListener("click", (e) => {
                 if (e.target === bd) closeModal(bd);
             });
+        });
+
+        // Order events (Phase 6)
+        dom.orderSearchInput.addEventListener("input", () => renderOrdersTable(Store.getOrders()));
+        dom.orderStatusFilter.addEventListener("change", () => renderOrdersTable(Store.getOrders()));
+        dom.ordersTableContainer.addEventListener("change", (e) => {
+            const sel = e.target.closest("[data-order-status]");
+            if (!sel) return;
+            const orderId = sel.dataset.orderStatus;
+            const nextStatus = sel.value;
+            if (Store.updateOrderStatus(orderId, nextStatus)) {
+                renderOverviewAndStats();
+                showToast(`Order #${orderId} updated to ${nextStatus}.`);
+            }
+        });
+        dom.ordersTableContainer.addEventListener("click", (e) => {
+            const viewBtn = e.target.closest("[data-view-order]");
+            if (viewBtn) {
+                openOrderDetailsModal(viewBtn.dataset.viewOrder);
+            }
         });
 
         // Product events
