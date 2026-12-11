@@ -298,6 +298,10 @@
     border-radius: 999px;
 }
 
+.product-card-top {
+    background: #ffffff;
+}
+
 .product-card.rail-card {
     flex: 0 0 248px;
     width: 248px;
@@ -476,7 +480,11 @@
         font-size: 18px;
     }
 
-    .product-card.rail-card {
+    .product-card-top {
+    background: #ffffff;
+}
+
+.product-card.rail-card {
         flex: 0 0 218px;
         width: 218px;
     }

@@ -119,9 +119,9 @@ const STORE_PRODUCTS = [
         inStock: true,
         tag: "Bestseller",
         sections: ["bestSellers", "recommended", "topDeals"],
-        image: "images/shoes.jpg",
+        image: "https://cdn.dummyjson.com/product-images/mens-shoes/sports-sneakers-off-white-red/1.webp",
         gallery: [
-            "images/shoes.jpg",
+            "https://cdn.dummyjson.com/product-images/mens-shoes/sports-sneakers-off-white-red/1.webp",
             "https://cdn.dummyjson.com/product-images/mens-shoes/sports-sneakers-off-white-red/2.webp",
             "https://cdn.dummyjson.com/product-images/mens-shoes/sports-sneakers-off-white-red/3.webp",
             "https://cdn.dummyjson.com/product-images/mens-shoes/sports-sneakers-off-white-red/4.webp"
@@ -172,8 +172,9 @@ const STORE_PRODUCTS = [
         inStock: true,
         tag: "Fresh Pack",
         sections: ["bestSellers", "recommended"],
-        image: "images/dry-fruits.jpg",
+        image: "images/dry-fruits-studio.jpg",
         gallery: [
+            "images/dry-fruits-studio.jpg",
             "images/dry-fruits.jpg",
             "https://images.unsplash.com/photo-1599599810769-bcde5a160d32?w=700&q=80",
             "https://images.unsplash.com/photo-1608797178974-15b35a64ede9?w=700&q=80"
@@ -274,8 +275,9 @@ const STORE_PRODUCTS = [
         inStock: true,
         tag: "Trending",
         sections: ["bestSellers", "trending", "topDeals"],
-        image: "images/jacket.jpg",
+        image: "images/varsity-jacket-studio.jpg",
         gallery: [
+            "images/varsity-jacket-studio.jpg",
             "images/jacket.jpg",
             "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=700&q=80",
             "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=700&q=80"
