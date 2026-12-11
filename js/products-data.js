@@ -53,12 +53,12 @@ const STORE_PRODUCTS = [
         inStock: true,
         tag: "Bestseller",
         sections: ["bestSellers", "recommended", "topDeals"],
-        image: "https://cdn.dummyjson.com/product-images/mens-shoes/sports-sneakers-off-white-red/1.webp",
+        image: "assets/images/products/mens-shoes-sports-sneakers-off-white-red-1.webp",
         gallery: [
-            "https://cdn.dummyjson.com/product-images/mens-shoes/sports-sneakers-off-white-red/1.webp",
-            "https://cdn.dummyjson.com/product-images/mens-shoes/sports-sneakers-off-white-red/2.webp",
-            "https://cdn.dummyjson.com/product-images/mens-shoes/sports-sneakers-off-white-red/3.webp",
-            "https://cdn.dummyjson.com/product-images/mens-shoes/sports-sneakers-off-white-red/4.webp"
+            "assets/images/products/mens-shoes-sports-sneakers-off-white-red-1.webp",
+            "assets/images/products/mens-shoes-sports-sneakers-off-white-red-2.webp",
+            "assets/images/products/mens-shoes-sports-sneakers-off-white-red-3.webp",
+            "assets/images/products/mens-shoes-sports-sneakers-off-white-red-4.webp"
         ],
         coverMedia: false,
         variants: {
@@ -110,8 +110,8 @@ const STORE_PRODUCTS = [
         gallery: [
             "assets/images/products/dry-fruits-studio.jpg",
             "assets/images/products/dry-fruits.jpg",
-            "https://images.unsplash.com/photo-1599599810769-bcde5a160d32?w=700&q=80",
-            "https://images.unsplash.com/photo-1608797178974-15b35a64ede9?w=700&q=80"
+            "assets/images/products/photo-1599599810769-bcde5a160d32.webp",
+            "assets/images/products/photo-1608797178974-15b35a64ede9.webp"
         ],
         coverMedia: false,
         variants: {
@@ -161,8 +161,8 @@ const STORE_PRODUCTS = [
         image: "assets/images/products/toy-car.jpg",
         gallery: [
             "assets/images/products/toy-car.jpg",
-            "https://images.unsplash.com/photo-1594787318286-3d835c1d207f?w=700&q=80",
-            "https://cdn.dummyjson.com/product-images/vehicle/charger-sxt-rwd/2.webp"
+            "assets/images/products/photo-1594787318286-3d835c1d207f.webp",
+            "assets/images/products/vehicle-charger-sxt-rwd-2.webp"
         ],
         coverMedia: false,
         variants: {
@@ -213,8 +213,8 @@ const STORE_PRODUCTS = [
         gallery: [
             "assets/images/products/varsity-jacket-studio.jpg",
             "assets/images/products/jacket.jpg",
-            "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=700&q=80",
-            "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=700&q=80"
+            "assets/images/products/photo-1591047139829-d91aecb6caea.webp",
+            "assets/images/products/photo-1551028719-00167b16eac5.webp"
         ],
         coverMedia: false,
         variants: {
@@ -264,9 +264,9 @@ const STORE_PRODUCTS = [
         image: "assets/images/banners/banner1.jpg",
         gallery: [
             "assets/images/banners/banner1.jpg",
-            "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s10/1.webp",
-            "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s10/2.webp",
-            "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s10/3.webp"
+            "assets/images/products/smartphones-samsung-galaxy-s10-1.webp",
+            "assets/images/products/smartphones-samsung-galaxy-s10-2.webp",
+            "assets/images/products/smartphones-samsung-galaxy-s10-3.webp"
         ],
         coverMedia: true,
         variants: {
@@ -318,9 +318,9 @@ const STORE_PRODUCTS = [
         image: "assets/images/banners/banner2.jpg",
         gallery: [
             "assets/images/banners/banner2.jpg",
-            "https://cdn.dummyjson.com/product-images/smartphones/vivo-s1/1.webp",
-            "https://cdn.dummyjson.com/product-images/smartphones/vivo-s1/2.webp",
-            "https://cdn.dummyjson.com/product-images/smartphones/vivo-s1/3.webp"
+            "assets/images/products/smartphones-vivo-s1-1.webp",
+            "assets/images/products/smartphones-vivo-s1-2.webp",
+            "assets/images/products/smartphones-vivo-s1-3.webp"
         ],
         coverMedia: true,
         variants: {
@@ -369,11 +369,11 @@ const STORE_PRODUCTS = [
         inStock: true,
         tag: "Flagship",
         sections: ["bestSellers", "recommended"],
-        image: "https://cdn.dummyjson.com/product-images/smartphones/iphone-13-pro/1.webp",
+        image: "assets/images/products/smartphones-iphone-13-pro-1.webp",
         gallery: [
-            "https://cdn.dummyjson.com/product-images/smartphones/iphone-13-pro/1.webp",
-            "https://cdn.dummyjson.com/product-images/smartphones/iphone-13-pro/2.webp",
-            "https://cdn.dummyjson.com/product-images/smartphones/iphone-13-pro/3.webp"
+            "assets/images/products/smartphones-iphone-13-pro-1.webp",
+            "assets/images/products/smartphones-iphone-13-pro-2.webp",
+            "assets/images/products/smartphones-iphone-13-pro-3.webp"
         ],
         coverMedia: false,
         variants: { label: "Storage", options: ["128 GB", "256 GB", "512 GB"] },
@@ -413,11 +413,11 @@ const STORE_PRODUCTS = [
         inStock: true,
         tag: "29% Off",
         sections: ["topDeals"],
-        image: "https://cdn.dummyjson.com/product-images/smartphones/oppo-f19-pro-plus/1.webp",
+        image: "assets/images/products/smartphones-oppo-f19-pro-plus-1.webp",
         gallery: [
-            "https://cdn.dummyjson.com/product-images/smartphones/oppo-f19-pro-plus/1.webp",
-            "https://cdn.dummyjson.com/product-images/smartphones/oppo-f19-pro-plus/2.webp",
-            "https://cdn.dummyjson.com/product-images/smartphones/oppo-f19-pro-plus/3.webp"
+            "assets/images/products/smartphones-oppo-f19-pro-plus-1.webp",
+            "assets/images/products/smartphones-oppo-f19-pro-plus-2.webp",
+            "assets/images/products/smartphones-oppo-f19-pro-plus-3.webp"
         ],
         coverMedia: false,
         variants: { label: "Color", options: ["Fluid Black", "Space Silver"] },
@@ -456,11 +456,11 @@ const STORE_PRODUCTS = [
         inStock: true,
         tag: "Value Pick",
         sections: ["recommended"],
-        image: "https://cdn.dummyjson.com/product-images/smartphones/realme-xt/1.webp",
+        image: "assets/images/products/smartphones-realme-xt-1.webp",
         gallery: [
-            "https://cdn.dummyjson.com/product-images/smartphones/realme-xt/1.webp",
-            "https://cdn.dummyjson.com/product-images/smartphones/realme-xt/2.webp",
-            "https://cdn.dummyjson.com/product-images/smartphones/realme-xt/3.webp"
+            "assets/images/products/smartphones-realme-xt-1.webp",
+            "assets/images/products/smartphones-realme-xt-2.webp",
+            "assets/images/products/smartphones-realme-xt-3.webp"
         ],
         coverMedia: false,
         variants: { label: "Storage", options: ["6 GB / 64 GB", "8 GB / 128 GB"] },
@@ -501,11 +501,11 @@ const STORE_PRODUCTS = [
         inStock: true,
         tag: "Pro Pick",
         sections: ["bestSellers", "trending", "recentlyAdded"],
-        image: "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/1.webp",
+        image: "assets/images/products/laptops-apple-macbook-pro-14-inch-space-grey-1.webp",
         gallery: [
-            "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/1.webp",
-            "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/2.webp",
-            "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/3.webp"
+            "assets/images/products/laptops-apple-macbook-pro-14-inch-space-grey-1.webp",
+            "assets/images/products/laptops-apple-macbook-pro-14-inch-space-grey-2.webp",
+            "assets/images/products/laptops-apple-macbook-pro-14-inch-space-grey-3.webp"
         ],
         coverMedia: false,
         variants: { label: "Memory / SSD", options: ["18GB / 512GB", "36GB / 1TB"] },
@@ -545,11 +545,11 @@ const STORE_PRODUCTS = [
         inStock: true,
         tag: "24% Off",
         sections: ["topDeals", "recommended"],
-        image: "https://cdn.dummyjson.com/product-images/laptops/new-dell-xps-13-9300-laptop/1.webp",
+        image: "assets/images/products/laptops-new-dell-xps-13-9300-laptop-1.webp",
         gallery: [
-            "https://cdn.dummyjson.com/product-images/laptops/new-dell-xps-13-9300-laptop/1.webp",
-            "https://cdn.dummyjson.com/product-images/laptops/new-dell-xps-13-9300-laptop/2.webp",
-            "https://cdn.dummyjson.com/product-images/laptops/new-dell-xps-13-9300-laptop/3.webp"
+            "assets/images/products/laptops-new-dell-xps-13-9300-laptop-1.webp",
+            "assets/images/products/laptops-new-dell-xps-13-9300-laptop-2.webp",
+            "assets/images/products/laptops-new-dell-xps-13-9300-laptop-3.webp"
         ],
         coverMedia: false,
         variants: { label: "Configuration", options: ["i5 / 16GB / 512GB", "i7 / 16GB / 512GB"] },
@@ -588,12 +588,12 @@ const STORE_PRODUCTS = [
         inStock: true,
         tag: "Compact Power",
         sections: ["recommended"],
-        image: "https://cdn.dummyjson.com/product-images/tablets/ipad-mini-2021-starlight/1.webp",
+        image: "assets/images/products/tablets-ipad-mini-2021-starlight-1.webp",
         gallery: [
-            "https://cdn.dummyjson.com/product-images/tablets/ipad-mini-2021-starlight/1.webp",
-            "https://cdn.dummyjson.com/product-images/tablets/ipad-mini-2021-starlight/2.webp",
-            "https://cdn.dummyjson.com/product-images/tablets/ipad-mini-2021-starlight/3.webp",
-            "https://cdn.dummyjson.com/product-images/tablets/ipad-mini-2021-starlight/4.webp"
+            "assets/images/products/tablets-ipad-mini-2021-starlight-1.webp",
+            "assets/images/products/tablets-ipad-mini-2021-starlight-2.webp",
+            "assets/images/products/tablets-ipad-mini-2021-starlight-3.webp",
+            "assets/images/products/tablets-ipad-mini-2021-starlight-4.webp"
         ],
         coverMedia: false,
         variants: { label: "Storage", options: ["64 GB Wi-Fi", "256 GB Wi-Fi"] },
@@ -632,12 +632,12 @@ const STORE_PRODUCTS = [
         inStock: true,
         tag: "S Pen Included",
         sections: ["topDeals", "recentlyAdded"],
-        image: "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-s8-plus-grey/1.webp",
+        image: "assets/images/products/tablets-samsung-galaxy-tab-s8-plus-grey-1.webp",
         gallery: [
-            "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-s8-plus-grey/1.webp",
-            "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-s8-plus-grey/2.webp",
-            "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-s8-plus-grey/3.webp",
-            "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-s8-plus-grey/4.webp"
+            "assets/images/products/tablets-samsung-galaxy-tab-s8-plus-grey-1.webp",
+            "assets/images/products/tablets-samsung-galaxy-tab-s8-plus-grey-2.webp",
+            "assets/images/products/tablets-samsung-galaxy-tab-s8-plus-grey-3.webp",
+            "assets/images/products/tablets-samsung-galaxy-tab-s8-plus-grey-4.webp"
         ],
         coverMedia: false,
         variants: { label: "Connectivity", options: ["Wi-Fi (128 GB)", "5G + Wi-Fi (128 GB)"] },
@@ -676,11 +676,11 @@ const STORE_PRODUCTS = [
         inStock: true,
         tag: "Top Rated",
         sections: ["bestSellers", "trending"],
-        image: "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods/1.webp",
+        image: "assets/images/products/mobile-accessories-apple-airpods-1.webp",
         gallery: [
-            "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods/1.webp",
-            "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods/2.webp",
-            "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods/3.webp"
+            "assets/images/products/mobile-accessories-apple-airpods-1.webp",
+            "assets/images/products/mobile-accessories-apple-airpods-2.webp",
+            "assets/images/products/mobile-accessories-apple-airpods-3.webp"
         ],
         coverMedia: false,
         variants: { label: "Case Type", options: ["Lightning Case", "MagSafe Wireless Case"] },
@@ -721,12 +721,12 @@ const STORE_PRODUCTS = [
         inStock: true,
         tag: "53% Off",
         sections: ["topDeals", "recommended"],
-        image: "https://cdn.dummyjson.com/product-images/mens-shirts/blue-&-black-check-shirt/1.webp",
+        image: "assets/images/products/mens-shirts-blue-black-check-shirt-1.webp",
         gallery: [
-            "https://cdn.dummyjson.com/product-images/mens-shirts/blue-&-black-check-shirt/1.webp",
-            "https://cdn.dummyjson.com/product-images/mens-shirts/blue-&-black-check-shirt/2.webp",
-            "https://cdn.dummyjson.com/product-images/mens-shirts/blue-&-black-check-shirt/3.webp",
-            "https://cdn.dummyjson.com/product-images/mens-shirts/blue-&-black-check-shirt/4.webp"
+            "assets/images/products/mens-shirts-blue-black-check-shirt-1.webp",
+            "assets/images/products/mens-shirts-blue-black-check-shirt-2.webp",
+            "assets/images/products/mens-shirts-blue-black-check-shirt-3.webp",
+            "assets/images/products/mens-shirts-blue-black-check-shirt-4.webp"
         ],
         coverMedia: false,
         variants: { label: "Size", options: ["S", "M", "L", "XL", "XXL"] },
@@ -765,12 +765,12 @@ const STORE_PRODUCTS = [
         inStock: true,
         tag: "Iconic Drop",
         sections: ["bestSellers", "trending", "recentlyAdded"],
-        image: "https://cdn.dummyjson.com/product-images/mens-shoes/nike-air-jordan-1-red-and-black/1.webp",
+        image: "assets/images/products/mens-shoes-nike-air-jordan-1-red-and-black-1.webp",
         gallery: [
-            "https://cdn.dummyjson.com/product-images/mens-shoes/nike-air-jordan-1-red-and-black/1.webp",
-            "https://cdn.dummyjson.com/product-images/mens-shoes/nike-air-jordan-1-red-and-black/2.webp",
-            "https://cdn.dummyjson.com/product-images/mens-shoes/nike-air-jordan-1-red-and-black/3.webp",
-            "https://cdn.dummyjson.com/product-images/mens-shoes/nike-air-jordan-1-red-and-black/4.webp"
+            "assets/images/products/mens-shoes-nike-air-jordan-1-red-and-black-1.webp",
+            "assets/images/products/mens-shoes-nike-air-jordan-1-red-and-black-2.webp",
+            "assets/images/products/mens-shoes-nike-air-jordan-1-red-and-black-3.webp",
+            "assets/images/products/mens-shoes-nike-air-jordan-1-red-and-black-4.webp"
         ],
         coverMedia: false,
         variants: { label: "Size (UK)", options: ["UK 7", "UK 8", "UK 9", "UK 10", "UK 11"] },
@@ -811,12 +811,12 @@ const STORE_PRODUCTS = [
         inStock: true,
         tag: "47% Off",
         sections: ["trending", "topDeals"],
-        image: "https://cdn.dummyjson.com/product-images/womens-dresses/black-women's-gown/1.webp",
+        image: "assets/images/products/womens-dresses-black-women-s-gown-1.webp",
         gallery: [
-            "https://cdn.dummyjson.com/product-images/womens-dresses/black-women's-gown/1.webp",
-            "https://cdn.dummyjson.com/product-images/womens-dresses/black-women's-gown/2.webp",
-            "https://cdn.dummyjson.com/product-images/womens-dresses/black-women's-gown/3.webp",
-            "https://cdn.dummyjson.com/product-images/womens-dresses/black-women's-gown/4.webp"
+            "assets/images/products/womens-dresses-black-women-s-gown-1.webp",
+            "assets/images/products/womens-dresses-black-women-s-gown-2.webp",
+            "assets/images/products/womens-dresses-black-women-s-gown-3.webp",
+            "assets/images/products/womens-dresses-black-women-s-gown-4.webp"
         ],
         coverMedia: false,
         variants: { label: "Size", options: ["XS", "S", "M", "L", "XL"] },
@@ -855,12 +855,12 @@ const STORE_PRODUCTS = [
         inStock: true,
         tag: "50% Off",
         sections: ["recommended", "recentlyAdded"],
-        image: "https://cdn.dummyjson.com/product-images/tops/girl-summer-dress/1.webp",
+        image: "assets/images/products/tops-girl-summer-dress-1.webp",
         gallery: [
-            "https://cdn.dummyjson.com/product-images/tops/girl-summer-dress/1.webp",
-            "https://cdn.dummyjson.com/product-images/tops/girl-summer-dress/2.webp",
-            "https://cdn.dummyjson.com/product-images/tops/girl-summer-dress/3.webp",
-            "https://cdn.dummyjson.com/product-images/tops/girl-summer-dress/4.webp"
+            "assets/images/products/tops-girl-summer-dress-1.webp",
+            "assets/images/products/tops-girl-summer-dress-2.webp",
+            "assets/images/products/tops-girl-summer-dress-3.webp",
+            "assets/images/products/tops-girl-summer-dress-4.webp"
         ],
         coverMedia: false,
         variants: { label: "Size", options: ["XS", "S", "M", "L"] },
@@ -899,12 +899,12 @@ const STORE_PRODUCTS = [
         inStock: true,
         tag: "38% Off",
         sections: ["recommended"],
-        image: "https://cdn.dummyjson.com/product-images/womens-shoes/calvin-klein-heel-shoes/1.webp",
+        image: "assets/images/products/womens-shoes-calvin-klein-heel-shoes-1.webp",
         gallery: [
-            "https://cdn.dummyjson.com/product-images/womens-shoes/calvin-klein-heel-shoes/1.webp",
-            "https://cdn.dummyjson.com/product-images/womens-shoes/calvin-klein-heel-shoes/2.webp",
-            "https://cdn.dummyjson.com/product-images/womens-shoes/calvin-klein-heel-shoes/3.webp",
-            "https://cdn.dummyjson.com/product-images/womens-shoes/calvin-klein-heel-shoes/4.webp"
+            "assets/images/products/womens-shoes-calvin-klein-heel-shoes-1.webp",
+            "assets/images/products/womens-shoes-calvin-klein-heel-shoes-2.webp",
+            "assets/images/products/womens-shoes-calvin-klein-heel-shoes-3.webp",
+            "assets/images/products/womens-shoes-calvin-klein-heel-shoes-4.webp"
         ],
         coverMedia: false,
         variants: { label: "Size (UK)", options: ["UK 4", "UK 5", "UK 6", "UK 7"] },
@@ -943,11 +943,11 @@ const STORE_PRODUCTS = [
         inStock: true,
         tag: "Bestseller",
         sections: ["bestSellers", "trending"],
-        image: "https://cdn.dummyjson.com/product-images/womens-bags/heshe-women's-leather-bag/1.webp",
+        image: "assets/images/products/womens-bags-heshe-women-s-leather-bag-1.webp",
         gallery: [
-            "https://cdn.dummyjson.com/product-images/womens-bags/heshe-women's-leather-bag/1.webp",
-            "https://cdn.dummyjson.com/product-images/womens-bags/heshe-women's-leather-bag/2.webp",
-            "https://cdn.dummyjson.com/product-images/womens-bags/heshe-women's-leather-bag/3.webp"
+            "assets/images/products/womens-bags-heshe-women-s-leather-bag-1.webp",
+            "assets/images/products/womens-bags-heshe-women-s-leather-bag-2.webp",
+            "assets/images/products/womens-bags-heshe-women-s-leather-bag-3.webp"
         ],
         coverMedia: false,
         variants: { label: "Finish", options: ["Classic Cognac", "Espresso Brown"] },
@@ -988,11 +988,11 @@ const STORE_PRODUCTS = [
         inStock: true,
         tag: "29% Off",
         sections: ["topDeals", "recommended"],
-        image: "https://cdn.dummyjson.com/product-images/furniture/annibale-colombo-sofa/1.webp",
+        image: "assets/images/products/furniture-annibale-colombo-sofa-1.webp",
         gallery: [
-            "https://cdn.dummyjson.com/product-images/furniture/annibale-colombo-sofa/1.webp",
-            "https://cdn.dummyjson.com/product-images/furniture/annibale-colombo-sofa/2.webp",
-            "https://cdn.dummyjson.com/product-images/furniture/annibale-colombo-sofa/3.webp"
+            "assets/images/products/furniture-annibale-colombo-sofa-1.webp",
+            "assets/images/products/furniture-annibale-colombo-sofa-2.webp",
+            "assets/images/products/furniture-annibale-colombo-sofa-3.webp"
         ],
         coverMedia: false,
         variants: { label: "Seating", options: ["2-Seater", "3-Seater"] },
@@ -1031,11 +1031,11 @@ const STORE_PRODUCTS = [
         inStock: true,
         tag: "WFH Essential",
         sections: ["bestSellers", "trending"],
-        image: "https://cdn.dummyjson.com/product-images/furniture/knoll-saarinen-executive-conference-chair/1.webp",
+        image: "assets/images/products/furniture-knoll-saarinen-executive-conference-chair-1.webp",
         gallery: [
-            "https://cdn.dummyjson.com/product-images/furniture/knoll-saarinen-executive-conference-chair/1.webp",
-            "https://cdn.dummyjson.com/product-images/furniture/knoll-saarinen-executive-conference-chair/2.webp",
-            "https://cdn.dummyjson.com/product-images/furniture/knoll-saarinen-executive-conference-chair/3.webp"
+            "assets/images/products/furniture-knoll-saarinen-executive-conference-chair-1.webp",
+            "assets/images/products/furniture-knoll-saarinen-executive-conference-chair-2.webp",
+            "assets/images/products/furniture-knoll-saarinen-executive-conference-chair-3.webp"
         ],
         coverMedia: false,
         variants: { label: "Color", options: ["Slate Charcoal", "Ivory Cream"] },
@@ -1074,12 +1074,12 @@ const STORE_PRODUCTS = [
         inStock: true,
         tag: "New Arrival",
         sections: ["recentlyAdded"],
-        image: "https://cdn.dummyjson.com/product-images/home-decoration/plant-pot/1.webp",
+        image: "assets/images/products/home-decoration-plant-pot-1.webp",
         gallery: [
-            "https://cdn.dummyjson.com/product-images/home-decoration/plant-pot/1.webp",
-            "https://cdn.dummyjson.com/product-images/home-decoration/plant-pot/2.webp",
-            "https://cdn.dummyjson.com/product-images/home-decoration/plant-pot/3.webp",
-            "https://cdn.dummyjson.com/product-images/home-decoration/plant-pot/4.webp"
+            "assets/images/products/home-decoration-plant-pot-1.webp",
+            "assets/images/products/home-decoration-plant-pot-2.webp",
+            "assets/images/products/home-decoration-plant-pot-3.webp",
+            "assets/images/products/home-decoration-plant-pot-4.webp"
         ],
         coverMedia: false,
         variants: { label: "Size", options: ["6-inch Tabletop", "8-inch Floor Pot"] },
@@ -1119,12 +1119,12 @@ const STORE_PRODUCTS = [
         inStock: true,
         tag: "32% Off",
         sections: ["bestSellers", "topDeals"],
-        image: "https://cdn.dummyjson.com/product-images/kitchen-accessories/microwave-oven/1.webp",
+        image: "assets/images/products/kitchen-accessories-microwave-oven-1.webp",
         gallery: [
-            "https://cdn.dummyjson.com/product-images/kitchen-accessories/microwave-oven/1.webp",
-            "https://cdn.dummyjson.com/product-images/kitchen-accessories/microwave-oven/2.webp",
-            "https://cdn.dummyjson.com/product-images/kitchen-accessories/microwave-oven/3.webp",
-            "https://cdn.dummyjson.com/product-images/kitchen-accessories/microwave-oven/4.webp"
+            "assets/images/products/kitchen-accessories-microwave-oven-1.webp",
+            "assets/images/products/kitchen-accessories-microwave-oven-2.webp",
+            "assets/images/products/kitchen-accessories-microwave-oven-3.webp",
+            "assets/images/products/kitchen-accessories-microwave-oven-4.webp"
         ],
         coverMedia: false,
         variants: { label: "Capacity", options: ["20 Litres", "25 Litres", "30 Litres"] },
@@ -1163,12 +1163,12 @@ const STORE_PRODUCTS = [
         inStock: true,
         tag: "Kitchen Star",
         sections: ["recommended"],
-        image: "https://cdn.dummyjson.com/product-images/kitchen-accessories/boxed-blender/1.webp",
+        image: "assets/images/products/kitchen-accessories-boxed-blender-1.webp",
         gallery: [
-            "https://cdn.dummyjson.com/product-images/kitchen-accessories/boxed-blender/1.webp",
-            "https://cdn.dummyjson.com/product-images/kitchen-accessories/boxed-blender/2.webp",
-            "https://cdn.dummyjson.com/product-images/kitchen-accessories/boxed-blender/3.webp",
-            "https://cdn.dummyjson.com/product-images/kitchen-accessories/boxed-blender/4.webp"
+            "assets/images/products/kitchen-accessories-boxed-blender-1.webp",
+            "assets/images/products/kitchen-accessories-boxed-blender-2.webp",
+            "assets/images/products/kitchen-accessories-boxed-blender-3.webp",
+            "assets/images/products/kitchen-accessories-boxed-blender-4.webp"
         ],
         coverMedia: false,
         variants: { label: "Jar Set", options: ["1.5L Main Jar", "1.5L + Chutney Grinder"] },
@@ -1207,12 +1207,12 @@ const STORE_PRODUCTS = [
         inStock: true,
         tag: "36% Off",
         sections: ["topDeals", "recentlyAdded"],
-        image: "https://cdn.dummyjson.com/product-images/kitchen-accessories/electric-stove/1.webp",
+        image: "assets/images/products/kitchen-accessories-electric-stove-1.webp",
         gallery: [
-            "https://cdn.dummyjson.com/product-images/kitchen-accessories/electric-stove/1.webp",
-            "https://cdn.dummyjson.com/product-images/kitchen-accessories/electric-stove/2.webp",
-            "https://cdn.dummyjson.com/product-images/kitchen-accessories/electric-stove/3.webp",
-            "https://cdn.dummyjson.com/product-images/kitchen-accessories/electric-stove/4.webp"
+            "assets/images/products/kitchen-accessories-electric-stove-1.webp",
+            "assets/images/products/kitchen-accessories-electric-stove-2.webp",
+            "assets/images/products/kitchen-accessories-electric-stove-3.webp",
+            "assets/images/products/kitchen-accessories-electric-stove-4.webp"
         ],
         coverMedia: false,
         variants: { label: "Power", options: ["2000W Single", "2800W Dual Burner"] },
@@ -1253,11 +1253,11 @@ const STORE_PRODUCTS = [
         inStock: true,
         tag: "Bestseller",
         sections: ["bestSellers", "trending"],
-        image: "https://cdn.dummyjson.com/product-images/fragrances/calvin-klein-ck-one/1.webp",
+        image: "assets/images/products/fragrances-calvin-klein-ck-one-1.webp",
         gallery: [
-            "https://cdn.dummyjson.com/product-images/fragrances/calvin-klein-ck-one/1.webp",
-            "https://cdn.dummyjson.com/product-images/fragrances/calvin-klein-ck-one/2.webp",
-            "https://cdn.dummyjson.com/product-images/fragrances/calvin-klein-ck-one/3.webp"
+            "assets/images/products/fragrances-calvin-klein-ck-one-1.webp",
+            "assets/images/products/fragrances-calvin-klein-ck-one-2.webp",
+            "assets/images/products/fragrances-calvin-klein-ck-one-3.webp"
         ],
         coverMedia: false,
         variants: { label: "Volume", options: ["50 ml", "100 ml", "200 ml"] },
@@ -1296,11 +1296,11 @@ const STORE_PRODUCTS = [
         inStock: true,
         tag: "33% Off",
         sections: ["recommended"],
-        image: "https://cdn.dummyjson.com/product-images/skin-care/olay-ultra-moisture-shea-butter-body-wash/1.webp",
+        image: "assets/images/products/skin-care-olay-ultra-moisture-shea-butter-body-wash-1.webp",
         gallery: [
-            "https://cdn.dummyjson.com/product-images/skin-care/olay-ultra-moisture-shea-butter-body-wash/1.webp",
-            "https://cdn.dummyjson.com/product-images/skin-care/olay-ultra-moisture-shea-butter-body-wash/2.webp",
-            "https://cdn.dummyjson.com/product-images/skin-care/olay-ultra-moisture-shea-butter-body-wash/3.webp"
+            "assets/images/products/skin-care-olay-ultra-moisture-shea-butter-body-wash-1.webp",
+            "assets/images/products/skin-care-olay-ultra-moisture-shea-butter-body-wash-2.webp",
+            "assets/images/products/skin-care-olay-ultra-moisture-shea-butter-body-wash-3.webp"
         ],
         coverMedia: false,
         variants: { label: "Size", options: ["350 ml", "650 ml Pump"] },
@@ -1339,11 +1339,11 @@ const STORE_PRODUCTS = [
         inStock: true,
         tag: "Daily Care",
         sections: ["recentlyAdded"],
-        image: "https://cdn.dummyjson.com/product-images/skin-care/vaseline-men-body-and-face-lotion/1.webp",
+        image: "assets/images/products/skin-care-vaseline-men-body-and-face-lotion-1.webp",
         gallery: [
-            "https://cdn.dummyjson.com/product-images/skin-care/vaseline-men-body-and-face-lotion/1.webp",
-            "https://cdn.dummyjson.com/product-images/skin-care/vaseline-men-body-and-face-lotion/2.webp",
-            "https://cdn.dummyjson.com/product-images/skin-care/vaseline-men-body-and-face-lotion/3.webp"
+            "assets/images/products/skin-care-vaseline-men-body-and-face-lotion-1.webp",
+            "assets/images/products/skin-care-vaseline-men-body-and-face-lotion-2.webp",
+            "assets/images/products/skin-care-vaseline-men-body-and-face-lotion-3.webp"
         ],
         coverMedia: false,
         variants: { label: "Size", options: ["200 ml", "400 ml"] },
@@ -1383,11 +1383,11 @@ const STORE_PRODUCTS = [
         inStock: true,
         tag: "Morning Pick",
         sections: ["bestSellers", "recommended"],
-        image: "https://cdn.dummyjson.com/product-images/groceries/nescafe-coffee/1.webp",
+        image: "assets/images/products/groceries-nescafe-coffee-1.webp",
         gallery: [
-            "https://cdn.dummyjson.com/product-images/groceries/nescafe-coffee/1.webp",
-            "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=700&q=80",
-            "https://images.unsplash.com/photo-1511920170033-f8396924c348?w=700&q=80"
+            "assets/images/products/groceries-nescafe-coffee-1.webp",
+            "assets/images/products/photo-1559056199-641a0ac8b55e.webp",
+            "assets/images/products/photo-1511920170033-f8396924c348.webp"
         ],
         coverMedia: false,
         variants: { label: "Jar Weight", options: ["90g Jar", "200g Saver Jar"] },
@@ -1426,11 +1426,11 @@ const STORE_PRODUCTS = [
         inStock: true,
         tag: "NMR Tested",
         sections: ["recentlyAdded"],
-        image: "https://cdn.dummyjson.com/product-images/groceries/honey-jar/1.webp",
+        image: "assets/images/products/groceries-honey-jar-1.webp",
         gallery: [
-            "https://cdn.dummyjson.com/product-images/groceries/honey-jar/1.webp",
-            "https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=700&q=80",
-            "https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?w=700&q=80"
+            "assets/images/products/groceries-honey-jar-1.webp",
+            "assets/images/products/photo-1587049352846-4a222e784d38.webp",
+            "assets/images/products/photo-1558642452-9d2a7deb7f62.webp"
         ],
         coverMedia: false,
         variants: { label: "Size", options: ["250g Jar", "500g Jar"] },
@@ -1470,12 +1470,12 @@ const STORE_PRODUCTS = [
         inStock: true,
         tag: "33% Off",
         sections: ["trending", "topDeals"],
-        image: "https://cdn.dummyjson.com/product-images/sports-accessories/cricket-helmet/1.webp",
+        image: "assets/images/products/sports-accessories-cricket-helmet-1.webp",
         gallery: [
-            "https://cdn.dummyjson.com/product-images/sports-accessories/cricket-helmet/1.webp",
-            "https://cdn.dummyjson.com/product-images/sports-accessories/cricket-helmet/2.webp",
-            "https://cdn.dummyjson.com/product-images/sports-accessories/cricket-helmet/3.webp",
-            "https://cdn.dummyjson.com/product-images/sports-accessories/cricket-helmet/4.webp"
+            "assets/images/products/sports-accessories-cricket-helmet-1.webp",
+            "assets/images/products/sports-accessories-cricket-helmet-2.webp",
+            "assets/images/products/sports-accessories-cricket-helmet-3.webp",
+            "assets/images/products/sports-accessories-cricket-helmet-4.webp"
         ],
         coverMedia: false,
         variants: { label: "Size", options: ["Medium (55–58cm)", "Large (58–62cm)"] },
@@ -1514,11 +1514,11 @@ const STORE_PRODUCTS = [
         inStock: true,
         tag: "37% Off",
         sections: ["recommended"],
-        image: "https://cdn.dummyjson.com/product-images/sports-accessories/baseball-glove/1.webp",
+        image: "assets/images/products/sports-accessories-baseball-glove-1.webp",
         gallery: [
-            "https://cdn.dummyjson.com/product-images/sports-accessories/baseball-glove/1.webp",
-            "https://cdn.dummyjson.com/product-images/sports-accessories/baseball-glove/2.webp",
-            "https://cdn.dummyjson.com/product-images/sports-accessories/baseball-glove/3.webp"
+            "assets/images/products/sports-accessories-baseball-glove-1.webp",
+            "assets/images/products/sports-accessories-baseball-glove-2.webp",
+            "assets/images/products/sports-accessories-baseball-glove-3.webp"
         ],
         coverMedia: false,
         variants: { label: "Hand", options: ["Right-Hand Throw", "Left-Hand Throw"] },
@@ -1556,12 +1556,12 @@ const STORE_PRODUCTS = [
         inStock: true,
         tag: "46% Off",
         sections: ["bestSellers", "trending", "topDeals"],
-        image: "https://cdn.dummyjson.com/product-images/mens-shoes/puma-future-rider-trainers/1.webp",
+        image: "assets/images/products/mens-shoes-puma-future-rider-trainers-1.webp",
         gallery: [
-            "https://cdn.dummyjson.com/product-images/mens-shoes/puma-future-rider-trainers/1.webp",
-            "https://cdn.dummyjson.com/product-images/mens-shoes/puma-future-rider-trainers/2.webp",
-            "https://cdn.dummyjson.com/product-images/mens-shoes/puma-future-rider-trainers/3.webp",
-            "https://cdn.dummyjson.com/product-images/mens-shoes/puma-future-rider-trainers/4.webp"
+            "assets/images/products/mens-shoes-puma-future-rider-trainers-1.webp",
+            "assets/images/products/mens-shoes-puma-future-rider-trainers-2.webp",
+            "assets/images/products/mens-shoes-puma-future-rider-trainers-3.webp",
+            "assets/images/products/mens-shoes-puma-future-rider-trainers-4.webp"
         ],
         coverMedia: false,
         variants: { label: "Size (UK)", options: ["UK 7", "UK 8", "UK 9", "UK 10"] },
@@ -1602,11 +1602,11 @@ const STORE_PRODUCTS = [
         inStock: true,
         tag: "43% Off",
         sections: ["recentlyAdded"],
-        image: "https://cdn.dummyjson.com/product-images/home-decoration/decoration-swing/1.webp",
+        image: "assets/images/products/home-decoration-decoration-swing-1.webp",
         gallery: [
-            "https://cdn.dummyjson.com/product-images/home-decoration/decoration-swing/1.webp",
-            "https://cdn.dummyjson.com/product-images/home-decoration/decoration-swing/2.webp",
-            "https://cdn.dummyjson.com/product-images/home-decoration/decoration-swing/3.webp"
+            "assets/images/products/home-decoration-decoration-swing-1.webp",
+            "assets/images/products/home-decoration-decoration-swing-2.webp",
+            "assets/images/products/home-decoration-decoration-swing-3.webp"
         ],
         coverMedia: false,
         variants: { label: "Color", options: ["Warm Cream", "Soft Grey"] },
@@ -1646,11 +1646,11 @@ const STORE_PRODUCTS = [
         inStock: true,
         tag: "Bestseller",
         sections: ["bestSellers", "recommended"],
-        image: "https://covers.openlibrary.org/b/isbn/9781593279509-L.jpg",
+        image: "assets/images/products/b-isbn-9781593279509-l.jpg",
         gallery: [
-            "https://covers.openlibrary.org/b/isbn/9781593279509-L.jpg",
-            "https://images.unsplash.com/photo-1532012197267-da84d127e765?w=700&q=80",
-            "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=700&q=80"
+            "assets/images/products/b-isbn-9781593279509-l.jpg",
+            "assets/images/products/photo-1532012197267-da84d127e765.webp",
+            "assets/images/products/photo-1512820790803-83ca734da794.webp"
         ],
         coverMedia: false,
         variants: { label: "Format", options: ["Paperback", "Hardcover Collector"] },
@@ -1689,11 +1689,11 @@ const STORE_PRODUCTS = [
         inStock: true,
         tag: "43% Off",
         sections: ["bestSellers", "trending", "topDeals"],
-        image: "https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg",
+        image: "assets/images/products/b-isbn-9780735211292-l.jpg",
         gallery: [
-            "https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg",
-            "https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=700&q=80",
-            "https://images.unsplash.com/photo-1589829085413-56de8ae18c73?w=700&q=80"
+            "assets/images/products/b-isbn-9780735211292-l.jpg",
+            "assets/images/products/photo-1544947950-fa07a98d237f.webp",
+            "assets/images/products/photo-1589829085413-56de8ae18c73.webp"
         ],
         coverMedia: false,
         variants: { label: "Format", options: ["Paperback", "Hardcover"] },
@@ -1732,11 +1732,11 @@ const STORE_PRODUCTS = [
         inStock: true,
         tag: "Top Pick",
         sections: ["recommended", "recentlyAdded"],
-        image: "https://covers.openlibrary.org/b/isbn/9780062316097-L.jpg",
+        image: "assets/images/products/b-isbn-9780062316097-l.jpg",
         gallery: [
-            "https://covers.openlibrary.org/b/isbn/9780062316097-L.jpg",
-            "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=700&q=80",
-            "https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=700&q=80"
+            "assets/images/products/b-isbn-9780062316097-l.jpg",
+            "assets/images/products/photo-1512820790803-83ca734da794.webp",
+            "assets/images/products/photo-1544947950-fa07a98d237f.webp"
         ],
         coverMedia: false,
         variants: { label: "Format", options: ["Paperback", "Illustrated Hardcover"] },
@@ -1777,12 +1777,12 @@ const STORE_PRODUCTS = [
         inStock: true,
         tag: "Auto Exclusive",
         sections: ["trending"],
-        image: "https://cdn.dummyjson.com/product-images/motorcycle/kawasaki-z800/1.webp",
+        image: "assets/images/products/motorcycle-kawasaki-z800-1.webp",
         gallery: [
-            "https://cdn.dummyjson.com/product-images/motorcycle/kawasaki-z800/1.webp",
-            "https://cdn.dummyjson.com/product-images/motorcycle/kawasaki-z800/2.webp",
-            "https://cdn.dummyjson.com/product-images/motorcycle/kawasaki-z800/3.webp",
-            "https://cdn.dummyjson.com/product-images/motorcycle/kawasaki-z800/4.webp"
+            "assets/images/products/motorcycle-kawasaki-z800-1.webp",
+            "assets/images/products/motorcycle-kawasaki-z800-2.webp",
+            "assets/images/products/motorcycle-kawasaki-z800-3.webp",
+            "assets/images/products/motorcycle-kawasaki-z800-4.webp"
         ],
         coverMedia: false,
         variants: { label: "Color", options: ["Candy Green", "Metallic Black"] },
@@ -1821,12 +1821,12 @@ const STORE_PRODUCTS = [
         inStock: true,
         tag: "City Commuter",
         sections: ["recentlyAdded"],
-        image: "https://cdn.dummyjson.com/product-images/motorcycle/scooter-motorcycle/1.webp",
+        image: "assets/images/products/motorcycle-scooter-motorcycle-1.webp",
         gallery: [
-            "https://cdn.dummyjson.com/product-images/motorcycle/scooter-motorcycle/1.webp",
-            "https://cdn.dummyjson.com/product-images/motorcycle/scooter-motorcycle/2.webp",
-            "https://cdn.dummyjson.com/product-images/motorcycle/scooter-motorcycle/3.webp",
-            "https://cdn.dummyjson.com/product-images/motorcycle/scooter-motorcycle/4.webp"
+            "assets/images/products/motorcycle-scooter-motorcycle-1.webp",
+            "assets/images/products/motorcycle-scooter-motorcycle-2.webp",
+            "assets/images/products/motorcycle-scooter-motorcycle-3.webp",
+            "assets/images/products/motorcycle-scooter-motorcycle-4.webp"
         ],
         coverMedia: false,
         variants: { label: "Color", options: ["Pearl White", "Crimson Red", "Matte Blue"] },
@@ -1867,11 +1867,11 @@ const STORE_PRODUCTS = [
         inStock: true,
         tag: "32% Off",
         sections: ["bestSellers", "topDeals"],
-        image: "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-watch-series-4-gold/1.webp",
+        image: "assets/images/products/mobile-accessories-apple-watch-series-4-gold-1.webp",
         gallery: [
-            "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-watch-series-4-gold/1.webp",
-            "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-watch-series-4-gold/2.webp",
-            "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-watch-series-4-gold/3.webp"
+            "assets/images/products/mobile-accessories-apple-watch-series-4-gold-1.webp",
+            "assets/images/products/mobile-accessories-apple-watch-series-4-gold-2.webp",
+            "assets/images/products/mobile-accessories-apple-watch-series-4-gold-3.webp"
         ],
         coverMedia: false,
         variants: { label: "Case Size", options: ["40mm GPS", "44mm GPS"] },
@@ -1910,11 +1910,11 @@ const STORE_PRODUCTS = [
         inStock: true,
         tag: "52% Off",
         sections: ["trending", "topDeals"],
-        image: "https://cdn.dummyjson.com/product-images/sunglasses/black-sun-glasses/1.webp",
+        image: "assets/images/products/sunglasses-black-sun-glasses-1.webp",
         gallery: [
-            "https://cdn.dummyjson.com/product-images/sunglasses/black-sun-glasses/1.webp",
-            "https://cdn.dummyjson.com/product-images/sunglasses/black-sun-glasses/2.webp",
-            "https://cdn.dummyjson.com/product-images/sunglasses/black-sun-glasses/3.webp"
+            "assets/images/products/sunglasses-black-sun-glasses-1.webp",
+            "assets/images/products/sunglasses-black-sun-glasses-2.webp",
+            "assets/images/products/sunglasses-black-sun-glasses-3.webp"
         ],
         coverMedia: false,
         variants: { label: "Lens Tint", options: ["Jet Black Polarized", "Smoke Grey"] },
@@ -1953,11 +1953,11 @@ const STORE_PRODUCTS = [
         inStock: true,
         tag: "39% Off",
         sections: ["recommended"],
-        image: "https://cdn.dummyjson.com/product-images/mens-watches/brown-leather-belt-watch/1.webp",
+        image: "assets/images/products/mens-watches-brown-leather-belt-watch-1.webp",
         gallery: [
-            "https://cdn.dummyjson.com/product-images/mens-watches/brown-leather-belt-watch/1.webp",
-            "https://cdn.dummyjson.com/product-images/mens-watches/brown-leather-belt-watch/2.webp",
-            "https://cdn.dummyjson.com/product-images/mens-watches/brown-leather-belt-watch/3.webp"
+            "assets/images/products/mens-watches-brown-leather-belt-watch-1.webp",
+            "assets/images/products/mens-watches-brown-leather-belt-watch-2.webp",
+            "assets/images/products/mens-watches-brown-leather-belt-watch-3.webp"
         ],
         coverMedia: false,
         variants: { label: "Strap Color", options: ["Saddle Brown", "Dark Espresso"] },
@@ -1998,11 +1998,11 @@ const STORE_PRODUCTS = [
         inStock: true,
         tag: "45% Off",
         sections: ["trending", "recommended", "recentlyAdded"],
-        image: "https://cdn.dummyjson.com/product-images/womens-bags/white-faux-leather-backpack/1.webp",
+        image: "assets/images/products/womens-bags-white-faux-leather-backpack-1.webp",
         gallery: [
-            "https://cdn.dummyjson.com/product-images/womens-bags/white-faux-leather-backpack/1.webp",
-            "https://cdn.dummyjson.com/product-images/womens-bags/white-faux-leather-backpack/2.webp",
-            "https://cdn.dummyjson.com/product-images/womens-bags/white-faux-leather-backpack/3.webp"
+            "assets/images/products/womens-bags-white-faux-leather-backpack-1.webp",
+            "assets/images/products/womens-bags-white-faux-leather-backpack-2.webp",
+            "assets/images/products/womens-bags-white-faux-leather-backpack-3.webp"
         ],
         coverMedia: false,
         variants: { label: "Color", options: ["Pearl White", "Charcoal Slate"] },
@@ -2041,10 +2041,10 @@ const STORE_PRODUCTS = [
         inStock: true,
         tag: "Flight Safe",
         sections: ["topDeals", "recentlyAdded"],
-        image: "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-magsafe-battery-pack/1.webp",
+        image: "assets/images/products/mobile-accessories-apple-magsafe-battery-pack-1.webp",
         gallery: [
-            "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-magsafe-battery-pack/1.webp",
-            "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-magsafe-battery-pack/2.webp"
+            "assets/images/products/mobile-accessories-apple-magsafe-battery-pack-1.webp",
+            "assets/images/products/mobile-accessories-apple-magsafe-battery-pack-2.webp"
         ],
         coverMedia: false,
         variants: { label: "Color", options: ["Classic White"] },
@@ -2083,10 +2083,10 @@ const STORE_PRODUCTS = [
         inStock: true,
         tag: "49% Off",
         sections: ["bestSellers", "topDeals", "recentlyAdded"],
-        image: "https://images.unsplash.com/photo-1581553680321-4fffae59fccd?w=700&q=80",
+        image: "assets/images/products/photo-1581553680321-4fffae59fccd.webp",
         gallery: [
-            "https://images.unsplash.com/photo-1581553680321-4fffae59fccd?w=700&q=80",
-            "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=700&q=80"
+            "assets/images/products/photo-1581553680321-4fffae59fccd.webp",
+            "assets/images/products/photo-1553062407-98eeb64c6a62.webp"
         ],
         coverMedia: false,
         variants: { label: "Size", options: ["Cabin 55cm", "Medium 68cm", "Large 78cm"] },
