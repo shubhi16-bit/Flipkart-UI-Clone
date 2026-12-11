@@ -15,6 +15,7 @@
     const CABIN_MULT = window.TRAVEL_CABIN_MULTIPLIERS || { Economy: 1 };
     const SPECIAL_DISC = window.TRAVEL_SPECIAL_DISCOUNTS || { regular: { discountPct: 0 } };
     const BOOKINGS_STORAGE_KEY = "flipkart_clone_flight_bookings";
+    const PENDING_FLIGHT_DRAFT_KEY = "flipkart_clone_pending_flight_draft";
 
     function toDateISO(dateObj) {
         const y = dateObj.getFullYear();
@@ -1017,6 +1018,28 @@
             return;
         }
 
+        // Require login before proceeding to flight booking; save draft so user resumes seamlessly after login
+        const activeUser = Store ? Store.readLoggedInUser() : null;
+        if (!activeUser) {
+            try {
+                localStorage.setItem(
+                    PENDING_FLIGHT_DRAFT_KEY,
+                    JSON.stringify({
+                        activeQuery: state.activeQuery,
+                        selectedFlightsByLeg: state.selectedFlightsByLeg
+                    })
+                );
+            } catch (err) {
+                // Ignore storage errors
+            }
+            if (Store && Store.requireLoginForFlightBooking) {
+                Store.requireLoginForFlightBooking("travel.html?resumeBooking=1");
+            } else {
+                window.location.href = "login.html?reason=flight&return=" + encodeURIComponent("travel.html?resumeBooking=1");
+            }
+            return;
+        }
+
         // Reset seat maps & selections for fresh booking
         state.seatMapsByLeg = {};
         state.seatSelections = {};
@@ -1427,9 +1450,25 @@
     }
 
     /* ================= PAYMENT & CONFIRMATION ================= */
-    function getSavedFlightBookings() {
+    function getAllFlightBookings() {
         const list = Store ? Store.readStorage(BOOKINGS_STORAGE_KEY, []) : [];
         return Array.isArray(list) ? list : [];
+    }
+
+    function getSavedFlightBookings() {
+        const user = Store ? Store.readLoggedInUser() : null;
+        // Logged-out users must never see any previous user's bookings
+        if (!user) return [];
+        const all = getAllFlightBookings();
+        if (Store && Store.isAdmin(user)) return all;
+        return all.filter((b) => {
+            if (!b) return false;
+            if (b.userId) return b.userId === user.userId;
+            if (b.contact && b.contact.email && user.email) {
+                return b.contact.email.toLowerCase() === user.email.toLowerCase();
+            }
+            return false;
+        });
     }
 
     function syncMyBookingsBadge() {
@@ -1439,7 +1478,7 @@
     }
 
     function generateUniqueBookingRef() {
-        const existingRefs = new Set(getSavedFlightBookings().map((b) => b.reference));
+        const existingRefs = new Set(getAllFlightBookings().map((b) => b.reference));
         const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
         let ref = "";
         do {
@@ -1453,8 +1492,14 @@
     }
 
     function saveCompletedFlightBooking(bookingRecord) {
-        const existing = getSavedFlightBookings();
-        existing.unshift(bookingRecord);
+        const user = Store ? Store.readLoggedInUser() : null;
+        const enriched = {
+            ...bookingRecord,
+            userId: bookingRecord.userId || (user ? user.userId : "usr-guest"),
+            customerName: bookingRecord.customerName || (user ? user.name : "Customer")
+        };
+        const existing = getAllFlightBookings();
+        existing.unshift(enriched);
         if (Store) Store.writeStorage(BOOKINGS_STORAGE_KEY, existing);
         syncMyBookingsBadge();
     }
@@ -1592,21 +1637,30 @@
 
     /* ================= MY BOOKINGS DASHBOARD ================= */
     function cancelBookingById(bookingId) {
-        const list = getSavedFlightBookings();
-        const target = list.find((b) => b.id === bookingId);
+        const user = Store ? Store.readLoggedInUser() : null;
+        if (!user) return;
+        const all = getAllFlightBookings();
+        const target = all.find(
+            (b) => b.id === bookingId && (Store.isAdmin(user) || b.userId === user.userId)
+        );
         if (!target) return;
         target.status = "Cancelled";
-        if (Store) Store.writeStorage(BOOKINGS_STORAGE_KEY, list);
+        if (Store) Store.writeStorage(BOOKINGS_STORAGE_KEY, all);
         syncMyBookingsBadge();
         renderMyBookingsView();
         Store.showToast(`Booking ${target.reference} cancelled`);
     }
 
     function clearAllBookings() {
-        if (Store) Store.writeStorage(BOOKINGS_STORAGE_KEY, []);
+        const user = Store ? Store.readLoggedInUser() : null;
+        if (!user) return;
+        const remaining = Store.isAdmin(user)
+            ? []
+            : getAllFlightBookings().filter((b) => b && b.userId !== user.userId);
+        if (Store) Store.writeStorage(BOOKINGS_STORAGE_KEY, remaining);
         syncMyBookingsBadge();
         renderMyBookingsView();
-        Store.showToast("Booking history cleared");
+        Store.showToast("Your booking history cleared");
     }
 
     function renderMyBookingsView() {
@@ -2297,8 +2351,27 @@
         renderPopularRoutes();
         initEvents();
 
-        if (new URLSearchParams(window.location.search).get("view") === "bookings") {
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get("view") === "bookings") {
             switchTravelView("bookings");
+        } else if (urlParams.get("resumeBooking") === "1" && Store && Store.readLoggedInUser()) {
+            try {
+                const rawDraft = localStorage.getItem(PENDING_FLIGHT_DRAFT_KEY);
+                if (rawDraft) {
+                    const parsed = JSON.parse(rawDraft);
+                    localStorage.removeItem(PENDING_FLIGHT_DRAFT_KEY);
+                    if (parsed && parsed.activeQuery && parsed.selectedFlightsByLeg) {
+                        state.activeQuery = parsed.activeQuery;
+                        state.selectedFlightsByLeg = parsed.selectedFlightsByLeg;
+                        if (window.history && window.history.replaceState) {
+                            window.history.replaceState({}, document.title, window.location.pathname);
+                        }
+                        openBookingSection();
+                    }
+                }
+            } catch (err) {
+                // Ignore draft restore errors
+            }
         }
     }
 

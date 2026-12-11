@@ -183,6 +183,28 @@ document.addEventListener("DOMContentLoaded", function () {
             localStorage.setItem(LOGGED_IN_USER_KEY, sessionMeta.username);
             localStorage.setItem(USER_META_KEY, JSON.stringify(sessionMeta));
             recordUserInRegistry(sessionMeta);
+
+            // Carry any guest cart items into the newly logged-in customer's cart
+            if (sessionMeta.role === "customer") {
+                const guestCartKey = "flipkart_clone_cart__guest";
+                const userCartKey = "flipkart_clone_cart__" + sessionMeta.userId;
+                const guestRaw = localStorage.getItem(guestCartKey);
+                if (guestRaw) {
+                    const guestItems = JSON.parse(guestRaw);
+                    if (Array.isArray(guestItems) && guestItems.length > 0) {
+                        const existingRaw = localStorage.getItem(userCartKey);
+                        const userItems = existingRaw ? JSON.parse(existingRaw) : [];
+                        const merged = Array.isArray(userItems) ? userItems.slice() : [];
+                        guestItems.forEach(function (g) {
+                            const found = merged.find(function (u) { return u.id === g.id && u.variant === g.variant; });
+                            if (found) found.qty += g.qty || 1;
+                            else merged.push(g);
+                        });
+                        localStorage.setItem(userCartKey, JSON.stringify(merged));
+                        localStorage.removeItem(guestCartKey);
+                    }
+                }
+            }
         } catch (err) {
             // Ignore storage errors
         }

@@ -295,22 +295,32 @@
         return false;
     }
 
+    function getScopedKey(baseKey) {
+        const user = readLoggedInUser();
+        const suffix = user && user.userId ? user.userId : "guest";
+        return `${baseKey}__${suffix}`;
+    }
+
     function logoutUser() {
         try {
-            // Clear active session keys only — never delete saved products, banners, offers, orders, or bookings
+            // Clear active session & guest scratch state ONLY — never delete saved user carts, products, banners, offers, orders, or bookings
             localStorage.removeItem(STORAGE_KEYS.user);
             localStorage.removeItem(STORAGE_KEYS.userMeta);
             localStorage.removeItem(STORAGE_KEYS.buyNow);
             localStorage.removeItem("flipkart_clone_user");
+            localStorage.removeItem(`${STORAGE_KEYS.cart}__guest`);
+            localStorage.removeItem(`${STORAGE_KEYS.wishlist}__guest`);
+            localStorage.removeItem(`${STORAGE_KEYS.location}__guest`);
+            localStorage.removeItem("flipkart_clone_pending_flight_draft");
             sessionStorage.clear();
         } catch (err) {
             // Ignore
         }
     }
 
-    /* ================= CART (LOCALSTORAGE) ================= */
+    /* ================= CART (PER-USER LOCALSTORAGE) ================= */
     function getCart() {
-        const raw = readStorage(STORAGE_KEYS.cart, []);
+        const raw = readStorage(getScopedKey(STORAGE_KEYS.cart), []);
         if (!Array.isArray(raw)) return [];
         return raw
             .filter((item) => item && item.id && getProductById(item.id))
@@ -326,7 +336,7 @@
     }
 
     function saveCart(cart) {
-        writeStorage(STORAGE_KEYS.cart, cart);
+        writeStorage(getScopedKey(STORAGE_KEYS.cart), cart);
     }
 
     function getCartItem(productId, variant) {
@@ -433,9 +443,9 @@
         return { subtotal, totalMrp, savings, deliveryFee, grandTotal, totalItems };
     }
 
-    /* ================= WISHLIST (LOCALSTORAGE) ================= */
+    /* ================= WISHLIST (PER-USER LOCALSTORAGE) ================= */
     function getWishlist() {
-        const raw = readStorage(STORAGE_KEYS.wishlist, []);
+        const raw = readStorage(getScopedKey(STORAGE_KEYS.wishlist), []);
         return Array.isArray(raw) ? raw : [];
     }
 
@@ -453,18 +463,18 @@
             list.push(productId);
             added = true;
         }
-        writeStorage(STORAGE_KEYS.wishlist, list);
+        writeStorage(getScopedKey(STORAGE_KEYS.wishlist), list);
         return { list, added };
     }
 
     /* ================= LOCATION, ORDERS & REVIEWS ================= */
     function getLocation() {
-        return readStorage(STORAGE_KEYS.location, null);
+        return readStorage(getScopedKey(STORAGE_KEYS.location), null);
     }
 
     function saveLocation(city, pincode) {
         const loc = { city, pincode };
-        writeStorage(STORAGE_KEYS.location, loc);
+        writeStorage(getScopedKey(STORAGE_KEYS.location), loc);
         return loc;
     }
 
@@ -473,6 +483,21 @@
     function getOrders() {
         const raw = readStorage(STORAGE_KEYS.orders, []);
         return Array.isArray(raw) ? raw : [];
+    }
+
+    function getOrdersForCurrentUser() {
+        const user = readLoggedInUser();
+        if (!user) return [];
+        const all = getOrders();
+        if (user.role === "admin") return all;
+        return all.filter((o) => {
+            if (!o) return false;
+            if (o.userId) return o.userId === user.userId;
+            if (o.customerEmail && user.email) {
+                return o.customerEmail.toLowerCase() === user.email.toLowerCase();
+            }
+            return false;
+        });
     }
 
     function saveOrder(order) {
@@ -825,6 +850,7 @@
         saveLocation,
         ORDER_STATUSES,
         getOrders,
+        getOrdersForCurrentUser,
         saveOrder,
         updateOrderStatus,
         getReviewsForProduct,

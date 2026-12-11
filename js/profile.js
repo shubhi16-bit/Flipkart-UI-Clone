@@ -55,7 +55,7 @@
     }
 
     function renderOrders() {
-        const orders = Store.getOrders();
+        const orders = Store.getOrdersForCurrentUser ? Store.getOrdersForCurrentUser() : Store.getOrders();
         dom.ordersBadge.textContent = orders.length;
         dom.statOrders.textContent = orders.length;
 
