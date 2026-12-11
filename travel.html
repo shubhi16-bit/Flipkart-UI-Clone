@@ -8,7 +8,7 @@
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffe500'/%3E%3Ctext x='16' y='24' text-anchor='middle' font-family='Arial,sans-serif' font-size='22' font-weight='900' font-style='italic' fill='%232874f0'%3Ef%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="style.css?v=4">
     <link rel="stylesheet" href="pages.css?v=7">
-    <link rel="stylesheet" href="travel.css?v=4">
+    <link rel="stylesheet" href="travel.css?v=5">
 </head>
 
 <body class="travel-page-body">
@@ -522,9 +522,6 @@
 
                     </form>
 
-                    <!-- Phase 4 Validated Ready-for-Payment Banner (replaced by Demo Payment UI in Phase 5) -->
-                    <section class="search-status-panel" id="bookingReadyPreview" hidden aria-live="polite"></section>
-
                 </div>
 
                 <!-- RIGHT: STICKY FARE SUMMARY -->
@@ -545,6 +542,182 @@
                 </aside>
 
             </div>
+
+            <!-- STEP 3: DEMO PAYMENT SIMULATION (Phase 5) -->
+            <div class="booking-layout-grid" id="paymentStepWrap" hidden>
+                <div class="booking-main-col">
+
+                    <!-- Compact Review Summary -->
+                    <section class="booking-panel" aria-label="Booking review before payment">
+                        <div class="booking-panel-head">
+                            <div>
+                                <h2>Review Flight &amp; Travellers</h2>
+                                <p id="paymentReviewSub">Verify your trip details before completing the demo payment</p>
+                            </div>
+                            <button type="button" class="secondary-btn" id="editPassengersBtn">&larr; Edit Passengers</button>
+                        </div>
+                        <div id="paymentReviewSummary" class="payment-review-summary"></div>
+                    </section>
+
+                    <!-- Demo Payment Methods Panel -->
+                    <section class="booking-panel" aria-label="Demo payment methods">
+                        <div class="booking-panel-head">
+                            <div>
+                                <h2>Select Demo Payment Option</h2>
+                                <p>Frontend payment simulation only &mdash; do not enter real UPI IDs, bank logins, or card details</p>
+                            </div>
+                            <span class="demo-pill-subtle">Simulation Only</span>
+                        </div>
+
+                        <div class="payment-sim-warning">
+                            <strong>No Real Payment Is Processed:</strong> This is an educational demonstration. Selecting any option below simulates an instant test approval without collecting or storing real financial credentials.
+                        </div>
+
+                        <form id="demoPaymentForm" novalidate>
+                            <div class="travel-payment-options" id="travelPaymentOptions">
+
+                                <!-- Option 1: UPI Simulation -->
+                                <label class="travel-pay-card selected" data-travel-pay="UPI (Simulation)">
+                                    <div class="travel-pay-head">
+                                        <input type="radio" name="travelPaymentMethod" value="UPI (Simulation)" checked>
+                                        <div>
+                                            <strong>UPI (Simulation)</strong>
+                                            <span>Instant simulated approval via Demo UPI handle</span>
+                                        </div>
+                                    </div>
+                                    <div class="travel-pay-detail" id="payDetailUpi">
+                                        <div class="demo-upi-chips" id="demoUpiAppChips">
+                                            <button type="button" class="demo-mini-chip active" data-upi-app="Demo GPay">Demo GPay</button>
+                                            <button type="button" class="demo-mini-chip" data-upi-app="Demo PhonePe">Demo PhonePe</button>
+                                            <button type="button" class="demo-mini-chip" data-upi-app="Demo Paytm">Demo Paytm</button>
+                                        </div>
+                                        <div class="demo-token-preview">
+                                            Simulated Demo Handle: <strong id="demoUpiHandleText">traveller@demogpay</strong> (Pre-filled test token)
+                                        </div>
+                                    </div>
+                                </label>
+
+                                <!-- Option 2: Credit / Debit Card Simulation -->
+                                <label class="travel-pay-card" data-travel-pay="Credit/Debit Card (Simulation)">
+                                    <div class="travel-pay-head">
+                                        <input type="radio" name="travelPaymentMethod" value="Credit/Debit Card (Simulation)">
+                                        <div>
+                                            <strong>Credit / Debit Card (Simulation)</strong>
+                                            <span>Uses a simulated test card token &mdash; no real card number required</span>
+                                        </div>
+                                    </div>
+                                    <div class="travel-pay-detail" id="payDetailCard" hidden>
+                                        <div class="demo-token-preview">
+                                            Test Card Token: <strong>VISA Demo &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; 4242</strong> &bull; Exp: 12/29 (No real card input collected)
+                                        </div>
+                                    </div>
+                                </label>
+
+                                <!-- Option 3: Net Banking Simulation -->
+                                <label class="travel-pay-card" data-travel-pay="Net Banking (Simulation)">
+                                    <div class="travel-pay-head">
+                                        <input type="radio" name="travelPaymentMethod" value="Net Banking (Simulation)">
+                                        <div>
+                                            <strong>Net Banking (Simulation)</strong>
+                                            <span>Choose a simulated demo bank for test authorization</span>
+                                        </div>
+                                    </div>
+                                    <div class="travel-pay-detail" id="payDetailNetBanking" hidden>
+                                        <label for="demoBankSelect" class="demo-bank-label">Select Simulated Demo Bank:</label>
+                                        <select id="demoBankSelect" class="demo-bank-select">
+                                            <option value="Demo HDFC Bank">Demo HDFC Bank</option>
+                                            <option value="Demo State Bank of India">Demo State Bank of India</option>
+                                            <option value="Demo ICICI Bank">Demo ICICI Bank</option>
+                                            <option value="Demo Axis Bank">Demo Axis Bank</option>
+                                        </select>
+                                    </div>
+                                </label>
+
+                            </div>
+
+                            <div class="booking-form-actions">
+                                <button type="button" class="secondary-btn" id="paymentBackToPaxBtn">&larr; Back to Passengers</button>
+                                <button type="submit" class="search-flights-btn" id="completeDemoPaymentBtn">Complete Demo Payment</button>
+                            </div>
+                        </form>
+                    </section>
+
+                </div>
+
+                <!-- RIGHT: PAYMENT FARE SUMMARY -->
+                <aside class="fare-summary-card" aria-label="Payment fare summary">
+                    <h2>Amount Payable (Demo)</h2>
+                    <p class="fare-summary-caption" id="payFareCaption">Includes simulated taxes &amp; fees</p>
+                    <div class="fare-rows" id="payFareBreakdownRows"></div>
+                    <div class="fare-total-row">
+                        <span>Total Payable</span>
+                        <strong id="payFareFinalTotal">₹0</strong>
+                    </div>
+                    <div class="fare-demo-note">
+                        <strong>Safe Frontend Demo:</strong> No real money is charged and no payment credentials are stored.
+                    </div>
+                </aside>
+            </div>
+
+            <!-- STEP 4: BOOKING CONFIRMATION VIEW (Phase 5) -->
+            <section class="booking-confirmation-card" id="confirmationStepWrap" hidden aria-label="Demo booking confirmation">
+                <div class="conf-hero-banner">
+                    <div class="conf-check-badge" aria-hidden="true">&#10003;</div>
+                    <div>
+                        <span class="conf-demo-chip">FRONTEND DEMONSTRATION &bull; NOT A REAL AIRLINE TICKET</span>
+                        <h1>Demo Booking Successful!</h1>
+                        <p id="confSubtitle">Your simulated flight itinerary has been saved to My Bookings in your browser.</p>
+                    </div>
+                </div>
+
+                <div class="conf-body">
+                    <div class="conf-meta-strip">
+                        <div class="conf-meta-item">
+                            <span>Demo Booking Reference</span>
+                            <strong id="confBookingRef">FKT-000000</strong>
+                        </div>
+                        <div class="conf-meta-item">
+                            <span>Booking Status</span>
+                            <strong class="conf-status-green" id="confBookingStatus">Confirmed (Demo)</strong>
+                        </div>
+                        <div class="conf-meta-item">
+                            <span>Payment Mode</span>
+                            <strong id="confPaymentMode">UPI (Simulation)</strong>
+                        </div>
+                        <div class="conf-meta-item">
+                            <span>Total Demo Fare</span>
+                            <strong id="confTotalFare">₹0</strong>
+                        </div>
+                    </div>
+
+                    <div class="conf-section">
+                        <h3>Flight Itinerary</h3>
+                        <div id="confFlightsList" class="selected-itinerary-list"></div>
+                    </div>
+
+                    <div class="conf-section">
+                        <h3>Passenger &amp; Contact Details</h3>
+                        <div id="confContactLine" class="conf-contact-bar"></div>
+                        <div id="confPassengersGrid" class="conf-passengers-grid"></div>
+                    </div>
+
+                    <div class="conf-section">
+                        <h3>Fare Summary (Demo)</h3>
+                        <div id="confFareRows" class="fare-rows conf-fare-box"></div>
+                    </div>
+
+                    <div class="conf-disclaimer-box">
+                        <strong>Important Notice:</strong> This confirmation is generated purely for frontend demonstration purposes. It is not a real airline PNR, ticket, or boarding pass.
+                    </div>
+
+                    <div class="conf-actions-row">
+                        <button type="button" class="search-flights-btn" id="confViewMyBookingsBtn">View My Bookings</button>
+                        <button type="button" class="secondary-btn" id="confBookAnotherBtn">Book Another Flight</button>
+                        <a href="index.html" class="back-to-shop-link">&larr; Back to Flipkart Shopping</a>
+                    </div>
+                </div>
+            </section>
+
         </div>
 
         <!-- MY BOOKINGS PLACEHOLDER VIEW (Populated in Phase 6) -->
@@ -592,7 +765,7 @@
     <script src="js/store.js?v=6"></script>
     <script src="js/layout.js?v=7"></script>
     <script src="js/flights-data.js?v=2"></script>
-    <script src="travel.js?v=4"></script>
+    <script src="travel.js?v=5"></script>
 </body>
 
 </html>

@@ -111,7 +111,16 @@
         closeFlightDetailsBtn: document.getElementById("closeFlightDetailsBtn"),
         fdCloseSecondaryBtn: document.getElementById("fdCloseSecondaryBtn"),
 
-        // Passenger Booking DOM (Phase 4)
+        // Passenger Booking DOM (Phase 4 & 5)
+        passengerStepWrap: document.getElementById("passengerStepWrap"),
+        paymentStepWrap: document.getElementById("paymentStepWrap"),
+        confirmationStepWrap: document.getElementById("confirmationStepWrap"),
+        stepIndicatorPax: document.getElementById("stepIndicatorPax"),
+        stepLinePay: document.getElementById("stepLinePay"),
+        stepIndicatorPay: document.getElementById("stepIndicatorPay"),
+        stepLineConfirm: document.getElementById("stepLineConfirm"),
+        stepIndicatorConfirm: document.getElementById("stepIndicatorConfirm"),
+
         changeFlightBtn: document.getElementById("changeFlightBtn"),
         cancelBookingBackBtn: document.getElementById("cancelBookingBackBtn"),
         bookingItinerarySub: document.getElementById("bookingItinerarySub"),
@@ -124,10 +133,39 @@
         travellerFormSubtitle: document.getElementById("travellerFormSubtitle"),
         passengerCardsList: document.getElementById("passengerCardsList"),
         passengerFormSummaryError: document.getElementById("passengerFormSummaryError"),
-        bookingReadyPreview: document.getElementById("bookingReadyPreview"),
         fareSummaryCaption: document.getElementById("fareSummaryCaption"),
         fareBreakdownRows: document.getElementById("fareBreakdownRows"),
         fareFinalTotal: document.getElementById("fareFinalTotal"),
+
+        // Demo Payment & Confirmation DOM (Phase 5)
+        editPassengersBtn: document.getElementById("editPassengersBtn"),
+        paymentBackToPaxBtn: document.getElementById("paymentBackToPaxBtn"),
+        paymentReviewSub: document.getElementById("paymentReviewSub"),
+        paymentReviewSummary: document.getElementById("paymentReviewSummary"),
+        demoPaymentForm: document.getElementById("demoPaymentForm"),
+        travelPaymentOptions: document.getElementById("travelPaymentOptions"),
+        payDetailUpi: document.getElementById("payDetailUpi"),
+        payDetailCard: document.getElementById("payDetailCard"),
+        payDetailNetBanking: document.getElementById("payDetailNetBanking"),
+        demoUpiAppChips: document.getElementById("demoUpiAppChips"),
+        demoUpiHandleText: document.getElementById("demoUpiHandleText"),
+        demoBankSelect: document.getElementById("demoBankSelect"),
+        completeDemoPaymentBtn: document.getElementById("completeDemoPaymentBtn"),
+        payFareCaption: document.getElementById("payFareCaption"),
+        payFareBreakdownRows: document.getElementById("payFareBreakdownRows"),
+        payFareFinalTotal: document.getElementById("payFareFinalTotal"),
+
+        confSubtitle: document.getElementById("confSubtitle"),
+        confBookingRef: document.getElementById("confBookingRef"),
+        confBookingStatus: document.getElementById("confBookingStatus"),
+        confPaymentMode: document.getElementById("confPaymentMode"),
+        confTotalFare: document.getElementById("confTotalFare"),
+        confFlightsList: document.getElementById("confFlightsList"),
+        confContactLine: document.getElementById("confContactLine"),
+        confPassengersGrid: document.getElementById("confPassengersGrid"),
+        confFareRows: document.getElementById("confFareRows"),
+        confViewMyBookingsBtn: document.getElementById("confViewMyBookingsBtn"),
+        confBookAnotherBtn: document.getElementById("confBookAnotherBtn"),
 
         searchForm: document.getElementById("flightSearchForm"),
         standardSearchGrid: document.getElementById("standardSearchGrid"),
@@ -1105,7 +1143,7 @@
         dom.fareFinalTotal.textContent = Store.formatINR(fare.finalPayable);
 
         dom.passengerFormSummaryError.hidden = true;
-        dom.bookingReadyPreview.hidden = true;
+        setBookingSubStep("passengers");
 
         switchTravelView("booking");
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1224,6 +1262,186 @@
             passengers,
             fare
         };
+    }
+
+    /* ================= PHASE 5: DEMO PAYMENT & BOOKING CONFIRMATION ================= */
+    const BOOKINGS_STORAGE_KEY = "flipkart_clone_flight_bookings";
+
+    function getSavedFlightBookings() {
+        const list = Store ? Store.readStorage(BOOKINGS_STORAGE_KEY, []) : [];
+        return Array.isArray(list) ? list : [];
+    }
+
+    function syncMyBookingsBadge() {
+        const count = getSavedFlightBookings().length;
+        if (dom.myBookingsCountBadge) {
+            dom.myBookingsCountBadge.textContent = count;
+        }
+    }
+
+    function generateUniqueBookingRef() {
+        const existingRefs = new Set(getSavedFlightBookings().map((b) => b.reference));
+        const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+        let ref = "";
+        do {
+            let suffix = "";
+            for (let i = 0; i < 6; i += 1) {
+                suffix += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            ref = `FKT-${suffix}`;
+        } while (existingRefs.has(ref));
+        return ref;
+    }
+
+    function saveCompletedFlightBooking(bookingRecord) {
+        const existing = getSavedFlightBookings();
+        existing.unshift(bookingRecord);
+        if (Store) {
+            Store.writeStorage(BOOKINGS_STORAGE_KEY, existing);
+        }
+        syncMyBookingsBadge();
+    }
+
+    function setBookingSubStep(stepName) {
+        dom.passengerStepWrap.hidden = stepName !== "passengers";
+        dom.paymentStepWrap.hidden = stepName !== "payment";
+        dom.confirmationStepWrap.hidden = stepName !== "confirmation";
+
+        const isPay = stepName === "payment";
+        const isConf = stepName === "confirmation";
+
+        dom.stepIndicatorPax.classList.toggle("active", stepName === "passengers");
+        dom.stepIndicatorPax.classList.toggle("done", isPay || isConf);
+        dom.stepIndicatorPax.querySelector(".step-circle").innerHTML = isPay || isConf ? "&#10003;" : "2";
+
+        dom.stepLinePay.classList.toggle("done", isPay || isConf);
+        dom.stepIndicatorPay.classList.toggle("active", isPay);
+        dom.stepIndicatorPay.classList.toggle("done", isConf);
+        dom.stepIndicatorPay.querySelector(".step-circle").innerHTML = isConf ? "&#10003;" : "3";
+
+        dom.stepLineConfirm.classList.toggle("done", isConf);
+        dom.stepIndicatorConfirm.classList.toggle("active", isConf);
+        dom.stepIndicatorConfirm.classList.toggle("done", isConf);
+        dom.stepIndicatorConfirm.querySelector(".step-circle").innerHTML = isConf ? "&#10003;" : "4";
+    }
+
+    function syncTravelPaymentMethodUI() {
+        const selected = dom.travelPaymentOptions.querySelector('input[name="travelPaymentMethod"]:checked');
+        const val = selected ? selected.value : "UPI (Simulation)";
+
+        dom.travelPaymentOptions.querySelectorAll(".travel-pay-card").forEach((card) => {
+            const radio = card.querySelector('input[type="radio"]');
+            card.classList.toggle("selected", Boolean(radio && radio.checked));
+        });
+
+        dom.payDetailUpi.hidden = val !== "UPI (Simulation)";
+        dom.payDetailCard.hidden = val !== "Credit/Debit Card (Simulation)";
+        dom.payDetailNetBanking.hidden = val !== "Net Banking (Simulation)";
+    }
+
+    function openPaymentStep(bookingDraft) {
+        state.pendingBooking = bookingDraft;
+        const { selectedLegs, passengers, contact, fare, query } = bookingDraft;
+
+        dom.paymentReviewSub.textContent = `${selectedLegs.length} ${selectedLegs.length === 1 ? "flight" : "flights"} • ${passengers.length} ${passengers.length === 1 ? "traveller" : "travellers"} • ${query.cabinClass}`;
+        dom.paymentReviewSummary.innerHTML =
+            selectedLegs
+                .map(({ leg, flight }) => `
+                    <div class="pay-review-row">
+                        <div>
+                            <strong>${Store.escapeHtml(flight.airline)} ${Store.escapeHtml(flight.flightNumber)}</strong>
+                            <span> &bull; ${flight.from} &rarr; ${flight.to} (${formatDisplayDate(leg.date)})</span>
+                        </div>
+                        <strong>${Store.escapeHtml(flight.departureTime)} &rarr; ${Store.escapeHtml(flight.arrivalTime)}</strong>
+                    </div>
+                `)
+                .join("") +
+            `
+                <div class="pay-review-row">
+                    <div><strong>Travellers:</strong> ${passengers.map((p) => Store.escapeHtml(p.fullName)).join(", ")}</div>
+                    <span>${Store.escapeHtml(contact.email)} &bull; ${Store.escapeHtml(contact.mobile)}</span>
+                </div>
+            `;
+
+        dom.payFareCaption.textContent = `${selectedLegs.length} ${selectedLegs.length === 1 ? "Leg" : "Legs"} • ${passengers.length} ${passengers.length === 1 ? "Passenger" : "Passengers"} • ${query.cabinClass}`;
+        dom.payFareBreakdownRows.innerHTML = dom.fareBreakdownRows.innerHTML;
+        dom.payFareFinalTotal.textContent = Store.formatINR(fare.finalPayable);
+        dom.completeDemoPaymentBtn.textContent = `Complete Demo Payment — ${Store.formatINR(fare.finalPayable)}`;
+        dom.completeDemoPaymentBtn.disabled = false;
+
+        syncTravelPaymentMethodUI();
+        setBookingSubStep("payment");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderBookingConfirmation(booking) {
+        dom.confBookingRef.textContent = booking.reference;
+        dom.confBookingStatus.textContent = booking.status;
+        dom.confPaymentMode.textContent = booking.paymentMethod;
+        dom.confTotalFare.textContent = Store.formatINR(booking.fare.finalPayable);
+        dom.confSubtitle.textContent = `Booked on ${booking.bookedAt} • Saved in My Bookings (Demo simulation only)`;
+
+        dom.confFlightsList.innerHTML = booking.flights
+            .map((leg, idx) => {
+                const fromA = getAirportByCode(leg.from);
+                const toA = getAirportByCode(leg.to);
+                const badge =
+                    booking.tripType === "roundtrip"
+                        ? idx === 0
+                            ? "Outbound Flight"
+                            : "Return Flight"
+                        : booking.tripType === "multicity"
+                        ? `Flight ${idx + 1}`
+                        : "Flight";
+                return `
+                    <article class="itinerary-leg-card">
+                        <div class="itinerary-leg-top">
+                            <span class="itinerary-leg-badge">${badge}</span>
+                            <span class="itinerary-leg-meta">${formatDisplayDate(leg.date)} &bull; ${Store.escapeHtml(booking.cabinClass)}</span>
+                        </div>
+                        <div class="itinerary-leg-body">
+                            <div class="airline-identity">
+                                <div class="airline-logo-badge" style="--al-bg:${leg.airlineBg};--al-color:${leg.airlineColor};">${Store.escapeHtml(leg.airlineCode)}</div>
+                                <div>
+                                    <span class="airline-name">${Store.escapeHtml(leg.airline)} ${Store.escapeHtml(leg.flightNumber)}</span>
+                                    <span class="flight-num-sub">${Store.escapeHtml(leg.aircraft)} &bull; ${leg.stops === 0 ? "Non-stop" : `1 Stop via ${Store.escapeHtml(leg.layoverCity || "Hub")}`}</span>
+                                </div>
+                            </div>
+                            <div>
+                                <strong>${Store.escapeHtml(leg.departureTime)} ${fromA ? Store.escapeHtml(fromA.city) : leg.from} (${leg.from}) &rarr; ${Store.escapeHtml(leg.arrivalTime)} ${toA ? Store.escapeHtml(toA.city) : leg.to} (${leg.to})</strong>
+                                <div class="flight-num-sub">Duration: ${Store.escapeHtml(leg.durationLabel)} &bull; Check-in: ${Store.escapeHtml(leg.checkInBaggage)}</div>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            })
+            .join("");
+
+        dom.confContactLine.innerHTML = `<strong>Booking Contact:</strong> ${Store.escapeHtml(booking.contact.email)} &bull; Mobile: ${Store.escapeHtml(booking.contact.mobile)}`;
+        dom.confPassengersGrid.innerHTML = booking.passengers
+            .map(
+                (p, idx) => `
+                <div class="conf-pax-card">
+                    <strong>${idx + 1}. ${Store.escapeHtml(p.fullName)}</strong>
+                    <span>${Store.escapeHtml(p.type)} &bull; Age ${p.age} &bull; ${Store.escapeHtml(p.gender)}</span>
+                </div>
+            `
+            )
+            .join("");
+
+        dom.confFareRows.innerHTML = `
+            <div class="fare-line"><span>Base Fare Subtotal</span><span>${Store.formatINR(booking.fare.baseFareTotal)}</span></div>
+            <div class="fare-line"><span>Demo Taxes &amp; Airport Fees</span><span>${Store.formatINR(booking.fare.totalTaxesAndFees)}</span></div>
+            ${booking.fare.roundTripPromo > 0 ? `<div class="fare-line discount-line"><span>Round-Trip Demo Promo (FKFLY)</span><span>-${Store.formatINR(booking.fare.roundTripPromo)}</span></div>` : ""}
+            <div class="fare-divider"></div>
+            <div class="fare-line" style="font-weight:800;font-size:15.5px;color:#172337;">
+                <span>Total Paid (Demo Simulation)</span>
+                <strong style="color:#15803d;">${Store.formatINR(booking.fare.finalPayable)}</strong>
+            </div>
+        `;
+
+        setBookingSubStep("confirmation");
+        window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     /* ================= PROMO & POPULAR ROUTE CARDS ================= */
@@ -1624,15 +1842,101 @@
             e.preventDefault();
             const bookingDraft = validatePassengerForm();
             if (!bookingDraft) return;
+            openPaymentStep(bookingDraft);
+        });
 
-            state.pendingBooking = bookingDraft;
-            dom.bookingReadyPreview.hidden = false;
-            dom.bookingReadyPreview.innerHTML = `
-                <h3>Passenger Details Verified (${bookingDraft.passengers.length} ${bookingDraft.passengers.length === 1 ? "Traveller" : "Travellers"})</h3>
-                <p>Contact: <strong>${Store.escapeHtml(bookingDraft.contact.email)}</strong> &bull; ${Store.escapeHtml(bookingDraft.contact.mobile)} &bull; Final Payable (Demo): <strong>${Store.formatINR(bookingDraft.fare.finalPayable)}</strong>. Ready for Phase 5 Demo Payment!</p>
-            `;
-            dom.bookingReadyPreview.scrollIntoView({ behavior: "smooth", block: "nearest" });
-            Store.showToast("Passenger details validated! Ready for Demo Payment.");
+        // Demo Payment Step Events (Phase 5)
+        const returnToPassengerEdit = () => {
+            setBookingSubStep("passengers");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+
+        dom.editPassengersBtn.addEventListener("click", returnToPassengerEdit);
+        dom.paymentBackToPaxBtn.addEventListener("click", returnToPassengerEdit);
+
+        dom.travelPaymentOptions.addEventListener("change", syncTravelPaymentMethodUI);
+
+        dom.demoUpiAppChips.addEventListener("click", (e) => {
+            const chip = e.target.closest("[data-upi-app]");
+            if (!chip) return;
+            dom.demoUpiAppChips.querySelectorAll(".demo-mini-chip").forEach((c) => c.classList.toggle("active", c === chip));
+            const slug = chip.dataset.upiApp.toLowerCase().replace(/[^a-z]/g, "");
+            dom.demoUpiHandleText.textContent = `traveller@${slug}`;
+        });
+
+        dom.demoPaymentForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            if (!state.pendingBooking) return;
+
+            const selectedRadio = dom.travelPaymentOptions.querySelector('input[name="travelPaymentMethod"]:checked');
+            let paymentLabel = selectedRadio ? selectedRadio.value : "UPI (Simulation)";
+            if (paymentLabel === "Net Banking (Simulation)" && dom.demoBankSelect) {
+                paymentLabel = `Net Banking — ${dom.demoBankSelect.value} (Simulation)`;
+            } else if (paymentLabel === "UPI (Simulation)" && dom.demoUpiHandleText) {
+                paymentLabel = `UPI — ${dom.demoUpiHandleText.textContent} (Simulation)`;
+            }
+
+            dom.completeDemoPaymentBtn.disabled = true;
+            dom.completeDemoPaymentBtn.textContent = "Processing Demo Payment...";
+
+            setTimeout(() => {
+                const draft = state.pendingBooking;
+                const ref = generateUniqueBookingRef();
+                const bookingRecord = {
+                    id: `bk-${Date.now()}`,
+                    reference: ref,
+                    bookedAt: new Date().toLocaleString("en-IN", {
+                        day: "numeric",
+                        month: "short",
+                        year: "numeric",
+                        hour: "2-digit",
+                        minute: "2-digit"
+                    }),
+                    status: "Confirmed (Demo)",
+                    isDemo: true,
+                    tripType: draft.query.tripType,
+                    cabinClass: draft.query.cabinClass,
+                    specialFare: draft.query.specialFare,
+                    paymentMethod: paymentLabel,
+                    contact: draft.contact,
+                    passengers: draft.passengers,
+                    flights: draft.selectedLegs.map(({ leg, flight }) => ({
+                        flightId: flight.id,
+                        airline: flight.airline,
+                        airlineCode: flight.airlineCode,
+                        airlineColor: flight.airlineColor,
+                        airlineBg: flight.airlineBg,
+                        flightNumber: flight.flightNumber,
+                        aircraft: flight.aircraft,
+                        from: flight.from,
+                        to: flight.to,
+                        date: leg.date,
+                        departureTime: flight.departureTime,
+                        arrivalTime: flight.arrivalTime,
+                        durationLabel: flight.durationLabel,
+                        stops: flight.stops,
+                        layoverCity: flight.layover ? flight.layover.city : "",
+                        checkInBaggage: flight.baggage.checkIn
+                    })),
+                    fare: draft.fare
+                };
+
+                saveCompletedFlightBooking(bookingRecord);
+                renderBookingConfirmation(bookingRecord);
+                Store.showToast(`Demo Booking ${ref} Confirmed!`);
+            }, 350);
+        });
+
+        dom.confViewMyBookingsBtn.addEventListener("click", () => {
+            switchTravelView("bookings");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        dom.confBookAnotherBtn.addEventListener("click", () => {
+            state.selectedFlightsByLeg = {};
+            state.pendingBooking = null;
+            switchTravelView("search");
+            window.scrollTo({ top: 0, behavior: "smooth" });
         });
 
         // Outside click & Escape
