@@ -696,18 +696,21 @@ select:focus-visible,
 
 
 /* =========================================
-   5. PROMOTIONAL BANNERS
+   5. PROMOTIONAL BANNERS (CROSSFADE + SUBTLE ZOOM)
 ========================================= */
 
-.banners {
+.banners-carousel-shell {
+    position: relative;
     width: 100%;
     max-width: 1500px;
     margin: auto;
+    padding: 18px 3% 8px;
+}
 
+.banners {
+    width: 100%;
     display: flex;
-    gap: 22px;
-
-    padding: 20px 3% 14px;
+    gap: 18px;
 }
 
 .banner {
@@ -716,50 +719,272 @@ select:focus-visible,
     height: 265px;
 
     overflow: hidden;
-    border-radius: 16px;
+    border-radius: 12px;
     position: relative;
-    cursor: pointer;
+    background: #0f172a;
 
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
-    transition: transform 0.28s ease, box-shadow 0.28s ease;
+    transition: box-shadow 0.25s ease;
 }
 
 .banner:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.14);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
 }
 
-.banner img {
+/* Crossfade + Subtle Zoom transition on each slide */
+.banner-slide {
+    position: absolute;
+    inset: 0;
+    cursor: pointer;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(1.06);
+    pointer-events: none;
+    will-change: opacity, transform;
+
+    transition:
+        opacity 0.65s ease,
+        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s linear 0.65s;
+}
+
+.banner-slide.active {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+    pointer-events: auto;
+    z-index: 2;
+
+    transition:
+        opacity 0.65s ease,
+        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s linear 0s;
+}
+
+.banner-slide > img {
     width: 100%;
     height: 100%;
-
     object-fit: cover;
     display: block;
-    transition: transform 0.45s ease;
+    transition: transform 0.5s ease;
 }
 
-.banner:hover img {
-    transform: scale(1.03);
+.banner:hover .banner-slide.active > img {
+    transform: scale(1.025);
+}
+
+/* Editorial Promotional Banner Card (for Slides 2–4) */
+.promo-slide-card {
+    width: 100%;
+    height: 100%;
+    padding: 24px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    color: #ffffff;
+    background: var(--slide-bg, linear-gradient(135deg, #0b2a6f 0%, #1d5ed6 100%));
+    position: relative;
+    overflow: hidden;
+}
+
+.promo-slide-copy {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    z-index: 2;
+}
+
+.promo-slide-kicker {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 3px;
+    background: #ffe500;
+    color: #172337;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.45px;
+    text-transform: uppercase;
+}
+
+.promo-slide-copy h3 {
+    font-size: 25px;
+    font-weight: 800;
+    line-height: 1.18;
+    color: #ffffff;
+}
+
+.promo-slide-price {
+    font-size: 19px;
+    font-weight: 800;
+    color: #ffe500;
+}
+
+.promo-slide-sub {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.88);
+    max-width: 340px;
+}
+
+.promo-slide-media {
+    width: 195px;
+    height: 195px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    background: #ffffff;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+    z-index: 2;
+    transition: transform 0.5s ease;
+}
+
+.banner:hover .banner-slide.active .promo-slide-media {
+    transform: scale(1.04);
+}
+
+.promo-slide-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.promo-slide-flight-badge {
+    width: 185px;
+    height: 155px;
+    flex-shrink: 0;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-align: center;
+    padding: 12px;
+}
+
+.promo-slide-flight-badge .flight-glyph {
+    font-size: 42px;
+    color: #ffe500;
+    line-height: 1;
+}
+
+.promo-slide-flight-badge strong {
+    font-size: 15px;
+    letter-spacing: 0.4px;
+}
+
+.promo-slide-flight-badge span {
+    font-size: 11.5px;
+    color: #dbeafe;
 }
 
 .banner-cta {
     position: absolute;
     right: 16px;
     bottom: 14px;
+    z-index: 3;
 
     padding: 7px 14px;
-    border-radius: 999px;
-    background: rgba(18, 25, 42, 0.82);
+    border-radius: 4px;
+    background: rgba(18, 25, 42, 0.86);
     color: #ffffff;
-    font-size: 13px;
-    font-weight: 600;
-    backdrop-filter: blur(4px);
+    font-size: 12.5px;
+    font-weight: 700;
     transition: background 0.2s ease, transform 0.2s ease;
 }
 
-.banner:hover .banner-cta {
+.banner:hover .banner-slide.active .banner-cta {
     background: #2874f0;
     transform: translateX(2px);
+}
+
+/* Flipkart-style Prev / Next Arrow Tabs */
+.banner-nav-arrow {
+    position: absolute;
+    top: calc(50% - 10px);
+    transform: translateY(-50%);
+    width: 36px;
+    height: 76px;
+    border: 1px solid #e2e6ed;
+    background: rgba(255, 255, 255, 0.94);
+    color: #212121;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+    transition: background 0.18s ease, color 0.18s ease;
+}
+
+.banner-nav-arrow:hover {
+    background: #ffffff;
+    color: #2874f0;
+}
+
+.banner-nav-prev {
+    left: calc(3% + 2px);
+    border-radius: 0 4px 4px 0;
+}
+
+.banner-nav-next {
+    right: calc(3% + 2px);
+    border-radius: 4px 0 0 4px;
+}
+
+/* Bottom Progress Indicator Dots */
+.banner-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.banner-dot {
+    width: 8px;
+    height: 6px;
+    border: none;
+    border-radius: 3px;
+    background: #cbd5e1;
+    cursor: pointer;
+    padding: 0;
+    transition: width 0.3s ease, background 0.25s ease;
+}
+
+.banner-dot.active {
+    width: 26px;
+    background: #2874f0;
+}
+
+@media (max-width: 820px) {
+    .promo-slide-copy h3 {
+        font-size: 19px;
+    }
+
+    .promo-slide-media,
+    .promo-slide-flight-badge {
+        width: 130px;
+        height: 130px;
+    }
+
+    .banner-nav-arrow {
+        width: 28px;
+        height: 54px;
+        font-size: 22px;
+    }
 }
 
 

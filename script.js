@@ -66,7 +66,12 @@
         cartBtn: document.getElementById("cartBtn"),
         cartBadge: document.getElementById("cartBadge"),
 
-        banners: document.querySelectorAll(".banner"),
+        bannersCarousel: document.getElementById("bannersCarousel"),
+        bannerBoxLeft: document.getElementById("bannerBoxLeft"),
+        bannerBoxRight: document.getElementById("bannerBoxRight"),
+        bannerPrevBtn: document.getElementById("bannerPrevBtn"),
+        bannerNextBtn: document.getElementById("bannerNextBtn"),
+        bannerDots: document.getElementById("bannerDots"),
         productsSection: document.getElementById("productsSection"),
         productsHeading: document.getElementById("productsHeading"),
         resultsCount: document.getElementById("resultsCount"),
@@ -1151,25 +1156,8 @@
             }
         });
 
-        // Promotional banners -> open featured smartphone Product Details page
-        dom.banners.forEach((banner) => {
-            const activateBanner = () => {
-                const pid = banner.dataset.bannerProduct;
-                if (pid) {
-                    window.location.href = `product.html?id=${encodeURIComponent(pid)}`;
-                } else {
-                    window.location.href = `category.html?cat=${encodeURIComponent(banner.dataset.bannerCategory || "mobiles")}`;
-                }
-            };
-
-            banner.addEventListener("click", activateBanner);
-            banner.addEventListener("keydown", (e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    activateBanner();
-                }
-            });
-        });
+        // Animated Promotional Banners Carousel (Crossfade + Subtle Zoom)
+        initBannerCarousel();
 
         // Sort & reset buttons
         dom.sortSelect.addEventListener("change", () => {
@@ -1340,6 +1328,214 @@
                 closeActiveOverlay();
             }
         });
+    }
+
+    /* =========================================
+       8B. PROMOTIONAL BANNER CAROUSEL
+           (Crossfade opacity + subtle scale zoom)
+    ========================================= */
+
+    function initBannerCarousel() {
+        if (!dom.bannerBoxLeft || !dom.bannerBoxRight) return;
+
+        const macbookImg = (Store.getProductById("macbook-pro-14") || {}).image || "images/electronics.png";
+        const microwaveImg = (Store.getProductById("microwave-oven") || {}).image || "images/appliances.png";
+
+        const extraLeftSlides = [
+            {
+                href: "category.html?cat=mens-fashion",
+                aria: "Shop Men's Streetwear Sneakers",
+                bg: "linear-gradient(135deg, #102a5c 0%, #1e4fb8 100%)",
+                kicker: "FASHION BESTSELLER",
+                title: "Streetwear Sneakers Fest",
+                price: "From ₹1,299 • Min. 45% Off",
+                sub: "Breathable everyday kicks, running shoes & top brands",
+                image: "images/shoes.jpg",
+                cta: "Shop Sneakers →"
+            },
+            {
+                href: "category.html?cat=electronics",
+                aria: "Shop Electronics & Laptops",
+                bg: "linear-gradient(135deg, #111827 0%, #1f2937 100%)",
+                kicker: "ELECTRONICS SUPER DEALS",
+                title: "Flagship Laptops & Audio",
+                price: "Up to 35% Off + Bank Cashback",
+                sub: "Apple MacBook Pro, Sony headphones & smart tech",
+                image: macbookImg,
+                cta: "Explore Electronics →"
+            },
+            {
+                href: "travel.html",
+                aria: "Book Domestic Flights on Flipkart Travel",
+                bg: "linear-gradient(135deg, #0c357a 0%, #1c64e0 100%)",
+                kicker: "FLIPKART FLIGHTS",
+                title: "Domestic Flight Deals",
+                price: "Flat ₹800 Off on Round Trips",
+                sub: "Instant e-tickets & seat selection • Use code FKFLY",
+                isFlight: true,
+                cta: "Book Flights →"
+            }
+        ];
+
+        const extraRightSlides = [
+            {
+                href: "product.html?id=varsity-jacket",
+                aria: "Shop Urban Street Varsity Bomber Jacket",
+                bg: "linear-gradient(135deg, #064e3b 0%, #047857 100%)",
+                kicker: "TRENDING OUTERWEAR",
+                title: "Colorblock Varsity Jackets",
+                price: "Just ₹1,799 • 44% Off",
+                sub: "Bold street-ready fit with ribbed cuffs & snap closure",
+                image: "images/varsity-jacket-studio.jpg",
+                cta: "View Jacket →"
+            },
+            {
+                href: "category.html?cat=appliances",
+                aria: "Shop Home & Kitchen Appliances",
+                bg: "linear-gradient(135deg, #312e81 0%, #4338ca 100%)",
+                kicker: "HOME APPLIANCES FEST",
+                title: "Smart Kitchen Upgrades",
+                price: "Starting ₹2,499 • Extra 10% Off",
+                sub: "Microwaves, high-speed blenders & rapid induction cooktops",
+                image: microwaveImg,
+                cta: "Shop Appliances →"
+            },
+            {
+                href: "category.html?cat=grocery",
+                aria: "Shop Daily Grocery & Dry Fruits",
+                bg: "linear-gradient(135deg, #78350f 0%, #b45309 100%)",
+                kicker: "FRESH GROCERY PICKS",
+                title: "Royal Harvest Dry Fruits",
+                price: "From ₹249 • Fresh Packs",
+                sub: "California almonds, cashews, walnuts & daily pantry staples",
+                image: "images/dry-fruits-studio.jpg",
+                cta: "Shop Grocery →"
+            }
+        ];
+
+        function buildSlideMarkup(slide) {
+            const mediaHtml = slide.isFlight
+                ? `<div class="promo-slide-flight-badge"><span class="flight-glyph" aria-hidden="true">&#9992;</span><strong>DEL &harr; BOM &bull; BLR &bull; GOI</strong><span>Code: FKFLY</span></div>`
+                : `<div class="promo-slide-media"><img src="${slide.image}" alt="${Store.escapeHtml(slide.title)}"></div>`;
+
+            return `
+                <div class="banner-slide" role="button" tabindex="0" data-banner-href="${Store.escapeHtml(slide.href)}" aria-label="${Store.escapeHtml(slide.aria)}">
+                    <div class="promo-slide-card" style="--slide-bg: ${slide.bg};">
+                        <div class="promo-slide-copy">
+                            <span class="promo-slide-kicker">${Store.escapeHtml(slide.kicker)}</span>
+                            <h3>${Store.escapeHtml(slide.title)}</h3>
+                            <span class="promo-slide-price">${Store.escapeHtml(slide.price)}</span>
+                            <p class="promo-slide-sub">${Store.escapeHtml(slide.sub)}</p>
+                        </div>
+                        ${mediaHtml}
+                    </div>
+                    <span class="banner-cta">${Store.escapeHtml(slide.cta)}</span>
+                </div>
+            `;
+        }
+
+        dom.bannerBoxLeft.insertAdjacentHTML("beforeend", extraLeftSlides.map(buildSlideMarkup).join(""));
+        dom.bannerBoxRight.insertAdjacentHTML("beforeend", extraRightSlides.map(buildSlideMarkup).join(""));
+
+        const leftSlides = Array.from(dom.bannerBoxLeft.querySelectorAll(".banner-slide"));
+        const rightSlides = Array.from(dom.bannerBoxRight.querySelectorAll(".banner-slide"));
+        const totalSlides = Math.min(leftSlides.length, rightSlides.length);
+        let currentIdx = 0;
+        let autoTimer = null;
+
+        // Build progress dots
+        if (dom.bannerDots) {
+            dom.bannerDots.innerHTML = Array.from({ length: totalSlides })
+                .map(
+                    (_, i) =>
+                        `<button type="button" class="banner-dot${i === 0 ? " active" : ""}" data-banner-dot="${i}" role="tab" aria-selected="${i === 0}" aria-label="Show banner slide ${i + 1}"></button>`
+                )
+                .join("");
+        }
+
+        function goToSlide(nextIdx) {
+            currentIdx = (nextIdx + totalSlides) % totalSlides;
+
+            leftSlides.forEach((el, i) => el.classList.toggle("active", i === currentIdx));
+
+            // Subtle 90ms stagger on the right banner box for an organic, polished crossfade+zoom
+            setTimeout(() => {
+                rightSlides.forEach((el, i) => el.classList.toggle("active", i === currentIdx));
+            }, 90);
+
+            if (dom.bannerDots) {
+                dom.bannerDots.querySelectorAll(".banner-dot").forEach((dot, i) => {
+                    const isActive = i === currentIdx;
+                    dot.classList.toggle("active", isActive);
+                    dot.setAttribute("aria-selected", String(isActive));
+                });
+            }
+        }
+
+        function startAutoPlay() {
+            stopAutoPlay();
+            autoTimer = setInterval(() => {
+                goToSlide(currentIdx + 1);
+            }, 4200);
+        }
+
+        function stopAutoPlay() {
+            if (autoTimer) {
+                clearInterval(autoTimer);
+                autoTimer = null;
+            }
+        }
+
+        if (dom.bannerPrevBtn) {
+            dom.bannerPrevBtn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                goToSlide(currentIdx - 1);
+                startAutoPlay();
+            });
+        }
+
+        if (dom.bannerNextBtn) {
+            dom.bannerNextBtn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                goToSlide(currentIdx + 1);
+                startAutoPlay();
+            });
+        }
+
+        if (dom.bannerDots) {
+            dom.bannerDots.addEventListener("click", (e) => {
+                const dot = e.target.closest("[data-banner-dot]");
+                if (!dot) return;
+                goToSlide(Number(dot.dataset.bannerDot));
+                startAutoPlay();
+            });
+        }
+
+        // Click & keyboard navigation on active banner slides
+        [dom.bannerBoxLeft, dom.bannerBoxRight].forEach((box) => {
+            box.addEventListener("click", (e) => {
+                const slide = e.target.closest(".banner-slide.active");
+                if (slide && slide.dataset.bannerHref) {
+                    window.location.href = slide.dataset.bannerHref;
+                }
+            });
+            box.addEventListener("keydown", (e) => {
+                if (e.key !== "Enter" && e.key !== " ") return;
+                const slide = e.target.closest(".banner-slide.active");
+                if (slide && slide.dataset.bannerHref) {
+                    e.preventDefault();
+                    window.location.href = slide.dataset.bannerHref;
+                }
+            });
+        });
+
+        // Pause auto-rotation while hovering over banners
+        if (dom.bannersCarousel) {
+            dom.bannersCarousel.addEventListener("mouseenter", stopAutoPlay);
+            dom.bannersCarousel.addEventListener("mouseleave", startAutoPlay);
+        }
+
+        startAutoPlay();
     }
 
     /* =========================================

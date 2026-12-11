@@ -8,7 +8,7 @@
     <title>Flipkart — Online Shopping Site</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffe500'/%3E%3Ctext x='16' y='24' text-anchor='middle' font-family='Arial,sans-serif' font-size='22' font-weight='900' font-style='italic' fill='%232874f0'%3Ef%3C/text%3E%3C/svg%3E">
 
-    <link rel="stylesheet" href="style.css?v=4">
+    <link rel="stylesheet" href="style.css?v=5">
     <link rel="stylesheet" href="pages.css?v=7">
 </head>
 
@@ -168,21 +168,33 @@
     <main>
 
         <!-- ==============================
-             PROMOTIONAL BANNERS
+             PROMOTIONAL BANNERS CAROUSEL
         =============================== -->
 
-        <section class="banners" aria-label="Promotional offers">
+        <section class="banners-carousel-shell" id="bannersCarousel" aria-label="Promotional offers">
+            <button type="button" class="banner-nav-arrow banner-nav-prev" id="bannerPrevBtn" aria-label="Previous banners">&lsaquo;</button>
 
-            <div class="banner" role="button" tabindex="0" data-banner-category="mobiles" data-banner-product="samsung-a36" aria-label="Shop Samsung Galaxy A36 5G deal in Mobiles">
-                <img src="images/banner1.jpg" alt="Samsung Galaxy A36 5G — Just ₹27,999">
-                <span class="banner-cta">Shop Mobiles Deal &rarr;</span>
+            <div class="banners">
+                <div class="banner" id="bannerBoxLeft">
+                    <!-- Slide 1 (Original Samsung Galaxy A36 5G Banner preserved) -->
+                    <div class="banner-slide active" role="button" tabindex="0" data-banner-href="product.html?id=samsung-a36" aria-label="Shop Samsung Galaxy A36 5G deal">
+                        <img src="images/banner1.jpg" alt="Samsung Galaxy A36 5G — Just ₹27,999">
+                        <span class="banner-cta">Shop Mobiles Deal &rarr;</span>
+                    </div>
+                </div>
+
+                <div class="banner" id="bannerBoxRight">
+                    <!-- Slide 1 (Original Mivi One 5G Banner preserved) -->
+                    <div class="banner-slide active" role="button" tabindex="0" data-banner-href="product.html?id=mivi-one-5g" aria-label="Shop Mivi One 5G deal">
+                        <img src="images/banner2.jpg" alt="Mivi One 5G — From ₹13,999">
+                        <span class="banner-cta">Explore 5G Offer &rarr;</span>
+                    </div>
+                </div>
             </div>
 
-            <div class="banner" role="button" tabindex="0" data-banner-category="mobiles" data-banner-product="mivi-one-5g" aria-label="Shop Mivi One 5G deal in Mobiles">
-                <img src="images/banner2.jpg" alt="Mivi One 5G — From ₹13,999">
-                <span class="banner-cta">Explore 5G Offer &rarr;</span>
-            </div>
+            <button type="button" class="banner-nav-arrow banner-nav-next" id="bannerNextBtn" aria-label="Next banners">&rsaquo;</button>
 
+            <div class="banner-dots" id="bannerDots" role="tablist" aria-label="Banner slide selector"></div>
         </section>
 
 
@@ -677,7 +689,7 @@
 
     <script src="js/products-data.js?v=4"></script>
     <script src="js/store.js?v=7"></script>
-    <script src="script.js?v=12"></script>
+    <script src="script.js?v=13"></script>
 
 </body>
 </html>
