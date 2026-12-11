@@ -8,7 +8,7 @@
     <title>Flipkart — Online Shopping Site</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffe500'/%3E%3Ctext x='16' y='24' text-anchor='middle' font-family='Arial,sans-serif' font-size='22' font-weight='900' font-style='italic' fill='%232874f0'%3Ef%3C/text%3E%3C/svg%3E">
 
-    <link rel="stylesheet" href="style.css?v=7">
+    <link rel="stylesheet" href="style.css?v=8">
     <link rel="stylesheet" href="pages.css?v=8">
 </head>
 
@@ -35,7 +35,7 @@
         </div>
 
         <div class="location" id="locationTrigger" role="button" tabindex="0" aria-label="Select delivery location">
-            <img src="images/location.png" alt="Location" class="header-icon location-icon">
+            <img src="assets/images/icons/location.png" alt="Location" class="header-icon location-icon">
             <strong id="locationStatus">Location not set</strong>
             <a href="#select-location" id="locationAction">Select delivery location ❯</a>
         </div>
@@ -81,13 +81,13 @@
                 <button type="button" class="account-item" id="loginBtn" aria-haspopup="dialog">
                     <span class="user-status-dot" id="userStatusDot" hidden aria-hidden="true"></span>
                     <span id="loginLabel">Login</span>
-                    <img src="images/login.png" alt="" class="dropdown-arrow" id="loginArrow">
+                    <img src="assets/images/icons/login.png" alt="" class="dropdown-arrow" id="loginArrow">
                 </button>
 
                 <div class="more-wrapper" id="moreWrapper">
                     <button type="button" class="account-item" id="moreBtn" aria-expanded="false" aria-haspopup="menu">
                         <span>More</span>
-                        <img src="images/login.png" alt="" class="dropdown-arrow" id="moreArrow">
+                        <img src="assets/images/icons/login.png" alt="" class="dropdown-arrow" id="moreArrow">
                     </button>
 
                     <div class="more-dropdown" id="moreDropdown" role="menu" aria-label="More options">
@@ -122,7 +122,7 @@
                 </button>
 
                 <button type="button" class="account-item cart-nav-btn" id="cartBtn" aria-label="Open Cart">
-                    <img src="images/cart.png" alt="Cart" class="header-icon cart-icon">
+                    <img src="assets/images/icons/cart.png" alt="Cart" class="header-icon cart-icon">
                     <span>Cart</span>
                     <span class="nav-badge" id="cartBadge">0</span>
                 </button>
@@ -136,27 +136,27 @@
         <nav class="categories" id="categoryNavbar" aria-label="Product categories">
 
             <button type="button" class="category active" data-category="all">
-                <img src="images/home.png" alt="For You" class="category-icon">
+                <img src="assets/images/categories/home.png" alt="For You" class="category-icon">
                 <p>For You</p>
             </button>
 
             <button type="button" class="category" data-category="fashion">
-                <img src="images/fashion.png" alt="Fashion" class="category-icon">
+                <img src="assets/images/categories/fashion.png" alt="Fashion" class="category-icon">
                 <p>Fashion</p>
             </button>
 
             <button type="button" class="category" data-category="mobiles">
-                <img src="images/mobile.png" alt="Mobiles" class="category-icon">
+                <img src="assets/images/categories/mobile.png" alt="Mobiles" class="category-icon">
                 <p>Mobiles</p>
             </button>
 
             <button type="button" class="category" data-category="electronics">
-                <img src="images/electronics.png" alt="Electronics" class="category-icon">
+                <img src="assets/images/categories/electronics.png" alt="Electronics" class="category-icon">
                 <p>Electronics</p>
             </button>
 
             <button type="button" class="category" data-category="grocery">
-                <img src="images/grocery.png" alt="Grocery" class="category-icon">
+                <img src="assets/images/categories/grocery.png" alt="Grocery" class="category-icon">
                 <p>Grocery</p>
             </button>
 
@@ -176,18 +176,14 @@
 
             <div class="banners">
                 <div class="banner" id="bannerBoxLeft">
-                    <!-- Slide 1 (Original Samsung Galaxy A36 5G Banner preserved) -->
                     <div class="banner-slide active" role="button" tabindex="0" data-banner-href="product.html?id=samsung-a36" aria-label="Shop Samsung Galaxy A36 5G deal">
-                        <img src="images/banner1.jpg" alt="Samsung Galaxy A36 5G — Just ₹27,999">
-                        <span class="banner-cta">Shop Mobiles Deal &rarr;</span>
+                        <img src="assets/images/banners/banner1.jpg" alt="Samsung Galaxy A36 5G — Just ₹27,999">
                     </div>
                 </div>
 
                 <div class="banner" id="bannerBoxRight">
-                    <!-- Slide 1 (Original Mivi One 5G Banner preserved) -->
                     <div class="banner-slide active" role="button" tabindex="0" data-banner-href="product.html?id=mivi-one-5g" aria-label="Shop Mivi One 5G deal">
-                        <img src="images/banner2.jpg" alt="Mivi One 5G — From ₹13,999">
-                        <span class="banner-cta">Explore 5G Offer &rarr;</span>
+                        <img src="assets/images/banners/banner2.jpg" alt="Mivi One 5G — From ₹13,999">
                     </div>
                 </div>
             </div>
@@ -229,19 +225,19 @@
             <div class="product-container" id="productContainer">
                 <!-- Initial fallback cards (hydrated & enhanced by script.js) -->
                 <div class="product-card" data-product-id="sportz-sneakers">
-                    <img src="images/shoes.jpg" alt="Shoes">
+                    <img src="assets/images/products/shoes.jpg" alt="Shoes">
                 </div>
 
                 <div class="product-card" data-product-id="dry-fruits-mix">
-                    <img src="images/dry-fruits.jpg" alt="Dry fruits">
+                    <img src="assets/images/products/dry-fruits.jpg" alt="Dry fruits">
                 </div>
 
                 <div class="product-card" data-product-id="rc-super-car">
-                    <img src="images/toy-car.jpg" alt="Toy car">
+                    <img src="assets/images/products/toy-car.jpg" alt="Toy car">
                 </div>
 
                 <div class="product-card" data-product-id="varsity-jacket">
-                    <img src="images/jacket.jpg" alt="Jacket">
+                    <img src="assets/images/products/jacket.jpg" alt="Jacket">
                 </div>
             </div>
 
@@ -377,7 +373,7 @@
 
             <div class="deals-grid">
                 <article class="deal-tile" role="button" tabindex="0" data-jump-category="fashion">
-                    <img src="images/fashion.png" alt="Fashion deals" class="deal-tile-icon">
+                    <img src="assets/images/categories/fashion.png" alt="Fashion deals" class="deal-tile-icon">
                     <div>
                         <h3>Fashion Bestsellers</h3>
                         <p>Sneakers, Varsity Jackets &amp; more — Min. 35% Off</p>
@@ -385,7 +381,7 @@
                 </article>
 
                 <article class="deal-tile" role="button" tabindex="0" data-jump-category="mobiles">
-                    <img src="images/mobile.png" alt="Mobile deals" class="deal-tile-icon">
+                    <img src="assets/images/categories/mobile.png" alt="Mobile deals" class="deal-tile-icon">
                     <div>
                         <h3>5G Smartphone Fest</h3>
                         <p>Samsung Galaxy A36 &amp; Mivi One 5G from ₹13,999</p>
@@ -393,7 +389,7 @@
                 </article>
 
                 <article class="deal-tile" role="button" tabindex="0" data-jump-category="electronics">
-                    <img src="images/electronics.png" alt="Electronics deals" class="deal-tile-icon">
+                    <img src="assets/images/categories/electronics.png" alt="Electronics deals" class="deal-tile-icon">
                     <div>
                         <h3>Smart Gadgets &amp; RC Gear</h3>
                         <p>Top-rated electronics &amp; rechargeable RC toys</p>
@@ -401,7 +397,7 @@
                 </article>
 
                 <article class="deal-tile" role="button" tabindex="0" data-jump-category="grocery">
-                    <img src="images/grocery.png" alt="Grocery deals" class="deal-tile-icon">
+                    <img src="assets/images/categories/grocery.png" alt="Grocery deals" class="deal-tile-icon">
                     <div>
                         <h3>Daily Grocery Essentials</h3>
                         <p>Premium dry fruits &amp; healthy pantry picks</p>
@@ -687,9 +683,9 @@
     <!-- TOAST NOTIFICATION -->
     <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-    <script src="js/products-data.js?v=4"></script>
-    <script src="js/store.js?v=7"></script>
-    <script src="script.js?v=14"></script>
+    <script src="js/products-data.js?v=5"></script>
+    <script src="js/store.js?v=8"></script>
+    <script src="script.js?v=15"></script>
 
 </body>
 </html>

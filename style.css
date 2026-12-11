@@ -696,7 +696,7 @@ select:focus-visible,
 
 
 /* =========================================
-   5. PROMOTIONAL BANNERS (CROSSFADE + SUBTLE ZOOM)
+   5. PROMOTIONAL BANNERS (EXACT ASPECT RATIO — ZERO CROP/ZOOM)
 ========================================= */
 
 .banners-carousel-shell {
@@ -704,74 +704,69 @@ select:focus-visible,
     width: 100%;
     max-width: 1500px;
     margin: auto;
-    padding: 18px 3% 8px;
+    padding: 16px 3% 8px;
 }
 
 .banners {
     width: 100%;
     display: flex;
-    gap: 18px;
+    align-items: flex-start;
+    gap: 16px;
 }
 
 .banner {
     flex: 1;
     min-width: 0;
-    height: 265px;
+    height: auto;
 
+    display: grid;
     overflow: hidden;
-    border-radius: 5px;
+    border-radius: 6px;
     position: relative;
-    background: #0f172a;
+    background: transparent;
 
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
-    transition: box-shadow 0.25s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: box-shadow 0.22s ease;
 }
 
 .banner:hover {
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
 }
 
-/* Crossfade + Subtle Zoom transition on each slide */
+/* Pure Crossfade transition — NO crop, NO stretch, NO zoom */
 .banner-slide {
+    grid-area: 1 / 1;
     position: absolute;
     inset: 0;
+    width: 100%;
     cursor: pointer;
 
     opacity: 0;
     visibility: hidden;
-    transform: scale(1.06);
     pointer-events: none;
-    will-change: opacity, transform;
 
     transition:
-        opacity 0.65s ease,
-        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-        visibility 0s linear 0.65s;
+        opacity 0.55s ease,
+        visibility 0s linear 0.55s;
 }
 
 .banner-slide.active {
+    position: relative;
+    inset: auto;
     opacity: 1;
     visibility: visible;
-    transform: scale(1);
     pointer-events: auto;
     z-index: 2;
 
     transition:
-        opacity 0.65s ease,
-        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.55s ease,
         visibility 0s linear 0s;
 }
 
 .banner-slide > img {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: auto;
     display: block;
-    transition: transform 0.5s ease;
-}
-
-.banner:hover .banner-slide.active > img {
-    transform: scale(1.025);
 }
 
 /* Editorial Promotional Banner Card (for Slides 2–4) */
@@ -1011,7 +1006,7 @@ select:focus-visible,
     overflow: hidden;
 
     /* EXISTING ORANGE CHECKERED BACKGROUND */
-    background-image: url("images/product-bg.jpg");
+    background-image: url("assets/images/products/product-bg.jpg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;

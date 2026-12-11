@@ -7,22 +7,22 @@
 ========================================================= */
 
 const STORE_CATEGORIES = [
-    { id: "all", name: "For You", shortName: "For You", icon: "images/home.png", tagline: "Curated picks & top deals" },
-    { id: "electronics", name: "Electronics", shortName: "Electronics", icon: "images/electronics.png", tagline: "Laptops, tablets & audio" },
-    { id: "mobiles", name: "Mobiles", shortName: "Mobiles", icon: "images/mobile.png", tagline: "5G phones & flagships" },
-    { id: "fashion", name: "Fashion", shortName: "Fashion", icon: "images/fashion.png", tagline: "Trending styles for all" },
-    { id: "mens-fashion", name: "Men's Fashion", shortName: "Men's", icon: "images/mens-fashion.png", tagline: "Shirts, jackets & sneakers" },
-    { id: "womens-fashion", name: "Women's Fashion", shortName: "Women's", icon: "images/womens-fashion.png", tagline: "Dresses, heels & handbags" },
-    { id: "home-furniture", name: "Home & Furniture", shortName: "Home", icon: "images/home-furniture.png", tagline: "Sofas, chairs & decor" },
-    { id: "appliances", name: "Appliances", shortName: "Appliances", icon: "images/appliances.png", tagline: "Microwaves, blenders & stoves" },
-    { id: "beauty", name: "Beauty & Personal Care", shortName: "Beauty", icon: "images/beauty.png", tagline: "Fragrances & skincare" },
-    { id: "grocery", name: "Grocery", shortName: "Grocery", icon: "images/grocery.png", tagline: "Dry fruits, coffee & honey" },
-    { id: "sports", name: "Sports & Fitness", shortName: "Sports", icon: "images/sports.png", tagline: "Cricket, training & gear" },
-    { id: "toys-baby", name: "Toys & Baby Products", shortName: "Toys & Baby", icon: "images/toys-baby.png", tagline: "RC cars & kids favorites" },
-    { id: "books", name: "Books", shortName: "Books", icon: "images/books.png", tagline: "Bestsellers & tech guides" },
-    { id: "automotive", name: "Automotive", shortName: "Automotive", icon: "images/automotive.png", tagline: "Motorcycles & scooters" },
-    { id: "accessories", name: "Accessories", shortName: "Accessories", icon: "images/accessories.png", tagline: "Watches & sunglasses" },
-    { id: "travel-luggage", name: "Travel & Luggage", shortName: "Travel", icon: "images/travel-luggage.png", tagline: "Backpacks & power gear" }
+    { id: "all", name: "For You", shortName: "For You", icon: "assets/images/categories/home.png", tagline: "Curated picks & top deals" },
+    { id: "electronics", name: "Electronics", shortName: "Electronics", icon: "assets/images/categories/electronics.png", tagline: "Laptops, tablets & audio" },
+    { id: "mobiles", name: "Mobiles", shortName: "Mobiles", icon: "assets/images/categories/mobile.png", tagline: "5G phones & flagships" },
+    { id: "fashion", name: "Fashion", shortName: "Fashion", icon: "assets/images/categories/fashion.png", tagline: "Trending styles for all" },
+    { id: "mens-fashion", name: "Men's Fashion", shortName: "Men's", icon: "assets/images/categories/mens-fashion.png", tagline: "Shirts, jackets & sneakers" },
+    { id: "womens-fashion", name: "Women's Fashion", shortName: "Women's", icon: "assets/images/categories/womens-fashion.png", tagline: "Dresses, heels & handbags" },
+    { id: "home-furniture", name: "Home & Furniture", shortName: "Home", icon: "assets/images/categories/home-furniture.png", tagline: "Sofas, chairs & decor" },
+    { id: "appliances", name: "Appliances", shortName: "Appliances", icon: "assets/images/categories/appliances.png", tagline: "Microwaves, blenders & stoves" },
+    { id: "beauty", name: "Beauty & Personal Care", shortName: "Beauty", icon: "assets/images/categories/beauty.png", tagline: "Fragrances & skincare" },
+    { id: "grocery", name: "Grocery", shortName: "Grocery", icon: "assets/images/categories/grocery.png", tagline: "Dry fruits, coffee & honey" },
+    { id: "sports", name: "Sports & Fitness", shortName: "Sports", icon: "assets/images/categories/sports.png", tagline: "Cricket, training & gear" },
+    { id: "toys-baby", name: "Toys & Baby Products", shortName: "Toys & Baby", icon: "assets/images/categories/toys-baby.png", tagline: "RC cars & kids favorites" },
+    { id: "books", name: "Books", shortName: "Books", icon: "assets/images/categories/books.png", tagline: "Bestsellers & tech guides" },
+    { id: "automotive", name: "Automotive", shortName: "Automotive", icon: "assets/images/categories/automotive.png", tagline: "Motorcycles & scooters" },
+    { id: "accessories", name: "Accessories", shortName: "Accessories", icon: "assets/images/categories/accessories.png", tagline: "Watches & sunglasses" },
+    { id: "travel-luggage", name: "Travel & Luggage", shortName: "Travel", icon: "assets/images/categories/travel-luggage.png", tagline: "Backpacks & power gear" }
 ];
 
 const FEATURED_BRANDS = [
@@ -106,10 +106,10 @@ const STORE_PRODUCTS = [
         inStock: true,
         tag: "Fresh Pack",
         sections: ["bestSellers", "recommended"],
-        image: "images/dry-fruits-studio.jpg",
+        image: "assets/images/products/dry-fruits-studio.jpg",
         gallery: [
-            "images/dry-fruits-studio.jpg",
-            "images/dry-fruits.jpg",
+            "assets/images/products/dry-fruits-studio.jpg",
+            "assets/images/products/dry-fruits.jpg",
             "https://images.unsplash.com/photo-1599599810769-bcde5a160d32?w=700&q=80",
             "https://images.unsplash.com/photo-1608797178974-15b35a64ede9?w=700&q=80"
         ],
@@ -158,9 +158,9 @@ const STORE_PRODUCTS = [
         inStock: true,
         tag: "Top Gift",
         sections: ["trending", "topDeals"],
-        image: "images/toy-car.jpg",
+        image: "assets/images/products/toy-car.jpg",
         gallery: [
-            "images/toy-car.jpg",
+            "assets/images/products/toy-car.jpg",
             "https://images.unsplash.com/photo-1594787318286-3d835c1d207f?w=700&q=80",
             "https://cdn.dummyjson.com/product-images/vehicle/charger-sxt-rwd/2.webp"
         ],
@@ -209,10 +209,10 @@ const STORE_PRODUCTS = [
         inStock: true,
         tag: "Trending",
         sections: ["bestSellers", "trending", "topDeals"],
-        image: "images/varsity-jacket-studio.jpg",
+        image: "assets/images/products/varsity-jacket-studio.jpg",
         gallery: [
-            "images/varsity-jacket-studio.jpg",
-            "images/jacket.jpg",
+            "assets/images/products/varsity-jacket-studio.jpg",
+            "assets/images/products/jacket.jpg",
             "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=700&q=80",
             "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=700&q=80"
         ],
@@ -261,9 +261,9 @@ const STORE_PRODUCTS = [
         inStock: true,
         tag: "Banner Deal",
         sections: ["bestSellers", "trending", "topDeals", "recentlyAdded"],
-        image: "images/banner1.jpg",
+        image: "assets/images/banners/banner1.jpg",
         gallery: [
-            "images/banner1.jpg",
+            "assets/images/banners/banner1.jpg",
             "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s10/1.webp",
             "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s10/2.webp",
             "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s10/3.webp"
@@ -315,9 +315,9 @@ const STORE_PRODUCTS = [
         inStock: true,
         tag: "5G Value",
         sections: ["trending", "topDeals", "recentlyAdded"],
-        image: "images/banner2.jpg",
+        image: "assets/images/banners/banner2.jpg",
         gallery: [
-            "images/banner2.jpg",
+            "assets/images/banners/banner2.jpg",
             "https://cdn.dummyjson.com/product-images/smartphones/vivo-s1/1.webp",
             "https://cdn.dummyjson.com/product-images/smartphones/vivo-s1/2.webp",
             "https://cdn.dummyjson.com/product-images/smartphones/vivo-s1/3.webp"

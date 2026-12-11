@@ -25,7 +25,7 @@
                 </div>
 
                 <div class="location" id="locationTrigger" role="button" tabindex="0" aria-label="Select delivery location">
-                    <img src="images/location.png" alt="Location" class="header-icon location-icon">
+                    <img src="assets/images/icons/location.png" alt="Location" class="header-icon location-icon">
                     <strong id="locationStatus">Location not set</strong>
                     <a href="#select-location" id="locationAction">Select delivery location ❯</a>
                 </div>
@@ -56,13 +56,13 @@
                         <button type="button" class="account-item" id="loginBtn" aria-haspopup="dialog">
                             <span class="user-status-dot" id="userStatusDot" hidden aria-hidden="true"></span>
                             <span id="loginLabel">Login</span>
-                            <img src="images/login.png" alt="" class="dropdown-arrow" id="loginArrow">
+                            <img src="assets/images/icons/login.png" alt="" class="dropdown-arrow" id="loginArrow">
                         </button>
 
                         <div class="more-wrapper" id="moreWrapper">
                             <button type="button" class="account-item" id="moreBtn" aria-expanded="false" aria-haspopup="menu">
                                 <span>More</span>
-                                <img src="images/login.png" alt="" class="dropdown-arrow" id="moreArrow">
+                                <img src="assets/images/icons/login.png" alt="" class="dropdown-arrow" id="moreArrow">
                             </button>
 
                             <div class="more-dropdown" id="moreDropdown" role="menu" aria-label="More options">
@@ -97,7 +97,7 @@
                         </button>
 
                         <button type="button" class="account-item cart-nav-btn" id="cartBtn" aria-label="Open Cart">
-                            <img src="images/cart.png" alt="Cart" class="header-icon cart-icon">
+                            <img src="assets/images/icons/cart.png" alt="Cart" class="header-icon cart-icon">
                             <span>Cart</span>
                             <span class="nav-badge" id="cartBadge">0</span>
                         </button>

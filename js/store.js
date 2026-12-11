@@ -17,8 +17,44 @@
         notifPrefs: "flipkart_clone_notif_prefs",
         reviews: "flipkart_clone_reviews",
         helpfulVotes: "flipkart_clone_helpful_votes",
-        buyNow: "flipkart_clone_buy_now"
+        buyNow: "flipkart_clone_buy_now",
+        banners: "flipkart_clone_banners"
     };
+
+    const DEFAULT_BANNERS = [
+        {
+            id: "bn-samsung-a36",
+            title: "Samsung Galaxy A36 5G — Just ₹27,999",
+            image: "assets/images/banners/banner1.jpg",
+            link: "product.html?id=samsung-a36",
+            cta: "Shop Mobiles Deal →",
+            active: true
+        },
+        {
+            id: "bn-mivi-one",
+            title: "Mivi One 5G — From ₹13,999",
+            image: "assets/images/banners/banner2.jpg",
+            link: "product.html?id=mivi-one-5g",
+            cta: "Explore 5G Offer →",
+            active: true
+        },
+        {
+            id: "bn-mivi-6000",
+            title: "Mivi One 5G 6000mAh — GRWM Sale",
+            image: "assets/images/banners/banner3.jpg",
+            link: "product.html?id=mivi-one-5g",
+            cta: "Shop 5G Sale →",
+            active: true
+        },
+        {
+            id: "bn-heating-appliances",
+            title: "Heating Appliances From ₹299 — Pureit, USHA & More",
+            image: "assets/images/banners/banner4.jpg",
+            link: "category.html?cat=appliances",
+            cta: "Shop Appliances →",
+            active: true
+        }
+    ];
 
     const LOGIN_PAGE_URL = "login.html";
 
@@ -563,9 +599,33 @@
         return { categories: matchedCategories, products: matchedProducts };
     }
 
+    function getBanners() {
+        const stored = readStorage(STORAGE_KEYS.banners, null);
+        if (Array.isArray(stored)) {
+            return stored.map((b) => ({
+                ...b,
+                image: (b.image || "").replace(/^(?!assets\/)images\/(banner\d+\.[a-z]+)$/i, "assets/images/banners/$1")
+            }));
+        }
+        return DEFAULT_BANNERS.map((b) => ({ ...b }));
+    }
+
+    function getActiveBanners() {
+        return getBanners().filter((b) => b && b.active !== false && b.image);
+    }
+
+    function saveBanners(list) {
+        if (!Array.isArray(list)) return;
+        writeStorage(STORAGE_KEYS.banners, list);
+    }
+
     window.FlipkartStore = {
         STORAGE_KEYS,
+        DEFAULT_BANNERS,
         LOGIN_PAGE_URL,
+        getBanners,
+        getActiveBanners,
+        saveBanners,
         readStorage,
         writeStorage,
         escapeHtml,
