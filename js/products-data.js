@@ -2,30 +2,9 @@
 
 /* =========================================================
    CENTRALIZED STORE CATALOG — CATEGORIES, BRANDS & PRODUCTS
-   Reuses all existing local images/ assets + verified
+   Reuses all existing local images/ assets + verified real
    multi-angle product photography across all 15 categories.
 ========================================================= */
-
-function makeSvgIcon(bg, paths) {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="${bg}"/>${paths}</svg>`;
-    return "data:image/svg+xml," + encodeURIComponent(svg);
-}
-
-function makeBookCover(title, subtitle, accent, bg1, bg2, variantLabel) {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 520">
-        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs>
-        <rect width="420" height="520" rx="20" fill="#f3f5f9"/>
-        <rect x="48" y="34" width="324" height="452" rx="14" fill="url(#g)"/>
-        <rect x="48" y="34" width="24" height="452" rx="6" fill="rgba(0,0,0,0.22)"/>
-        <rect x="92" y="72" width="120" height="28" rx="14" fill="${accent}"/>
-        <text x="152" y="91" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="700" fill="#111">${variantLabel}</text>
-        <text x="220" y="215" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="31" font-weight="800" fill="#ffffff">${title}</text>
-        <text x="220" y="258" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="17" fill="rgba(255,255,255,0.88)">${subtitle}</text>
-        <rect x="120" y="310" width="200" height="4" rx="2" fill="${accent}"/>
-        <text x="220" y="438" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="rgba(255,255,255,0.78)">FLIPKART ASSURED EDITION</text>
-    </svg>`;
-    return "data:image/svg+xml," + encodeURIComponent(svg);
-}
 
 const STORE_CATEGORIES = [
     { id: "all", name: "For You", shortName: "For You", icon: "images/home.png", tagline: "Curated picks & top deals" },
@@ -36,35 +15,35 @@ const STORE_CATEGORIES = [
         id: "mens-fashion",
         name: "Men's Fashion",
         shortName: "Men's",
-        icon: makeSvgIcon("#e8f0fe", `<path d="M22 16l10 6 10-6 8 10-7 6-4-3v21H25V29l-4 3-7-6 8-10z" fill="#2874f0"/><path d="M28 19l4 5 4-5" fill="none" stroke="#ffe500" stroke-width="3" stroke-linecap="round"/>`),
+        icon: "https://cdn.dummyjson.com/product-images/mens-shirts/blue-&-black-check-shirt/1.webp",
         tagline: "Shirts, jackets & sneakers"
     },
     {
         id: "womens-fashion",
         name: "Women's Fashion",
         shortName: "Women's",
-        icon: makeSvgIcon("#fce8f3", `<path d="M24 14h16l-3 12 11 24H16l11-24-3-12z" fill="#e11d74"/><circle cx="32" cy="24" r="3" fill="#ffd6e7"/>`),
+        icon: "https://cdn.dummyjson.com/product-images/womens-dresses/black-women's-gown/1.webp",
         tagline: "Dresses, heels & handbags"
     },
     {
         id: "home-furniture",
         name: "Home & Furniture",
         shortName: "Home",
-        icon: makeSvgIcon("#fff4e5", `<rect x="14" y="28" width="36" height="16" rx="5" fill="#d97706"/><rect x="18" y="18" width="28" height="14" rx="4" fill="#f59e0b"/><path d="M18 44v6M46 44v6" stroke="#92400e" stroke-width="4" stroke-linecap="round"/>`),
+        icon: "https://cdn.dummyjson.com/product-images/furniture/annibale-colombo-sofa/1.webp",
         tagline: "Sofas, chairs & decor"
     },
     {
         id: "appliances",
         name: "Appliances",
         shortName: "Appliances",
-        icon: makeSvgIcon("#e6f7ff", `<rect x="12" y="18" width="40" height="28" rx="5" fill="#0284c7"/><rect x="17" y="23" width="22" height="18" rx="2" fill="#bae6fd"/><circle cx="45" cy="28" r="2.5" fill="#fff"/><circle cx="45" cy="36" r="2.5" fill="#ffe500"/>`),
+        icon: "https://cdn.dummyjson.com/product-images/kitchen-accessories/microwave-oven/1.webp",
         tagline: "Microwaves, blenders & stoves"
     },
     {
         id: "beauty",
         name: "Beauty & Personal Care",
         shortName: "Beauty",
-        icon: makeSvgIcon("#f3e8ff", `<rect x="23" y="24" width="18" height="26" rx="5" fill="#9333ea"/><rect x="27" y="14" width="10" height="10" rx="2" fill="#c084fc"/><rect x="27" y="32" width="10" height="10" rx="2" fill="#f5d0fe"/>`),
+        icon: "https://cdn.dummyjson.com/product-images/fragrances/calvin-klein-ck-one/1.webp",
         tagline: "Fragrances & skincare"
     },
     { id: "grocery", name: "Grocery", shortName: "Grocery", icon: "images/grocery.png", tagline: "Dry fruits, coffee & honey" },
@@ -72,42 +51,42 @@ const STORE_CATEGORIES = [
         id: "sports",
         name: "Sports & Fitness",
         shortName: "Sports",
-        icon: makeSvgIcon("#e8f8ee", `<circle cx="32" cy="32" r="18" fill="#16a34a"/><path d="M20 20c8 6 16 6 24 0M20 44c8-6 16-6 24 0M32 14v36" fill="none" stroke="#ffffff" stroke-width="2.5"/>`),
+        icon: "https://cdn.dummyjson.com/product-images/sports-accessories/cricket-helmet/1.webp",
         tagline: "Cricket, training & gear"
     },
     {
         id: "toys-baby",
         name: "Toys & Baby Products",
         shortName: "Toys & Baby",
-        icon: makeSvgIcon("#fff7db", `<rect x="15" y="28" width="34" height="14" rx="6" fill="#eab308"/><path d="M22 28l5-10h12l5 10" fill="#facc15"/><circle cx="23" cy="44" r="5" fill="#1f2937"/><circle cx="41" cy="44" r="5" fill="#1f2937"/>`),
+        icon: "images/toy-car.jpg",
         tagline: "RC cars & kids favorites"
     },
     {
         id: "books",
         name: "Books",
         shortName: "Books",
-        icon: makeSvgIcon("#eef2ff", `<rect x="16" y="14" width="16" height="36" rx="3" fill="#4f46e5"/><rect x="34" y="18" width="14" height="32" rx="3" fill="#06b6d4"/><path d="M20 22h8M20 28h8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>`),
+        icon: "https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg",
         tagline: "Bestsellers & tech guides"
     },
     {
         id: "automotive",
         name: "Automotive",
         shortName: "Automotive",
-        icon: makeSvgIcon("#fee2e2", `<circle cx="20" cy="40" r="8" fill="#1f2937"/><circle cx="44" cy="40" r="8" fill="#1f2937"/><path d="M20 40l10-14h12l6 14H20z" fill="#dc2626"/><circle cx="20" cy="40" r="3" fill="#fff"/><circle cx="44" cy="40" r="3" fill="#fff"/>`),
+        icon: "https://cdn.dummyjson.com/product-images/motorcycle/kawasaki-z800/1.webp",
         tagline: "Motorcycles & scooters"
     },
     {
         id: "accessories",
         name: "Accessories",
         shortName: "Accessories",
-        icon: makeSvgIcon("#fef3c7", `<rect x="24" y="10" width="16" height="44" rx="4" fill="#92400e"/><circle cx="32" cy="32" r="13" fill="#f59e0b" stroke="#fff" stroke-width="2.5"/><path d="M32 25v7l5 3" stroke="#fff" stroke-width="2.5" stroke-linecap="round" fill="none"/>`),
+        icon: "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-watch-series-4-gold/1.webp",
         tagline: "Watches & sunglasses"
     },
     {
         id: "travel-luggage",
         name: "Travel & Luggage",
         shortName: "Travel",
-        icon: makeSvgIcon("#e0f2fe", `<rect x="24" y="10" width="16" height="10" rx="3" fill="none" stroke="#0369a1" stroke-width="3"/><rect x="17" y="18" width="30" height="34" rx="6" fill="#0284c7"/><path d="M25 24v22M39 24v22" stroke="#bae6fd" stroke-width="2.5" stroke-linecap="round"/>`),
+        icon: "https://cdn.dummyjson.com/product-images/womens-bags/white-faux-leather-backpack/1.webp",
         tagline: "Backpacks & power gear"
     }
 ];
@@ -196,8 +175,8 @@ const STORE_PRODUCTS = [
         image: "images/dry-fruits.jpg",
         gallery: [
             "images/dry-fruits.jpg",
-            "https://cdn.dummyjson.com/product-images/groceries/honey-jar/1.webp",
-            "https://cdn.dummyjson.com/product-images/groceries/kiwi/1.webp"
+            "https://images.unsplash.com/photo-1599599810769-bcde5a160d32?w=700&q=80",
+            "https://images.unsplash.com/photo-1608797178974-15b35a64ede9?w=700&q=80"
         ],
         coverMedia: false,
         variants: {
@@ -247,8 +226,8 @@ const STORE_PRODUCTS = [
         image: "images/toy-car.jpg",
         gallery: [
             "images/toy-car.jpg",
-            "https://cdn.dummyjson.com/product-images/vehicle/charger-sxt-rwd/2.webp",
-            "https://cdn.dummyjson.com/product-images/vehicle/charger-sxt-rwd/3.webp"
+            "https://images.unsplash.com/photo-1594787318286-3d835c1d207f?w=700&q=80",
+            "https://cdn.dummyjson.com/product-images/vehicle/charger-sxt-rwd/2.webp"
         ],
         coverMedia: false,
         variants: {
@@ -298,8 +277,8 @@ const STORE_PRODUCTS = [
         image: "images/jacket.jpg",
         gallery: [
             "images/jacket.jpg",
-            "https://cdn.dummyjson.com/product-images/mens-shirts/man-plaid-shirt/2.webp",
-            "https://cdn.dummyjson.com/product-images/mens-shirts/man-plaid-shirt/3.webp"
+            "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=700&q=80",
+            "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=700&q=80"
         ],
         coverMedia: false,
         variants: {
@@ -1471,7 +1450,8 @@ const STORE_PRODUCTS = [
         image: "https://cdn.dummyjson.com/product-images/groceries/nescafe-coffee/1.webp",
         gallery: [
             "https://cdn.dummyjson.com/product-images/groceries/nescafe-coffee/1.webp",
-            "images/dry-fruits.jpg"
+            "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=700&q=80",
+            "https://images.unsplash.com/photo-1511920170033-f8396924c348?w=700&q=80"
         ],
         coverMedia: false,
         variants: { label: "Jar Weight", options: ["90g Jar", "200g Saver Jar"] },
@@ -1513,7 +1493,8 @@ const STORE_PRODUCTS = [
         image: "https://cdn.dummyjson.com/product-images/groceries/honey-jar/1.webp",
         gallery: [
             "https://cdn.dummyjson.com/product-images/groceries/honey-jar/1.webp",
-            "images/dry-fruits.jpg"
+            "https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=700&q=80",
+            "https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?w=700&q=80"
         ],
         coverMedia: false,
         variants: { label: "Size", options: ["250g Jar", "500g Jar"] },
@@ -1716,8 +1697,8 @@ const STORE_PRODUCTS = [
     /* ================= BOOKS ================= */
     {
         id: "book-js-mastery",
-        name: "Modern JavaScript & Web Engineering — Practical Edition",
-        brand: "TechPress",
+        name: "Eloquent JavaScript (Modern Web Programming Paperback)",
+        brand: "No Starch Press",
         category: "books",
         extraCategories: [],
         price: 549,
@@ -1729,75 +1710,118 @@ const STORE_PRODUCTS = [
         inStock: true,
         tag: "Bestseller",
         sections: ["bestSellers", "recommended"],
-        image: makeBookCover("Modern JS", "From Zero to Interactive Apps", "#ffe500", "#1e3a8a", "#2563eb", "FRONT COVER"),
+        image: "https://covers.openlibrary.org/b/isbn/9781593279509-L.jpg",
         gallery: [
-            makeBookCover("Modern JS", "From Zero to Interactive Apps", "#ffe500", "#1e3a8a", "#2563eb", "FRONT COVER"),
-            makeBookCover("12 Projects", "DOM, Events, Cart & Storage", "#34d399", "#0f172a", "#1e293b", "INSIDE GUIDE"),
-            makeBookCover("520 Pages", "Paperback • Updated 2026", "#fb923c", "#1e1b4b", "#312e81", "BACK EDITION")
+            "https://covers.openlibrary.org/b/isbn/9781593279509-L.jpg",
+            "https://images.unsplash.com/photo-1532012197267-da84d127e765?w=700&q=80",
+            "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=700&q=80"
         ],
         coverMedia: false,
         variants: { label: "Format", options: ["Paperback", "Hardcover Collector"] },
         offers: ["Books Deal: Extra 10% off on buying 2+ books"],
-        description: "Hands-on beginner-to-pro guide covering Vanilla JavaScript fundamentals, DOM manipulation, event architecture, localStorage state management, and real e-commerce UI patterns.",
+        description: "Hands-on beginner-to-pro guide covering Vanilla JavaScript fundamentals, DOM manipulation, event architecture, localStorage state management, and real web application engineering.",
         highlights: [
-            "520 pages with annotated real-world code walkthroughs",
-            "Covers ES6+, DOM, Events, Fetch API & debugging",
-            "Includes 12 end-to-end mini project exercises",
+            "472 pages with annotated real-world code walkthroughs",
+            "Covers ES6+, DOM, Events, Async JS & project exercises",
             "High-contrast matte print pages easy on the eyes"
         ],
         specifications: {
-            "Author": "A. Subramanian",
-            "Publisher": "TechPress India",
-            "Pages": "520 Pages",
+            "Author": "Marijn Haverbeke",
+            "Publisher": "No Starch Press",
+            "Pages": "472 Pages",
             "Language": "English",
-            "ISBN-13": "978-93-5551-204-8"
+            "ISBN-13": "978-1593279509"
         },
         inTheBox: ["1 x Paperback Book", "Quick-Reference Syntax Bookmark"],
-        keywords: ["book", "books", "javascript", "coding", "programming", "web", "study"],
+        keywords: ["book", "books", "javascript", "eloquent", "coding", "programming", "web", "study"],
         reviews: [
-            { id: "r-bk-1", author: "Shubham Verma (Sample)", rating: 5, date: "04 Dec 2026", comment: "Explains DOM events and arrays with real storefront examples instead of boring theory!", helpful: 28 }
+            { id: "r-bk-1", author: "Shubham Verma (Sample)", rating: 5, date: "04 Dec 2026", comment: "Explains DOM events and arrays with real storefront examples instead of dry theory!", helpful: 28 }
         ]
     },
     {
         id: "book-mindful-habits",
-        name: "Everyday Focus & Compound Habits (Paperback Edition)",
-        brand: "Penguin Life",
+        name: "Atomic Habits: Tiny Changes, Remarkable Results (Paperback)",
+        brand: "Penguin Random House",
         category: "books",
         extraCategories: [],
-        price: 349,
-        mrp: 599,
-        rating: 4.7,
-        reviewsCount: 4210,
-        popularity: 92,
+        price: 399,
+        mrp: 699,
+        rating: 4.9,
+        reviewsCount: 8410,
+        popularity: 96,
         createdAt: "2026-10-27",
         inStock: true,
-        tag: "42% Off",
-        sections: ["trending", "topDeals"],
-        image: makeBookCover("Compound", "Small Habits, Big Results", "#fde047", "#065f46", "#0f766e", "BESTSELLER"),
+        tag: "43% Off",
+        sections: ["bestSellers", "trending", "topDeals"],
+        image: "https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg",
         gallery: [
-            makeBookCover("Compound", "Small Habits, Big Results", "#fde047", "#065f46", "#0f766e", "BESTSELLER"),
-            makeBookCover("4-Step Loop", "Cue • Routine • Reward", "#93c5fd", "#134e4a", "#115e59", "KEY FRAMEWORK"),
-            makeBookCover("320 Pages", "Self-Growth • 2026 Print", "#fca5a5", "#1f2937", "#374151", "BACK COVER")
+            "https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg",
+            "https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=700&q=80",
+            "https://images.unsplash.com/photo-1589829085413-56de8ae18c73?w=700&q=80"
         ],
         coverMedia: false,
         variants: { label: "Format", options: ["Paperback", "Hardcover"] },
-        offers: ["Save 42% on National Bestseller"],
-        description: "Actionable blueprint for building lasting daily routines, eliminating digital distractions, and compounding tiny 1% improvements across work, study, and personal health.",
+        offers: ["Save 43% on #1 Global Bestseller"],
+        description: "Proven practical blueprint for building lasting daily routines, breaking bad habits, and compounding tiny 1% improvements across career, study, and personal health.",
         highlights: [
             "320 pages of research-backed habit frameworks",
-            "Includes end-of-chapter 5-minute action checklists",
+            "Includes end-of-chapter practical action checklists",
             "Crisp cream archival paper print quality"
         ],
         specifications: {
-            "Publisher": "Penguin Life",
+            "Author": "James Clear",
+            "Publisher": "Penguin Random House",
             "Pages": "320 Pages",
             "Language": "English",
-            "Binding": "Paperback"
+            "ISBN-13": "978-0735211292"
         },
         inTheBox: ["1 x Paperback Book"],
-        keywords: ["book", "books", "habits", "self help", "productivity", "reading", "focus"],
+        keywords: ["book", "books", "atomic habits", "james clear", "self help", "productivity", "reading"],
         reviews: [
             { id: "r-bk-2", author: "Meghna Kapoor (Sample)", rating: 5, date: "22 Nov 2026", comment: "Easy to read in one weekend and the chapter summaries make it super practical.", helpful: 19 }
+        ]
+    },
+    {
+        id: "book-sapiens-history",
+        name: "Sapiens: A Brief History of Humankind (International Edition)",
+        brand: "Vintage Publishing",
+        category: "books",
+        extraCategories: [],
+        price: 449,
+        mrp: 699,
+        rating: 4.8,
+        reviewsCount: 5120,
+        popularity: 91,
+        createdAt: "2026-11-24",
+        inStock: true,
+        tag: "Top Pick",
+        sections: ["recommended", "recentlyAdded"],
+        image: "https://covers.openlibrary.org/b/isbn/9780062316097-L.jpg",
+        gallery: [
+            "https://covers.openlibrary.org/b/isbn/9780062316097-L.jpg",
+            "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=700&q=80",
+            "https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=700&q=80"
+        ],
+        coverMedia: false,
+        variants: { label: "Format", options: ["Paperback", "Illustrated Hardcover"] },
+        offers: ["36% Off International Bestsellers"],
+        description: "Sweeping, thought-provoking exploration of how Homo sapiens shaped societies, language, commerce, science, and modern civilization across 100,000 years.",
+        highlights: [
+            "512 pages spanning cognitive, agricultural & scientific revolutions",
+            "Translated into 65+ languages worldwide",
+            "Durable matte paperback binding"
+        ],
+        specifications: {
+            "Author": "Yuval Noah Harari",
+            "Publisher": "Vintage Publishing",
+            "Pages": "512 Pages",
+            "Language": "English",
+            "ISBN-13": "978-0062316097"
+        },
+        inTheBox: ["1 x Paperback Book"],
+        keywords: ["book", "books", "sapiens", "history", "harari", "non-fiction", "reading"],
+        reviews: [
+            { id: "r-bk-3", author: "Vivek Malhotra (Sample)", rating: 5, date: "05 Dec 2026", comment: "Fascinating perspective on human history. Clean print and zero damaged corners.", helpful: 15 }
         ]
     },
 
@@ -2106,6 +2130,48 @@ const STORE_PRODUCTS = [
         keywords: ["powerbank", "battery", "magsafe", "apple", "travel", "luggage", "charger", "accessories"],
         reviews: [
             { id: "r-mp-1", author: "Siddharth Rao (Sample)", rating: 4, date: "04 Dec 2026", comment: "Super handy on flights when you don't want dangling cables in your pocket.", helpful: 13 }
+        ]
+    },
+    {
+        id: "cabin-hardshell-trolley",
+        name: "American Tourister Polycarbonate 55cm Cabin Trolley Suitcase",
+        brand: "American Tourister",
+        category: "travel-luggage",
+        extraCategories: [],
+        price: 3699,
+        mrp: 7200,
+        rating: 4.6,
+        reviewsCount: 3140,
+        popularity: 92,
+        createdAt: "2026-11-26",
+        inStock: true,
+        tag: "49% Off",
+        sections: ["bestSellers", "topDeals", "recentlyAdded"],
+        image: "https://images.unsplash.com/photo-1581553680321-4fffae59fccd?w=700&q=80",
+        gallery: [
+            "https://images.unsplash.com/photo-1581553680321-4fffae59fccd?w=700&q=80",
+            "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=700&q=80"
+        ],
+        coverMedia: false,
+        variants: { label: "Size", options: ["Cabin 55cm", "Medium 68cm", "Large 78cm"] },
+        offers: ["Travel Sale: 49% Off + 3-Year International Warranty"],
+        description: "Scratch-resistant polycarbonate hardshell cabin trolley featuring 360-degree whisper spinner wheels, recessed TSA combination lock, multi-stage telescopic handle, and zippered mesh interior dividers.",
+        highlights: [
+            "Lightweight 100% impact-resistant polycarbonate shell",
+            "4 dual-wheel 360° smooth silent spinners",
+            "Built-in 3-digit recessed TSA number lock",
+            "Airline cabin overhead-bin compliant 55cm size"
+        ],
+        specifications: {
+            "Dimensions": "55 × 38 × 23 cm",
+            "Weight": "2.6 kg",
+            "Lock Type": "Recessed TSA Number Lock",
+            "Warranty": "3 Years International"
+        },
+        inTheBox: ["1 x 55cm Hardshell Cabin Suitcase", "Warranty Card"],
+        keywords: ["suitcase", "trolley", "luggage", "travel", "cabin", "american tourister", "bag"],
+        reviews: [
+            { id: "r-tr-1", author: "Aditi Joshi (Sample)", rating: 5, date: "06 Dec 2026", comment: "Glides effortlessly across airport terminals and handles rough baggage handling without dents.", helpful: 21 }
         ]
     }
 ];
