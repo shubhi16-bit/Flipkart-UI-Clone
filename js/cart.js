@@ -161,6 +161,7 @@
         const cart = Store.getCart();
         if (cart.length === 0) return;
         Store.clearBuyNowItem();
+        if (!Store.requireLoginForCheckout("checkout.html?mode=cart")) return;
         window.location.href = "checkout.html?mode=cart";
     }
 

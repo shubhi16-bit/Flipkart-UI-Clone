@@ -128,6 +128,13 @@
         }
     }
 
+    function requireLoginForCheckout(targetUrl) {
+        if (readLoggedInUser()) return true;
+        const dest = targetUrl || "checkout.html?mode=cart";
+        window.location.href = `${LOGIN_PAGE_URL}?reason=checkout&return=${encodeURIComponent(dest)}`;
+        return false;
+    }
+
     function logoutUser() {
         try {
             Object.values(STORAGE_KEYS).forEach((key) => {
@@ -572,6 +579,7 @@
         matchesCategory,
         matchesSearch,
         readLoggedInUser,
+        requireLoginForCheckout,
         logoutUser,
         getCart,
         saveCart,

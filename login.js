@@ -44,6 +44,12 @@ document.addEventListener("DOMContentLoaded", function () {
         messageBox.className = "message " + type;
     }
 
+    // Show helpful prompt when redirected from Checkout or Buy Now
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get("reason") === "checkout") {
+        showMessage("Please log in to continue to checkout.", "info");
+    }
+
     function getSafeReturnUrl() {
         const params = new URLSearchParams(window.location.search);
         const ret = params.get("return");

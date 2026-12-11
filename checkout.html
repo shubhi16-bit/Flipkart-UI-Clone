@@ -23,6 +23,16 @@
             <span class="breadcrumb-current">Checkout</span>
         </nav>
 
+        <!-- LOGIN REQUIRED STATE (for logged-out users) -->
+        <section class="not-found-card" id="checkoutLoginRequired" hidden>
+            <h1>Please Log In to Continue Checkout</h1>
+            <p class="muted-text">Sign in to your account to enter your delivery address and complete your order. Your selected items will be waiting for you.</p>
+            <div class="not-found-actions">
+                <a href="login.html?reason=checkout&return=checkout.html" class="accent-btn" id="checkoutLoginLink" style="text-decoration:none;">Log In to Checkout</a>
+                <a href="index.html" class="secondary-btn" style="text-decoration:none;">Continue Shopping</a>
+            </div>
+        </section>
+
         <!-- EMPTY CHECKOUT STATE -->
         <section class="not-found-card" id="checkoutEmptyState" hidden>
             <h1>No Items Ready for Checkout</h1>
@@ -237,9 +247,9 @@
     <div id="sharedFooterMount"></div>
 
     <script src="js/products-data.js?v=3"></script>
-    <script src="js/store.js?v=5"></script>
-    <script src="js/layout.js?v=5"></script>
-    <script src="js/checkout.js?v=1"></script>
+    <script src="js/store.js?v=6"></script>
+    <script src="js/layout.js?v=6"></script>
+    <script src="js/checkout.js?v=2"></script>
 </body>
 
 </html>

@@ -527,6 +527,7 @@
                 variant: selectedVariant,
                 qty: selectedQty
             });
+            if (!Store.requireLoginForCheckout("checkout.html?mode=buynow")) return;
             window.location.href = "checkout.html?mode=buynow";
         });
 

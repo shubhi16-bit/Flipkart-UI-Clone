@@ -1276,27 +1276,9 @@
         dom.checkoutBtn.addEventListener("click", () => {
             const cart = Store.getCart();
             if (cart.length === 0) return;
-
-            const totals = Store.calculateCartTotals(cart);
-            const newOrder = {
-                id: "FK" + Math.floor(100000 + Math.random() * 900000),
-                date: new Date().toLocaleDateString("en-IN", {
-                    day: "numeric",
-                    month: "short",
-                    year: "numeric"
-                }),
-                itemCount: totals.totalItems,
-                total: totals.grandTotal,
-                items: cart
-            };
-
-            Store.saveOrder(newOrder);
-            Store.clearCart();
-            syncCartBadges(false);
-            renderAllProductViews();
-            renderCartDrawer();
-            closeActiveOverlay();
-            Store.showToast(`Demo Order #${newOrder.id} placed successfully!`);
+            Store.clearBuyNowItem();
+            if (!Store.requireLoginForCheckout("checkout.html?mode=cart")) return;
+            window.location.href = "checkout.html?mode=cart";
         });
 
         // Wishlist Drawer delegation

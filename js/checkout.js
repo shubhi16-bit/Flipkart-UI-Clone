@@ -15,6 +15,8 @@
     let checkoutItems = [];
 
     const dom = {
+        loginRequiredState: document.getElementById("checkoutLoginRequired"),
+        loginLink: document.getElementById("checkoutLoginLink"),
         emptyState: document.getElementById("checkoutEmptyState"),
         form: document.getElementById("checkoutForm"),
         confirmationView: document.getElementById("orderConfirmationView"),
@@ -93,6 +95,20 @@
     }
 
     function renderCheckoutSummary() {
+        const user = Store.readLoggedInUser();
+        if (!user) {
+            const currentCheckoutUrl = isBuyNowMode ? "checkout.html?mode=buynow" : "checkout.html?mode=cart";
+            if (dom.loginLink) {
+                dom.loginLink.href = `${Store.LOGIN_PAGE_URL}?reason=checkout&return=${encodeURIComponent(currentCheckoutUrl)}`;
+            }
+            if (dom.loginRequiredState) dom.loginRequiredState.hidden = false;
+            dom.emptyState.hidden = true;
+            dom.form.hidden = true;
+            dom.confirmationView.hidden = true;
+            return;
+        }
+
+        if (dom.loginRequiredState) dom.loginRequiredState.hidden = true;
         checkoutItems = loadCheckoutItems();
 
         if (checkoutItems.length === 0) {
@@ -227,6 +243,8 @@
 
         dom.form.addEventListener("submit", (e) => {
             e.preventDefault();
+            const currentCheckoutUrl = isBuyNowMode ? "checkout.html?mode=buynow" : "checkout.html?mode=cart";
+            if (!Store.requireLoginForCheckout(currentCheckoutUrl)) return;
             if (checkoutItems.length === 0) return;
 
             const address = validateAddress();
@@ -275,7 +293,12 @@
 
     function init() {
         shell = window.FlipkartLayout.initPageShell({
-            activeCategory: ""
+            activeCategory: "",
+            onStoreChange: () => {
+                if (dom.confirmationView.hidden) {
+                    renderCheckoutSummary();
+                }
+            }
         });
 
         prefillUserAndLocation();
