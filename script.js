@@ -1338,6 +1338,7 @@
     function initBannerCarousel() {
         if (!dom.bannerBoxLeft || !dom.bannerBoxRight) return;
 
+        const sneakersImg = (Store.getProductById("sportz-sneakers") || {}).image || "images/shoes.jpg";
         const macbookImg = (Store.getProductById("macbook-pro-14") || {}).image || "images/electronics.png";
         const microwaveImg = (Store.getProductById("microwave-oven") || {}).image || "images/appliances.png";
 
@@ -1350,7 +1351,7 @@
                 title: "Streetwear Sneakers Fest",
                 price: "From ₹1,299 • Min. 45% Off",
                 sub: "Breathable everyday kicks, running shoes & top brands",
-                image: "images/shoes.jpg",
+                image: sneakersImg,
                 cta: "Shop Sneakers →"
             },
             {
