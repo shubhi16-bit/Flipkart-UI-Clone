@@ -1063,10 +1063,10 @@
             dom.searchInput.focus();
         });
 
-        // Login / Profile button -> login.html when logged out, profile.html when logged in
+        // Login / Profile / Admin button -> login.html when logged out, admin.html for admin, profile.html for customer
         dom.loginBtn.addEventListener("click", () => {
             if (state.user) {
-                window.location.href = "profile.html";
+                window.location.href = Store.isAdmin(state.user) ? "admin.html" : "profile.html";
             } else {
                 window.location.href = Store.LOGIN_PAGE_URL;
             }
@@ -1493,6 +1493,15 @@
         renderFeaturedBrands();
         renderAllProductViews();
         initEventListeners();
+
+        // Notify if redirected from admin.html as a non-admin customer
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get("notice") === "admin_denied") {
+            Store.showToast("Admin access is restricted to administrator accounts.");
+            if (window.history && window.history.replaceState) {
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }
+        }
 
         // Keep homepage UI in sync if navigated back via browser history / bfcache after logout
         window.addEventListener("pageshow", () => {

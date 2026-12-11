@@ -653,7 +653,7 @@
         });
 
         loginBtn.addEventListener("click", () => {
-            if (currentUser) window.location.href = "profile.html";
+            if (currentUser) window.location.href = Store.isAdmin(currentUser) ? "admin.html" : "profile.html";
             else window.location.href = Store.LOGIN_PAGE_URL;
         });
 

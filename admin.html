@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard — Flipkart</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffe500'/%3E%3Ctext x='16' y='24' text-anchor='middle' font-family='Arial,sans-serif' font-size='22' font-weight='900' font-style='italic' fill='%232874f0'%3Ef%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css?v=8">
+    <style>
+        body { background: #f1f3f6; margin: 0; font-family: "Inter", "Segoe UI", Arial, sans-serif; color: #212121; }
+        .admin-topbar { background: #2874f0; color: #fff; height: 56px; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; box-shadow: 0 1px 4px rgba(0,0,0,0.12); }
+        .admin-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; color: #fff; text-decoration: none; }
+        .admin-brand-f { width: 26px; height: 26px; border-radius: 4px; background: #ffe500; color: #2874f0; display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-style: italic; }
+        .admin-topbar-actions { display: flex; align-items: center; gap: 14px; font-size: 13px; }
+        .admin-btn { padding: 7px 14px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.35); background: transparent; color: #fff; font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none; }
+        .admin-btn:hover { background: rgba(255,255,255,0.12); }
+        .admin-shell { max-width: 1180px; margin: 24px auto; padding: 0 20px; }
+        .admin-welcome-card { background: #fff; border: 1px solid #e0e0e0; border-radius: 4px; padding: 24px; }
+        .admin-welcome-card h1 { margin: 0 0 8px; font-size: 20px; }
+        .admin-welcome-card p { margin: 0; color: #616161; font-size: 14px; }
+    </style>
+</head>
+
+<body>
+    <header class="admin-topbar">
+        <a href="admin.html" class="admin-brand">
+            <span class="admin-brand-f">f</span>
+            <span>Flipkart Admin</span>
+        </a>
+        <div class="admin-topbar-actions">
+            <span id="adminUserLabel">Admin</span>
+            <a href="index.html" class="admin-btn">View Storefront</a>
+            <button type="button" class="admin-btn" id="adminLogoutBtn">Logout</button>
+        </div>
+    </header>
+
+    <main class="admin-shell">
+        <section class="admin-welcome-card">
+            <h1 id="adminWelcomeTitle">Admin Dashboard</h1>
+            <p id="adminWelcomeMeta">Authorized administrator session active.</p>
+        </section>
+    </main>
+
+    <script src="js/products-data.js?v=5"></script>
+    <script src="js/store.js?v=9"></script>
+    <script>
+        (function () {
+            const Store = window.FlipkartStore;
+            const admin = Store && Store.requireAdmin();
+            if (!admin) return;
+            const label = document.getElementById("adminUserLabel");
+            const meta = document.getElementById("adminWelcomeMeta");
+            if (label) label.textContent = `${admin.name} (${admin.userId})`;
+            if (meta) meta.textContent = `Signed in as ${admin.email} • Role: ${admin.role} • ID: ${admin.userId}`;
+            const logoutBtn = document.getElementById("adminLogoutBtn");
+            if (logoutBtn) {
+                logoutBtn.addEventListener("click", function () {
+                    Store.logoutUser();
+                    window.location.href = "login.html";
+                });
+            }
+        })();
+    </script>
+</body>
+
+</html>

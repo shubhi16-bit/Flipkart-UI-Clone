@@ -8,15 +8,44 @@
    show/hide password toggle, and return URL redirect.
 ========================================================= */
 
-const DEMO_USERS = [
-    { username: "admin", email: "admin@flipkart.com", name: "Admin", password: "admin123" },
-    { username: "student", email: "student@flipkart.com", name: "Student", password: "student123" },
-    { username: "user", email: "user@flipkart.com", name: "User", password: "user123" }
+const ACCOUNTS = [
+    { userId: "usr-admin", username: "admin", email: "admin@flipkart.com", name: "Admin", password: "admin123", role: "admin" },
+    { userId: "usr-student", username: "student", email: "student@flipkart.com", name: "Student", password: "student123", role: "customer" },
+    { userId: "usr-user", username: "user", email: "user@flipkart.com", name: "User", password: "user123", role: "customer" }
 ];
 
 const LOGGED_IN_USER_KEY = "loggedInUser";
 const USER_META_KEY = "flipkart_clone_user_meta";
+const USERS_REGISTRY_KEY = "flipkart_clone_users";
 const REMEMBERED_USER_KEY = "flipkart_clone_remembered_user";
+
+function makeCustomerUserId(identifier) {
+    const clean = String(identifier || "").trim().toLowerCase();
+    const slug = clean.replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    return "usr-" + (slug || "customer");
+}
+
+function recordUserInRegistry(meta) {
+    try {
+        const raw = localStorage.getItem(USERS_REGISTRY_KEY);
+        const list = raw ? JSON.parse(raw) : [];
+        const users = Array.isArray(list) ? list : [];
+        const idx = users.findIndex(function (u) { return u && u.userId === meta.userId; });
+        const entry = {
+            userId: meta.userId,
+            username: meta.username,
+            name: meta.name,
+            email: meta.email,
+            role: meta.role,
+            lastLogin: new Date().toISOString()
+        };
+        if (idx >= 0) users[idx] = Object.assign({}, users[idx], entry);
+        else users.push(entry);
+        localStorage.setItem(USERS_REGISTRY_KEY, JSON.stringify(users));
+    } catch (err) {
+        // Ignore storage errors
+    }
+}
 
 document.addEventListener("DOMContentLoaded", function () {
     const loginForm = document.getElementById("loginForm");
@@ -44,16 +73,29 @@ document.addEventListener("DOMContentLoaded", function () {
         messageBox.className = "message " + type;
     }
 
-    // Show helpful prompt when redirected from Checkout or Buy Now
+    // Show helpful prompt when redirected from Checkout, Flight Booking, or Admin Guard
     const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get("reason") === "checkout") {
+    const reason = urlParams.get("reason");
+    if (reason === "checkout") {
         showMessage("Please log in to continue to checkout.", "info");
+    } else if (reason === "flight") {
+        showMessage("Please log in to continue booking your flight.", "info");
+    } else if (reason === "admin") {
+        showMessage("Please sign in with an Admin account to access the Admin Dashboard.", "info");
     }
 
-    function getSafeReturnUrl() {
+    function getSafeReturnUrl(role) {
         const params = new URLSearchParams(window.location.search);
         const ret = params.get("return");
-        if (ret && /^[a-zA-Z0-9._-]+\.html(\?.*)?$/.test(ret)) {
+        const isSafe = Boolean(ret && /^[a-zA-Z0-9._-]+\.html(\?.*)?$/.test(ret));
+
+        if (role === "admin") {
+            if (isSafe) return ret;
+            return "admin.html";
+        }
+
+        // Customers must never be redirected to admin.html
+        if (isSafe && !/^admin\.html(\?|$)/i.test(ret)) {
             return ret;
         }
         return "index.html";
@@ -88,8 +130,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-        // 1. Check predefined demo accounts first (by username or email)
-        const matchedDemo = DEMO_USERS.find(function (u) {
+        // 1. Check built-in accounts first (by username or email)
+        const matchedAccount = ACCOUNTS.find(function (u) {
             return (
                 (u.username.toLowerCase() === enteredIdentifier.toLowerCase() ||
                     u.email.toLowerCase() === enteredIdentifier.toLowerCase()) &&
@@ -99,22 +141,31 @@ document.addEventListener("DOMContentLoaded", function () {
 
         let sessionMeta = null;
 
-        if (matchedDemo) {
+        if (matchedAccount) {
             sessionMeta = {
-                username: matchedDemo.username,
-                name: matchedDemo.name,
-                email: matchedDemo.email
+                userId: matchedAccount.userId,
+                username: matchedAccount.username,
+                name: matchedAccount.name,
+                email: matchedAccount.email,
+                role: matchedAccount.role
             };
         } else if (emailRegex.test(enteredIdentifier)) {
             if (enteredPassword.length < 6) {
                 showMessage("Password must be at least 6 characters long.", "error");
                 return;
             }
+            const cleanEmail = enteredIdentifier.toLowerCase();
+            if (cleanEmail === "admin@flipkart.com") {
+                showMessage("Invalid password for Admin account.", "error");
+                return;
+            }
             const baseName = enteredIdentifier.split("@")[0].replace(/[^a-zA-Z0-9 ]/g, " ").trim() || "Shopper";
             sessionMeta = {
-                username: enteredIdentifier,
+                userId: makeCustomerUserId(cleanEmail),
+                username: cleanEmail,
                 name: baseName.charAt(0).toUpperCase() + baseName.slice(1),
-                email: enteredIdentifier
+                email: cleanEmail,
+                role: "customer"
             };
         } else {
             showMessage("Invalid Email/Username or Password. Please check your credentials and try again.", "error");
@@ -131,12 +182,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
             localStorage.setItem(LOGGED_IN_USER_KEY, sessionMeta.username);
             localStorage.setItem(USER_META_KEY, JSON.stringify(sessionMeta));
+            recordUserInRegistry(sessionMeta);
         } catch (err) {
             // Ignore storage errors
         }
 
         showMessage(`Welcome back, ${sessionMeta.name}! Redirecting...`, "success");
-        const target = getSafeReturnUrl();
+        const target = getSafeReturnUrl(sessionMeta.role);
         setTimeout(function () {
             window.location.href = target;
         }, 350);

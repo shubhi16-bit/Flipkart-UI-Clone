@@ -18,7 +18,8 @@
         reviews: "flipkart_clone_reviews",
         helpfulVotes: "flipkart_clone_helpful_votes",
         buyNow: "flipkart_clone_buy_now",
-        banners: "flipkart_clone_banners"
+        banners: "flipkart_clone_banners",
+        users: "flipkart_clone_users"
     };
 
     const DEFAULT_BANNERS = [
@@ -139,7 +140,53 @@
         return haystack.includes(query);
     }
 
-    /* ================= USER AUTH (DEMO) ================= */
+    /* ================= USER AUTH & ROLES ================= */
+    function makeUserId(identifier) {
+        const clean = String(identifier || "").trim().toLowerCase();
+        if (!clean) return "usr-guest";
+        if (clean === "admin" || clean === "admin@flipkart.com") return "usr-admin";
+        if (clean === "student" || clean === "student@flipkart.com") return "usr-student";
+        if (clean === "user" || clean === "user@flipkart.com") return "usr-user";
+        const slug = clean.replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+        return "usr-" + (slug || "customer");
+    }
+
+    function deriveRole(identifier, meta) {
+        if (meta && (meta.role === "admin" || meta.role === "customer")) {
+            return meta.role;
+        }
+        const lower = String(identifier || "").trim().toLowerCase();
+        if (lower === "admin" || lower === "admin@flipkart.com") {
+            return "admin";
+        }
+        return "customer";
+    }
+
+    function getRegisteredUsers() {
+        const list = readStorage(STORAGE_KEYS.users, []);
+        return Array.isArray(list) ? list : [];
+    }
+
+    function recordUserProfile(userMeta) {
+        if (!userMeta || !userMeta.userId) return;
+        const users = getRegisteredUsers();
+        const idx = users.findIndex((u) => u && u.userId === userMeta.userId);
+        const record = {
+            userId: userMeta.userId,
+            username: userMeta.username,
+            name: userMeta.name,
+            email: userMeta.email,
+            role: userMeta.role || "customer",
+            lastLogin: new Date().toISOString()
+        };
+        if (idx >= 0) {
+            users[idx] = { ...users[idx], ...record };
+        } else {
+            users.push(record);
+        }
+        writeStorage(STORAGE_KEYS.users, users);
+    }
+
     function readLoggedInUser() {
         try {
             localStorage.removeItem("flipkart_clone_user");
@@ -147,21 +194,50 @@
             if (!username || !username.trim()) return null;
             const clean = username.trim();
             const meta = readStorage(STORAGE_KEYS.userMeta, null);
+            const metaMatches = Boolean(meta && meta.username && meta.username.toLowerCase() === clean.toLowerCase());
             const displayName =
-                (meta && meta.username === clean && meta.name) ||
+                (metaMatches && meta.name) ||
                 clean.charAt(0).toUpperCase() + clean.slice(1);
             const email =
-                (meta && meta.username === clean && meta.email) ||
+                (metaMatches && meta.email) ||
                 (clean.includes("@") ? clean : `${clean}@flipkart.com`);
+            const role = deriveRole(clean, metaMatches ? meta : null);
+            const userId = (metaMatches && meta.userId) || makeUserId(clean);
             return {
+                id: userId,
+                userId,
                 name: displayName,
                 username: clean,
                 email,
+                role,
                 identifier: clean.includes("@") ? clean : `Signed in as @${clean}`
             };
         } catch (err) {
             return null;
         }
+    }
+
+    function isAdmin(user) {
+        const target = user !== undefined ? user : readLoggedInUser();
+        return Boolean(target && target.role === "admin");
+    }
+
+    function isCustomer(user) {
+        const target = user !== undefined ? user : readLoggedInUser();
+        return Boolean(target && target.role === "customer");
+    }
+
+    function requireAdmin() {
+        const user = readLoggedInUser();
+        if (!user) {
+            window.location.href = `${LOGIN_PAGE_URL}?reason=admin&return=admin.html`;
+            return null;
+        }
+        if (user.role !== "admin") {
+            window.location.href = "index.html?notice=admin_denied";
+            return null;
+        }
+        return user;
     }
 
     function requireLoginForCheckout(targetUrl) {
@@ -171,22 +247,20 @@
         return false;
     }
 
+    function requireLoginForFlightBooking(targetUrl) {
+        if (readLoggedInUser()) return true;
+        const dest = targetUrl || "travel.html";
+        window.location.href = `${LOGIN_PAGE_URL}?reason=flight&return=${encodeURIComponent(dest)}`;
+        return false;
+    }
+
     function logoutUser() {
         try {
-            Object.values(STORAGE_KEYS).forEach((key) => {
-                localStorage.removeItem(key);
-            });
-            localStorage.removeItem("flipkart_clone_remembered_user");
+            // Clear active session keys only — never delete saved products, banners, offers, orders, or bookings
+            localStorage.removeItem(STORAGE_KEYS.user);
+            localStorage.removeItem(STORAGE_KEYS.userMeta);
+            localStorage.removeItem(STORAGE_KEYS.buyNow);
             localStorage.removeItem("flipkart_clone_user");
-            // Clear any additional app-prefixed keys so every detail returns to default
-            const toRemove = [];
-            for (let i = 0; i < localStorage.length; i += 1) {
-                const k = localStorage.key(i);
-                if (k && (k.startsWith("flipkart_clone_") || k === "loggedInUser")) {
-                    toRemove.push(k);
-                }
-            }
-            toRemove.forEach((k) => localStorage.removeItem(k));
             sessionStorage.clear();
         } catch (err) {
             // Ignore
@@ -638,8 +712,15 @@
         getDefaultVariant,
         matchesCategory,
         matchesSearch,
+        makeUserId,
+        getRegisteredUsers,
+        recordUserProfile,
         readLoggedInUser,
+        isAdmin,
+        isCustomer,
+        requireAdmin,
         requireLoginForCheckout,
+        requireLoginForFlightBooking,
         logoutUser,
         getCart,
         saveCart,
