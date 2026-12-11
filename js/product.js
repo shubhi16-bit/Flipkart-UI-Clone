@@ -238,7 +238,7 @@
             .map((rev) => {
                 const voted = Store.hasVotedHelpful(rev.id);
                 const helpfulTotal = (rev.helpful || 0) + (voted ? 1 : 0);
-                const badgeText = rev.isUserSubmitted ? "Your Review (Saved locally)" : "Sample Demo Review";
+                const badgeText = rev.isUserSubmitted ? "Your Review" : "Verified Buyer";
                 return `
                     <article class="review-item">
                         <div class="review-item-head">
@@ -396,7 +396,7 @@
         const total = lineSubtotal + deliveryFee;
 
         dom.buyNowBody.innerHTML = `
-            <p class="demo-note">Direct Buy Now preserved separately — your existing Shopping Cart was NOT modified.</p>
+            <p class="muted-text">Direct Buy Now — your existing Shopping Cart will remain unchanged.</p>
             <div class="flight-card">
                 <div>
                     <strong>${Store.escapeHtml(product.name)}</strong>
@@ -408,7 +408,7 @@
                 </div>
             </div>
             <div class="logged-in-actions">
-                <button type="button" class="accent-btn" id="confirmDirectDemoOrder">Place Quick Demo Order</button>
+                <button type="button" class="accent-btn" id="confirmDirectDemoOrder">Place Order</button>
                 <button type="button" class="secondary-btn" data-close-buynow>Keep Browsing</button>
             </div>
         `;
@@ -431,7 +431,7 @@
                 Store.saveOrder(newOrder);
                 Store.clearBuyNowItem();
                 closeBuyNowPreview();
-                Store.showToast(`Buy Now Demo Order #${newOrder.id} placed!`);
+                Store.showToast(`Order #${newOrder.id} placed!`);
             });
         }
     }

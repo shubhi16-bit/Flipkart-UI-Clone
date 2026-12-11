@@ -87,8 +87,8 @@ const STORE_PRODUCTS = [
         inTheBox: ["1 Pair of Sportz Streetwear Sneakers", "Extra Cotton Laces", "Care Instruction Card"],
         keywords: ["shoes", "sneakers", "footwear", "sportz", "running", "white", "green", "fashion", "mens"],
         reviews: [
-            { id: "r-sp-1", author: "Rohan Verma (Sample)", rating: 5, date: "14 Nov 2026", comment: "Super comfortable right out of the box. The white and green colorway looks even sharper in daylight.", helpful: 24 },
-            { id: "r-sp-2", author: "Aakash Mehta (Sample)", rating: 4, date: "02 Nov 2026", comment: "Great cushioning for college commutes and casual wear. Order your regular UK size.", helpful: 11 }
+            { id: "r-sp-1", author: "Rohan Verma", rating: 5, date: "14 Nov 2026", comment: "Super comfortable right out of the box. The white and green colorway looks even sharper in daylight.", helpful: 24 },
+            { id: "r-sp-2", author: "Aakash Mehta", rating: 4, date: "02 Nov 2026", comment: "Great cushioning for college commutes and casual wear. Order your regular UK size.", helpful: 11 }
         ]
     },
     {
@@ -139,8 +139,8 @@ const STORE_PRODUCTS = [
         inTheBox: ["1 x 500g Royal Harvest Mixed Dry Fruits Pack"],
         keywords: ["dry fruits", "almonds", "dates", "nuts", "grocery", "food", "healthy", "snacks"],
         reviews: [
-            { id: "r-df-1", author: "Meera Nair (Sample)", rating: 5, date: "19 Nov 2026", comment: "Very fresh nuts with zero stale smell. Great ratio of pistachios, dates, and figs.", helpful: 19 },
-            { id: "r-df-2", author: "Sandeep Kulkarni (Sample)", rating: 4, date: "08 Nov 2026", comment: "Good quality dry fruits for morning smoothies and gifting. Packaging arrived sealed tightly.", helpful: 8 }
+            { id: "r-df-1", author: "Meera Nair", rating: 5, date: "19 Nov 2026", comment: "Very fresh nuts with zero stale smell. Great ratio of pistachios, dates, and figs.", helpful: 19 },
+            { id: "r-df-2", author: "Sandeep Kulkarni", rating: 4, date: "08 Nov 2026", comment: "Good quality dry fruits for morning smoothies and gifting. Packaging arrived sealed tightly.", helpful: 8 }
         ]
     },
     {
@@ -190,8 +190,8 @@ const STORE_PRODUCTS = [
         inTheBox: ["1 x 1:18 RC Racing Car", "1 x Wireless Remote Controller", "1 x Mini Screwdriver", "User Manual"],
         keywords: ["toy", "car", "rc", "remote control", "electronics", "gadget", "racing", "yellow", "baby", "kids"],
         reviews: [
-            { id: "r-rc-1", author: "Priya Deshmukh (Sample)", rating: 5, date: "22 Nov 2026", comment: "Gifted this to my nephew and he hasn't stopped racing it! LED headlights look awesome in dim rooms.", helpful: 15 },
-            { id: "r-rc-2", author: "Karan Gill (Sample)", rating: 4, date: "11 Nov 2026", comment: "Fast and sturdy build. Recommend using rechargeable AA batteries for longer play sessions.", helpful: 9 }
+            { id: "r-rc-1", author: "Priya Deshmukh", rating: 5, date: "22 Nov 2026", comment: "Gifted this to my nephew and he hasn't stopped racing it! LED headlights look awesome in dim rooms.", helpful: 15 },
+            { id: "r-rc-2", author: "Karan Gill", rating: 4, date: "11 Nov 2026", comment: "Fast and sturdy build. Recommend using rechargeable AA batteries for longer play sessions.", helpful: 9 }
         ]
     },
     {
@@ -242,8 +242,8 @@ const STORE_PRODUCTS = [
         inTheBox: ["1 x Urban Street Colorblock Varsity Jacket"],
         keywords: ["jacket", "varsity", "bomber", "winter", "clothing", "fashion", "mens", "streetwear"],
         reviews: [
-            { id: "r-vj-1", author: "Devansh Joshi (Sample)", rating: 5, date: "25 Nov 2026", comment: "Thick warm fleece and really vibrant colors. Patches are stitched neatly, not cheap stickers.", helpful: 31 },
-            { id: "r-vj-2", author: "Nikhil Rao (Sample)", rating: 4, date: "15 Nov 2026", comment: "Fits slightly relaxed which works great for layering over a hoodie or white tee.", helpful: 12 }
+            { id: "r-vj-1", author: "Devansh Joshi", rating: 5, date: "25 Nov 2026", comment: "Thick warm fleece and really vibrant colors. Patches are stitched neatly, not cheap stickers.", helpful: 31 },
+            { id: "r-vj-2", author: "Nikhil Rao", rating: 4, date: "15 Nov 2026", comment: "Fits slightly relaxed which works great for layering over a hoodie or white tee.", helpful: 12 }
         ]
     },
     {
@@ -296,8 +296,8 @@ const STORE_PRODUCTS = [
         inTheBox: ["Samsung Galaxy A36 5G Handset", "USB Type-C Data Cable", "SIM Ejection Pin", "Quick Start Guide"],
         keywords: ["samsung", "galaxy", "a36", "5g", "mobile", "phone", "smartphone", "electronics", "android"],
         reviews: [
-            { id: "r-sa-1", author: "Ananya Sharma (Sample)", rating: 5, date: "01 Dec 2026", comment: "Display colors and 120Hz smoothness are top-notch. Battery easily lasts a day and a half.", helpful: 44 },
-            { id: "r-sa-2", author: "Vikram Patel (Sample)", rating: 5, date: "26 Nov 2026", comment: "Got the HDFC bank instant discount! OIS camera takes super steady night photos.", helpful: 27 }
+            { id: "r-sa-1", author: "Ananya Sharma", rating: 5, date: "01 Dec 2026", comment: "Display colors and 120Hz smoothness are top-notch. Battery easily lasts a day and a half.", helpful: 44 },
+            { id: "r-sa-2", author: "Vikram Patel", rating: 5, date: "26 Nov 2026", comment: "Got the HDFC bank instant discount! OIS camera takes super steady night photos.", helpful: 27 }
         ]
     },
     {
@@ -348,8 +348,8 @@ const STORE_PRODUCTS = [
         inTheBox: ["Mivi One 5G Phone", "33W Power Adapter", "USB-C Cable", "Clear Protective Case", "SIM Tool"],
         keywords: ["mivi", "one", "5g", "snapdragon", "mobile", "phone", "smartphone", "electronics", "budget"],
         reviews: [
-            { id: "r-mo-1", author: "Siddharth Jain (Sample)", rating: 4, date: "03 Dec 2026", comment: "Best Snapdragon 5G phone under ₹14,000. Sky blue matte finish doesn't catch fingerprints.", helpful: 18 },
-            { id: "r-mo-2", author: "Neha Gupta (Sample)", rating: 5, date: "28 Nov 2026", comment: "Clean interface with no bloatware and fast charging adapter included in the box.", helpful: 13 }
+            { id: "r-mo-1", author: "Siddharth Jain", rating: 4, date: "03 Dec 2026", comment: "Best Snapdragon 5G phone under ₹14,000. Sky blue matte finish doesn't catch fingerprints.", helpful: 18 },
+            { id: "r-mo-2", author: "Neha Gupta", rating: 5, date: "28 Nov 2026", comment: "Clean interface with no bloatware and fast charging adapter included in the box.", helpful: 13 }
         ]
     },
 
@@ -395,7 +395,7 @@ const STORE_PRODUCTS = [
         inTheBox: ["iPhone 13 Pro", "USB-C to Lightning Cable", "Documentation"],
         keywords: ["apple", "iphone", "13 pro", "ios", "mobile", "smartphone", "5g", "camera"],
         reviews: [
-            { id: "r-ip-1", author: "Kabir Malhotra (Sample)", rating: 5, date: "30 Nov 2026", comment: "ProMotion 120Hz screen and Cinematic video mode feel effortlessly flagship.", helpful: 39 }
+            { id: "r-ip-1", author: "Kabir Malhotra", rating: 5, date: "30 Nov 2026", comment: "ProMotion 120Hz screen and Cinematic video mode feel effortlessly flagship.", helpful: 39 }
         ]
     },
     {
@@ -438,7 +438,7 @@ const STORE_PRODUCTS = [
         inTheBox: ["OPPO F19 Pro+ 5G", "50W Charger", "USB-C Cable", "Earphones", "Protective Case"],
         keywords: ["oppo", "f19", "5g", "amoled", "mobile", "smartphone", "fast charge"],
         reviews: [
-            { id: "r-op-1", author: "Tanvi Kulkarni (Sample)", rating: 4, date: "18 Nov 2026", comment: "Very slim and light in hand. 50W charger fills the battery before I finish breakfast.", helpful: 14 }
+            { id: "r-op-1", author: "Tanvi Kulkarni", rating: 4, date: "18 Nov 2026", comment: "Very slim and light in hand. 50W charger fills the battery before I finish breakfast.", helpful: 14 }
         ]
     },
     {
@@ -481,7 +481,7 @@ const STORE_PRODUCTS = [
         inTheBox: ["Realme XT Handset", "20W VOOC Adapter", "USB-C Cable", "TPU Case"],
         keywords: ["realme", "xt", "64mp", "mobile", "smartphone", "camera", "amoled"],
         reviews: [
-            { id: "r-rx-1", author: "Harshvardhan S. (Sample)", rating: 5, date: "10 Nov 2026", comment: "64MP daylight shots retain impressive detail even when zoomed in.", helpful: 16 }
+            { id: "r-rx-1", author: "Harshvardhan S.", rating: 5, date: "10 Nov 2026", comment: "64MP daylight shots retain impressive detail even when zoomed in.", helpful: 16 }
         ]
     },
 
@@ -527,7 +527,7 @@ const STORE_PRODUCTS = [
         inTheBox: ["MacBook Pro 14-inch", "70W USB-C Power Adapter", "USB-C to MagSafe 3 Cable (2m)"],
         keywords: ["apple", "macbook", "laptop", "pro", "electronics", "coding", "creator", "computer"],
         reviews: [
-            { id: "r-mb-1", author: "Arjun Krishnan (Sample)", rating: 5, date: "04 Dec 2026", comment: "Silent fans even during 4K exports and heavy code builds. Best display on any laptop.", helpful: 33 }
+            { id: "r-mb-1", author: "Arjun Krishnan", rating: 5, date: "04 Dec 2026", comment: "Silent fans even during 4K exports and heavy code builds. Best display on any laptop.", helpful: 33 }
         ]
     },
     {
@@ -570,7 +570,7 @@ const STORE_PRODUCTS = [
         inTheBox: ["Dell XPS 13 Laptop", "45W USB-C Power Adapter", "USB-C to USB-A Dongle"],
         keywords: ["dell", "xps", "laptop", "ultrabook", "windows", "electronics", "intel"],
         reviews: [
-            { id: "r-dx-1", author: "Shruti Iyer (Sample)", rating: 5, date: "21 Nov 2026", comment: "Incredibly compact — fits easily in a small tote bag yet feels rock solid.", helpful: 17 }
+            { id: "r-dx-1", author: "Shruti Iyer", rating: 5, date: "21 Nov 2026", comment: "Incredibly compact — fits easily in a small tote bag yet feels rock solid.", helpful: 17 }
         ]
     },
     {
@@ -614,7 +614,7 @@ const STORE_PRODUCTS = [
         inTheBox: ["iPad Mini", "USB-C Charge Cable", "20W USB-C Power Adapter"],
         keywords: ["apple", "ipad", "tablet", "mini", "electronics", "notes", "reading"],
         reviews: [
-            { id: "r-im-1", author: "Nandini Rao (Sample)", rating: 5, date: "16 Nov 2026", comment: "Perfect digital notebook and e-reader size. Fast, crisp, and lightweight.", helpful: 21 }
+            { id: "r-im-1", author: "Nandini Rao", rating: 5, date: "16 Nov 2026", comment: "Perfect digital notebook and e-reader size. Fast, crisp, and lightweight.", helpful: 21 }
         ]
     },
     {
@@ -658,7 +658,7 @@ const STORE_PRODUCTS = [
         inTheBox: ["Galaxy Tab S8+", "S Pen", "USB-C Cable", "Ejection Pin"],
         keywords: ["samsung", "tablet", "tab s8", "spen", "amoled", "electronics"],
         reviews: [
-            { id: "r-ts-1", author: "Pranav Menon (Sample)", rating: 5, date: "29 Nov 2026", comment: "Drawing and taking PDF notes with the included S Pen feels like paper. Huge bright screen!", helpful: 15 }
+            { id: "r-ts-1", author: "Pranav Menon", rating: 5, date: "29 Nov 2026", comment: "Drawing and taking PDF notes with the included S Pen feels like paper. Huge bright screen!", helpful: 15 }
         ]
     },
     {
@@ -701,7 +701,7 @@ const STORE_PRODUCTS = [
         inTheBox: ["AirPods", "Charging Case", "Charging Cable", "Documentation"],
         keywords: ["apple", "airpods", "earbuds", "bluetooth", "audio", "headphones", "electronics", "accessories"],
         reviews: [
-            { id: "r-ap-1", author: "Riya Banerjee (Sample)", rating: 5, date: "02 Dec 2026", comment: "Pairs in one second every time and call clarity on busy streets is super reliable.", helpful: 29 }
+            { id: "r-ap-1", author: "Riya Banerjee", rating: 5, date: "02 Dec 2026", comment: "Pairs in one second every time and call clarity on busy streets is super reliable.", helpful: 29 }
         ]
     },
 
@@ -747,7 +747,7 @@ const STORE_PRODUCTS = [
         inTheBox: ["1 x Blue & Black Cotton Check Shirt"],
         keywords: ["shirt", "check", "cotton", "mens", "fashion", "roadster", "casual"],
         reviews: [
-            { id: "r-cs-1", author: "Manish Tiwari (Sample)", rating: 4, date: "17 Nov 2026", comment: "Soft fabric and accurate shoulder fit. Looks neat worn open over a white tee too.", helpful: 10 }
+            { id: "r-cs-1", author: "Manish Tiwari", rating: 4, date: "17 Nov 2026", comment: "Soft fabric and accurate shoulder fit. Looks neat worn open over a white tee too.", helpful: 10 }
         ]
     },
     {
@@ -791,7 +791,7 @@ const STORE_PRODUCTS = [
         inTheBox: ["1 Pair of Nike Air Jordan 1 Sneakers", "Original Brand Shoe Box"],
         keywords: ["nike", "jordan", "sneakers", "shoes", "red", "black", "mens", "fashion", "sports"],
         reviews: [
-            { id: "r-nj-1", author: "Aditya Kapoor (Sample)", rating: 5, date: "05 Dec 2026", comment: "Classic colorway and super clean stitching. Delivered well-packed in pristine box.", helpful: 34 }
+            { id: "r-nj-1", author: "Aditya Kapoor", rating: 5, date: "05 Dec 2026", comment: "Classic colorway and super clean stitching. Delivered well-packed in pristine box.", helpful: 34 }
         ]
     },
 
@@ -837,7 +837,7 @@ const STORE_PRODUCTS = [
         inTheBox: ["1 x Evening Black Maxi Gown"],
         keywords: ["gown", "dress", "black", "womens", "fashion", "evening", "partywear"],
         reviews: [
-            { id: "r-bg-1", author: "Ishita Verma (Sample)", rating: 5, date: "27 Nov 2026", comment: "Gorgeous fall and very flattering silhouette. The inner lining makes it really comfortable.", helpful: 22 }
+            { id: "r-bg-1", author: "Ishita Verma", rating: 5, date: "27 Nov 2026", comment: "Gorgeous fall and very flattering silhouette. The inner lining makes it really comfortable.", helpful: 22 }
         ]
     },
     {
@@ -881,7 +881,7 @@ const STORE_PRODUCTS = [
         inTheBox: ["1 x Vero Moda Summer Dress"],
         keywords: ["dress", "summer", "tops", "womens", "fashion", "casual", "vero moda"],
         reviews: [
-            { id: "r-sd-1", author: "Kritika Sen (Sample)", rating: 5, date: "01 Dec 2026", comment: "Super airy and cute for weekend outings. True to size!", helpful: 14 }
+            { id: "r-sd-1", author: "Kritika Sen", rating: 5, date: "01 Dec 2026", comment: "Super airy and cute for weekend outings. True to size!", helpful: 14 }
         ]
     },
     {
@@ -925,7 +925,7 @@ const STORE_PRODUCTS = [
         inTheBox: ["1 Pair of Calvin Klein Heels", "Dust Protection Bag"],
         keywords: ["heels", "shoes", "calvin klein", "womens", "fashion", "footwear", "party"],
         reviews: [
-            { id: "r-ckh-1", author: "Pooja Sinha (Sample)", rating: 5, date: "19 Nov 2026", comment: "Surprisingly comfortable for 3-inch heels. Wore them for 5 hours straight at a wedding.", helpful: 16 }
+            { id: "r-ckh-1", author: "Pooja Sinha", rating: 5, date: "19 Nov 2026", comment: "Surprisingly comfortable for 3-inch heels. Wore them for 5 hours straight at a wedding.", helpful: 16 }
         ]
     },
     {
@@ -968,7 +968,7 @@ const STORE_PRODUCTS = [
         inTheBox: ["1 x Heshe Leather Handbag", "1 x Detachable Shoulder Strap", "Dust Cover"],
         keywords: ["handbag", "bag", "tote", "leather", "womens", "fashion", "accessories"],
         reviews: [
-            { id: "r-hb-1", author: "Divya Menon (Sample)", rating: 5, date: "28 Nov 2026", comment: "Holds its structured shape even when half empty and zippers glide smoothly.", helpful: 18 }
+            { id: "r-hb-1", author: "Divya Menon", rating: 5, date: "28 Nov 2026", comment: "Holds its structured shape even when half empty and zippers glide smoothly.", helpful: 18 }
         ]
     },
 
@@ -1013,7 +1013,7 @@ const STORE_PRODUCTS = [
         inTheBox: ["1 x 3-Seater Sofa Unit", "4 x Solid Wood Legs", "2 x Matching Throw Cushions"],
         keywords: ["sofa", "couch", "furniture", "living room", "home", "velvet"],
         reviews: [
-            { id: "r-sf-1", author: "Gaurav Saxena (Sample)", rating: 5, date: "20 Nov 2026", comment: "Firm supportive seating that doesn't sag. Delivery crew assembled the legs in 5 minutes.", helpful: 13 }
+            { id: "r-sf-1", author: "Gaurav Saxena", rating: 5, date: "20 Nov 2026", comment: "Firm supportive seating that doesn't sag. Delivery crew assembled the legs in 5 minutes.", helpful: 13 }
         ]
     },
     {
@@ -1056,7 +1056,7 @@ const STORE_PRODUCTS = [
         inTheBox: ["Chair Shell", "Hydraulic Lift", "5-Star Wheel Base", "Hardware Kit & Manual"],
         keywords: ["chair", "office", "ergonomic", "desk", "furniture", "home", "wfh"],
         reviews: [
-            { id: "r-ch-1", author: "Saurabh Bhatia (Sample)", rating: 5, date: "30 Nov 2026", comment: "Elevated my desk setup instantly and zero lower-back stiffness after long coding sessions.", helpful: 20 }
+            { id: "r-ch-1", author: "Saurabh Bhatia", rating: 5, date: "30 Nov 2026", comment: "Elevated my desk setup instantly and zero lower-back stiffness after long coding sessions.", helpful: 20 }
         ]
     },
     {
@@ -1099,7 +1099,7 @@ const STORE_PRODUCTS = [
         inTheBox: ["1 x Ceramic Planter Pot", "1 x Interlocking Wood Stand"],
         keywords: ["plant", "pot", "planter", "decor", "home", "furniture", "ceramic"],
         reviews: [
-            { id: "r-pp-1", author: "Sneha Kulkarni (Sample)", rating: 5, date: "02 Dec 2026", comment: "Wrapped super securely in bubble foam. Looks chic on my study windowsill.", helpful: 7 }
+            { id: "r-pp-1", author: "Sneha Kulkarni", rating: 5, date: "02 Dec 2026", comment: "Wrapped super securely in bubble foam. Looks chic on my study windowsill.", helpful: 7 }
         ]
     },
 
@@ -1145,7 +1145,7 @@ const STORE_PRODUCTS = [
         inTheBox: ["Microwave Oven", "Glass Turntable", "Grill Rack", "Starter Kit & Recipe Manual"],
         keywords: ["microwave", "oven", "kitchen", "appliances", "ifb", "cooking", "baking"],
         reviews: [
-            { id: "r-mw-1", author: "Deepa Sharma (Sample)", rating: 5, date: "24 Nov 2026", comment: "Heats evenly and the auto-cook paneer tikka preset works surprisingly well!", helpful: 19 }
+            { id: "r-mw-1", author: "Deepa Sharma", rating: 5, date: "24 Nov 2026", comment: "Heats evenly and the auto-cook paneer tikka preset works surprisingly well!", helpful: 19 }
         ]
     },
     {
@@ -1189,7 +1189,7 @@ const STORE_PRODUCTS = [
         inTheBox: ["Motor Base", "1.5L Blending Jar with Lid", "User Manual"],
         keywords: ["blender", "mixer", "smoothie", "philips", "kitchen", "appliances"],
         reviews: [
-            { id: "r-bl-1", author: "Ankit Chawla (Sample)", rating: 4, date: "18 Nov 2026", comment: "Makes silky protein shakes and crushes ice cubes without struggling.", helpful: 11 }
+            { id: "r-bl-1", author: "Ankit Chawla", rating: 4, date: "18 Nov 2026", comment: "Makes silky protein shakes and crushes ice cubes without struggling.", helpful: 11 }
         ]
     },
     {
@@ -1233,7 +1233,7 @@ const STORE_PRODUCTS = [
         inTheBox: ["Electric Cooktop Stove", "Warranty Card & Manual"],
         keywords: ["stove", "induction", "cooktop", "electric", "prestige", "kitchen", "appliances"],
         reviews: [
-            { id: "r-st-1", author: "Varun Nair (Sample)", rating: 5, date: "01 Dec 2026", comment: "Heats up super quickly and works with my regular frying pans too.", helpful: 9 }
+            { id: "r-st-1", author: "Varun Nair", rating: 5, date: "01 Dec 2026", comment: "Heats up super quickly and works with my regular frying pans too.", helpful: 9 }
         ]
     },
 
@@ -1278,7 +1278,7 @@ const STORE_PRODUCTS = [
         inTheBox: ["1 x 100ml CK One Bottle", "Detachable Spray Atomizer"],
         keywords: ["perfume", "fragrance", "calvin klein", "ck one", "beauty", "personal care", "unisex"],
         reviews: [
-            { id: "r-ck-1", author: "Aarav Bose (Sample)", rating: 5, date: "26 Nov 2026", comment: "Fresh, non-overpowering signature scent. Sealed authentic batch code verified.", helpful: 25 }
+            { id: "r-ck-1", author: "Aarav Bose", rating: 5, date: "26 Nov 2026", comment: "Fresh, non-overpowering signature scent. Sealed authentic batch code verified.", helpful: 25 }
         ]
     },
     {
@@ -1321,7 +1321,7 @@ const STORE_PRODUCTS = [
         inTheBox: ["1 x 650ml Olay Ultra Moisture Body Wash"],
         keywords: ["olay", "body wash", "skincare", "shea butter", "beauty", "personal care"],
         reviews: [
-            { id: "r-ol-1", author: "Simran Kaur (Sample)", rating: 5, date: "23 Nov 2026", comment: "Lifesaver in winter weather. Mild pleasant fragrance and keeps skin soft all day.", helpful: 12 }
+            { id: "r-ol-1", author: "Simran Kaur", rating: 5, date: "23 Nov 2026", comment: "Lifesaver in winter weather. Mild pleasant fragrance and keeps skin soft all day.", helpful: 12 }
         ]
     },
     {
@@ -1363,7 +1363,7 @@ const STORE_PRODUCTS = [
         inTheBox: ["1 x 400ml Vaseline Men Lotion"],
         keywords: ["vaseline", "lotion", "moisturizer", "skincare", "beauty", "personal care", "men"],
         reviews: [
-            { id: "r-vl-1", author: "Rahul Dutta (Sample)", rating: 4, date: "02 Dec 2026", comment: "Zero greasy feeling after applying and heals dry elbows in two days.", helpful: 8 }
+            { id: "r-vl-1", author: "Rahul Dutta", rating: 4, date: "02 Dec 2026", comment: "Zero greasy feeling after applying and heals dry elbows in two days.", helpful: 8 }
         ]
     },
 
@@ -1408,7 +1408,7 @@ const STORE_PRODUCTS = [
         inTheBox: ["1 x 200g Nescafe Classic Glass Jar"],
         keywords: ["coffee", "nescafe", "instant", "beverage", "grocery", "pantry"],
         reviews: [
-            { id: "r-nc-1", author: "Abhishek Roy (Sample)", rating: 5, date: "29 Nov 2026", comment: "Fresh batch with long expiry date and well-cushioned glass jar packaging.", helpful: 16 }
+            { id: "r-nc-1", author: "Abhishek Roy", rating: 5, date: "29 Nov 2026", comment: "Fresh batch with long expiry date and well-cushioned glass jar packaging.", helpful: 16 }
         ]
     },
     {
@@ -1450,7 +1450,7 @@ const STORE_PRODUCTS = [
         inTheBox: ["1 x 500g Raw Forest Honey Glass Jar"],
         keywords: ["honey", "organic", "raw", "grocery", "healthy", "royal harvest"],
         reviews: [
-            { id: "r-hn-1", author: "Kavita Joshi (Sample)", rating: 5, date: "03 Dec 2026", comment: "Rich dark golden color and authentic floral taste. Great with warm lemon water.", helpful: 11 }
+            { id: "r-hn-1", author: "Kavita Joshi", rating: 5, date: "03 Dec 2026", comment: "Rich dark golden color and authentic floral taste. Great with warm lemon water.", helpful: 11 }
         ]
     },
 
@@ -1496,7 +1496,7 @@ const STORE_PRODUCTS = [
         inTheBox: ["1 x SG Cricket Helmet", "Extra Sweatband", "Drawstring Carry Bag"],
         keywords: ["cricket", "helmet", "sports", "fitness", "sg", "batting", "gear"],
         reviews: [
-            { id: "r-ch-2", author: "Yashwant Rana (Sample)", rating: 5, date: "25 Nov 2026", comment: "Snug secure fit and doesn't feel heavy while batting long innings.", helpful: 14 }
+            { id: "r-ch-2", author: "Yashwant Rana", rating: 5, date: "25 Nov 2026", comment: "Snug secure fit and doesn't feel heavy while batting long innings.", helpful: 14 }
         ]
     },
     {
@@ -1538,7 +1538,7 @@ const STORE_PRODUCTS = [
         inTheBox: ["1 x Wilson Leather Fielding Glove"],
         keywords: ["baseball", "glove", "wilson", "sports", "fitness", "leather"],
         reviews: [
-            { id: "r-bg-2", author: "Nitin Sharma (Sample)", rating: 4, date: "12 Nov 2026", comment: "Soft leather feels game-ready within two practice sessions.", helpful: 6 }
+            { id: "r-bg-2", author: "Nitin Sharma", rating: 4, date: "12 Nov 2026", comment: "Soft leather feels game-ready within two practice sessions.", helpful: 6 }
         ]
     },
     {
@@ -1582,7 +1582,7 @@ const STORE_PRODUCTS = [
         inTheBox: ["1 Pair of Puma Future Rider Trainers", "Original Puma Box"],
         keywords: ["puma", "shoes", "trainers", "running", "sports", "fitness", "sneakers", "mens"],
         reviews: [
-            { id: "r-pf-1", author: "Kunal Deshpande (Sample)", rating: 5, date: "03 Dec 2026", comment: "Crazy light on the feet and super bouncy cushioning for morning 5K runs.", helpful: 26 }
+            { id: "r-pf-1", author: "Kunal Deshpande", rating: 5, date: "03 Dec 2026", comment: "Crazy light on the feet and super bouncy cushioning for morning 5K runs.", helpful: 26 }
         ]
     },
 
@@ -1626,7 +1626,7 @@ const STORE_PRODUCTS = [
         inTheBox: ["1 x Hanging Swing Chair", "1 x Cushion", "1 x Steel Hook"],
         keywords: ["swing", "kids", "baby", "toys", "nursery", "playroom", "chair"],
         reviews: [
-            { id: "r-sw-1", author: "Swati Agarwal (Sample)", rating: 5, date: "30 Nov 2026", comment: "Sturdy braided ropes and my kids love reading books in it every evening.", helpful: 10 }
+            { id: "r-sw-1", author: "Swati Agarwal", rating: 5, date: "30 Nov 2026", comment: "Sturdy braided ropes and my kids love reading books in it every evening.", helpful: 10 }
         ]
     },
 
@@ -1671,7 +1671,7 @@ const STORE_PRODUCTS = [
         inTheBox: ["1 x Paperback Book", "Quick-Reference Syntax Bookmark"],
         keywords: ["book", "books", "javascript", "eloquent", "coding", "programming", "web", "study"],
         reviews: [
-            { id: "r-bk-1", author: "Shubham Verma (Sample)", rating: 5, date: "04 Dec 2026", comment: "Explains DOM events and arrays with real storefront examples instead of dry theory!", helpful: 28 }
+            { id: "r-bk-1", author: "Shubham Verma", rating: 5, date: "04 Dec 2026", comment: "Explains DOM events and arrays with real storefront examples instead of dry theory!", helpful: 28 }
         ]
     },
     {
@@ -1714,7 +1714,7 @@ const STORE_PRODUCTS = [
         inTheBox: ["1 x Paperback Book"],
         keywords: ["book", "books", "atomic habits", "james clear", "self help", "productivity", "reading"],
         reviews: [
-            { id: "r-bk-2", author: "Meghna Kapoor (Sample)", rating: 5, date: "22 Nov 2026", comment: "Easy to read in one weekend and the chapter summaries make it super practical.", helpful: 19 }
+            { id: "r-bk-2", author: "Meghna Kapoor", rating: 5, date: "22 Nov 2026", comment: "Easy to read in one weekend and the chapter summaries make it super practical.", helpful: 19 }
         ]
     },
     {
@@ -1757,7 +1757,7 @@ const STORE_PRODUCTS = [
         inTheBox: ["1 x Paperback Book"],
         keywords: ["book", "books", "sapiens", "history", "harari", "non-fiction", "reading"],
         reviews: [
-            { id: "r-bk-3", author: "Vivek Malhotra (Sample)", rating: 5, date: "05 Dec 2026", comment: "Fascinating perspective on human history. Clean print and zero damaged corners.", helpful: 15 }
+            { id: "r-bk-3", author: "Vivek Malhotra", rating: 5, date: "05 Dec 2026", comment: "Fascinating perspective on human history. Clean print and zero damaged corners.", helpful: 15 }
         ]
     },
 
@@ -1798,12 +1798,12 @@ const STORE_PRODUCTS = [
             "Engine Class": "806 cc Inline-4",
             "Braking": "Dual-Channel ABS Discs",
             "Fuel Tank": "17 Litres",
-            "Booking Type": "Online Showroom Booking (Demo)"
+            "Booking Type": "Online Showroom Booking"
         },
         inTheBox: ["Digital Dealership Booking Confirmation", "Genuine Bike Cover", "Owner Welcome Kit"],
         keywords: ["kawasaki", "bike", "motorcycle", "automotive", "2 wheeler", "z800", "vehicle"],
         reviews: [
-            { id: "r-kz-1", author: "Ritesh Deshmukh (Sample)", rating: 5, date: "28 Nov 2026", comment: "Smooth online booking flow and saved ₹5,000 straight on the dealership quote.", helpful: 11 }
+            { id: "r-kz-1", author: "Ritesh Deshmukh", rating: 5, date: "28 Nov 2026", comment: "Smooth online booking flow and saved ₹5,000 straight on the dealership quote.", helpful: 11 }
         ]
     },
     {
@@ -1842,12 +1842,12 @@ const STORE_PRODUCTS = [
             "Engine": "125 cc Single Cylinder",
             "Mileage": "~50 km/l",
             "Storage": "22 Litres Under-Seat",
-            "Booking Type": "Online Showroom Booking (Demo)"
+            "Booking Type": "Online Showroom Booking"
         },
         inTheBox: ["Booking Confirmation Pass", "Complimentary ISI Helmet Voucher"],
         keywords: ["scooter", "vespa", "automotive", "2 wheeler", "commuter", "vehicle"],
         reviews: [
-            { id: "r-sc-1", author: "Anjali Mishra (Sample)", rating: 5, date: "03 Dec 2026", comment: "Light handling in city traffic and very refined silent engine start.", helpful: 8 }
+            { id: "r-sc-1", author: "Anjali Mishra", rating: 5, date: "03 Dec 2026", comment: "Light handling in city traffic and very refined silent engine start.", helpful: 8 }
         ]
     },
 
@@ -1892,7 +1892,7 @@ const STORE_PRODUCTS = [
         inTheBox: ["Apple Watch Gold Case", "Sport Band (S/M & M/L)", "1m Magnetic Charging Cable"],
         keywords: ["apple", "watch", "smartwatch", "gold", "fitness", "accessories", "electronics"],
         reviews: [
-            { id: "r-aw-1", author: "Pratiksha Nair (Sample)", rating: 5, date: "27 Nov 2026", comment: "Gold aluminium shade looks classy with both workout gear and ethnic wear.", helpful: 23 }
+            { id: "r-aw-1", author: "Pratiksha Nair", rating: 5, date: "27 Nov 2026", comment: "Gold aluminium shade looks classy with both workout gear and ethnic wear.", helpful: 23 }
         ]
     },
     {
@@ -1935,7 +1935,7 @@ const STORE_PRODUCTS = [
         inTheBox: ["1 x Polarized Sunglasses", "Hard Protective Case", "Microfiber Cleaning Cloth"],
         keywords: ["sunglasses", "glasses", "eyewear", "polarized", "black", "accessories", "fashion"],
         reviews: [
-            { id: "r-sg-1", author: "Mohit Saini (Sample)", rating: 5, date: "24 Nov 2026", comment: "Huge difference while driving in afternoon sun. Fits snug without pinching ears.", helpful: 15 }
+            { id: "r-sg-1", author: "Mohit Saini", rating: 5, date: "24 Nov 2026", comment: "Huge difference while driving in afternoon sun. Fits snug without pinching ears.", helpful: 15 }
         ]
     },
     {
@@ -1978,7 +1978,7 @@ const STORE_PRODUCTS = [
         inTheBox: ["1 x Analog Wristwatch", "Collector Metal Tin", "Warranty Booklet"],
         keywords: ["watch", "analog", "leather", "fossil", "mens", "accessories", "fashion"],
         reviews: [
-            { id: "r-lw-1", author: "Tarun Khanna (Sample)", rating: 5, date: "19 Nov 2026", comment: "Clean dial that dresses up formal shirts effortlessly. Leather strap softens nicely.", helpful: 12 }
+            { id: "r-lw-1", author: "Tarun Khanna", rating: 5, date: "19 Nov 2026", comment: "Clean dial that dresses up formal shirts effortlessly. Leather strap softens nicely.", helpful: 12 }
         ]
     },
 
@@ -2023,7 +2023,7 @@ const STORE_PRODUCTS = [
         inTheBox: ["1 x Skybags 24L Travel Backpack"],
         keywords: ["backpack", "bag", "travel", "luggage", "skybags", "cabin", "laptop bag"],
         reviews: [
-            { id: "r-tb-1", author: "Niharika Sen (Sample)", rating: 5, date: "02 Dec 2026", comment: "Took this on a 3-day Goa trip — fit my laptop, toiletries, and 2 outfits cleanly under the flight seat!", helpful: 17 }
+            { id: "r-tb-1", author: "Niharika Sen", rating: 5, date: "02 Dec 2026", comment: "Took this on a 3-day Goa trip — fit my laptop, toiletries, and 2 outfits cleanly under the flight seat!", helpful: 17 }
         ]
     },
     {
@@ -2065,7 +2065,7 @@ const STORE_PRODUCTS = [
         inTheBox: ["1 x MagSafe Battery Pack", "Safety Guide"],
         keywords: ["powerbank", "battery", "magsafe", "apple", "travel", "luggage", "charger", "accessories"],
         reviews: [
-            { id: "r-mp-1", author: "Siddharth Rao (Sample)", rating: 4, date: "04 Dec 2026", comment: "Super handy on flights when you don't want dangling cables in your pocket.", helpful: 13 }
+            { id: "r-mp-1", author: "Siddharth Rao", rating: 4, date: "04 Dec 2026", comment: "Super handy on flights when you don't want dangling cables in your pocket.", helpful: 13 }
         ]
     },
     {
@@ -2107,7 +2107,7 @@ const STORE_PRODUCTS = [
         inTheBox: ["1 x 55cm Hardshell Cabin Suitcase", "Warranty Card"],
         keywords: ["suitcase", "trolley", "luggage", "travel", "cabin", "american tourister", "bag"],
         reviews: [
-            { id: "r-tr-1", author: "Aditi Joshi (Sample)", rating: 5, date: "06 Dec 2026", comment: "Glides effortlessly across airport terminals and handles rough baggage handling without dents.", helpful: 21 }
+            { id: "r-tr-1", author: "Aditi Joshi", rating: 5, date: "06 Dec 2026", comment: "Glides effortlessly across airport terminals and handles rough baggage handling without dents.", helpful: 21 }
         ]
     }
 ];

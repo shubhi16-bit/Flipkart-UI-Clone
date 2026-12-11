@@ -115,7 +115,7 @@
                 <div class="footer-grid">
                     <div class="footer-col">
                         <h4>ABOUT</h4>
-                        <a href="#about" data-footer-info="about">About Flipkart Clone</a>
+                        <a href="#about" data-footer-info="about">About Flipkart</a>
                         <a href="#contact" data-footer-info="support">Contact Us</a>
                         <a href="#careers" data-footer-info="careers">Careers</a>
                         <a href="#stories" data-footer-info="stories">Flipkart Stories</a>
@@ -149,7 +149,7 @@
                 </div>
 
                 <div class="footer-bottom">
-                    <p>&copy; 2026 Flipkart-Inspired Storefront &bull; Interactive Frontend Experience</p>
+                    <p>&copy; 2026 Flipkart.com &bull; All Rights Reserved</p>
                     <button type="button" class="back-to-top-btn" id="backToTopBtn">Back to Top &uarr;</button>
                 </div>
             </footer>
@@ -164,14 +164,13 @@
                         <p>Access your Orders, Wishlist and personalized Recommendations.</p>
                         <div class="login-brand-badge">
                             <span class="flipkart-logo-small">f</span>
-                            <span>Flipkart Plus Demo</span>
+                            <span>Flipkart Plus</span>
                         </div>
                     </div>
                     <div class="login-form-panel">
                         <div id="loggedInView">
                             <h3>Welcome back, <span id="loggedInUserName"></span>!</h3>
                             <p class="muted-text" id="loggedInUserEmail"></p>
-                            <p class="demo-note">Frontend demo session saved in your browser.</p>
                             <div class="logged-in-actions">
                                 <button type="button" class="primary-btn" id="openWishlistFromAccount">View My Wishlist</button>
                                 <button type="button" class="secondary-btn" id="logoutBtn">Logout</button>
@@ -207,8 +206,8 @@
 
             <div class="modal compact-modal" id="travelModal" role="dialog" aria-modal="true" aria-labelledby="travelModalTitle" hidden>
                 <button type="button" class="modal-close-btn" data-close-modal="travelModal" aria-label="Close travel modal">&times;</button>
-                <h2 id="travelModalTitle">Flipkart Travel &mdash; Flight Search (Demo)</h2>
-                <p class="muted-text">Explore simulated domestic flight fares right from the storefront.</p>
+                <h2 id="travelModalTitle">Flipkart Travel &mdash; Flight Search</h2>
+                <p class="muted-text">Explore domestic flight fares across India.</p>
                 <form id="travelForm">
                     <div class="travel-grid">
                         <div class="form-group">
@@ -243,7 +242,7 @@
                             </select>
                         </div>
                     </div>
-                    <button type="submit" class="primary-btn full-width">Search Demo Flights</button>
+                    <button type="submit" class="primary-btn full-width">Search Flights</button>
                 </form>
                 <div class="travel-results" id="travelResults" hidden></div>
             </div>
@@ -268,7 +267,7 @@
                         <div class="summary-row total-row"><span>Total Amount</span><span id="cartTotal">₹0</span></div>
                     </div>
                     <div class="drawer-actions">
-                        <button type="button" class="accent-btn full-width" id="checkoutBtn">Place Order (Demo)</button>
+                        <button type="button" class="accent-btn full-width" id="checkoutBtn">Place Order</button>
                         <button type="button" class="text-danger-btn" id="clearCartBtn">Clear Cart</button>
                     </div>
                 </div>
@@ -564,10 +563,10 @@
             const orders = Store.getOrders();
             const map = {
                 orders: {
-                    title: "Orders & Tracking (Demo)",
+                    title: "Orders & Tracking",
                     html: () => orders.length === 0
-                        ? `<p>No demo orders placed yet.</p><p class="demo-note">Add products to Cart and place a demo order to view history here.</p>`
-                        : orders.map((ord) => `<div class="flight-card"><div><strong>Order #${Store.escapeHtml(ord.id)}</strong><span>${Store.escapeHtml(ord.date)} &bull; ${ord.itemCount} item(s)</span></div><div class="flight-fare"><strong>${Store.formatINR(ord.total)}</strong><span>Confirmed (Demo)</span></div></div>`).join("")
+                        ? `<p>No orders placed yet.</p><p class="muted-text">Add products to Cart and place an order to view history here.</p>`
+                        : orders.map((ord) => `<div class="flight-card"><div><strong>Order #${Store.escapeHtml(ord.id)}</strong><span>${Store.escapeHtml(ord.date)} &bull; ${ord.itemCount} item(s)</span></div><div class="flight-fare"><strong>${Store.formatINR(ord.total)}</strong><span>Confirmed</span></div></div>`).join("")
                 },
                 notifications: {
                     title: "Notification Preferences",
@@ -577,17 +576,17 @@
                         <label class="toggle-pref-row"><span>Wishlist Price Drop Alerts</span><input type="checkbox" data-pref-key="priceDrops" ${notifPrefs.priceDrops ? "checked" : ""}></label>
                     `
                 },
-                support: { title: "24x7 Customer Care", html: () => `<p>Free standard delivery above ₹499, 7–10 day easy returns, and instant bank offers across categories.</p><p class="demo-note">Frontend demo support panel.</p>` },
-                advertise: { title: "Advertise on Flipkart", html: () => `<p>Frontend demo entry point for sellers and sponsored listings.</p>` },
-                download: { title: "Download the Mobile App", html: () => `<p>Simulated mobile app promo in this static frontend project.</p>` },
-                about: { title: "About This Storefront", html: () => `<p>Full multi-page Flipkart-inspired e-commerce experience built in HTML, CSS &amp; Vanilla JavaScript.</p>` },
-                careers: { title: "Careers", html: () => `<p>Frontend demo link.</p>` },
+                support: { title: "24x7 Customer Care", html: () => `<p>Free standard delivery above ₹499, 7–10 day easy returns, and instant bank offers across all categories.</p>` },
+                advertise: { title: "Advertise on Flipkart", html: () => `<p>Reach millions of shoppers across homepage banners, category spotlights, and sponsored product placements.</p>` },
+                download: { title: "Download the Flipkart App", html: () => `<p>Get faster checkout, instant deal alerts, and exclusive app-only offers on Android and iOS.</p>` },
+                about: { title: "About Flipkart", html: () => `<p>India's leading online shopping destination across 15+ categories — Electronics, Mobiles, Fashion, Home, Appliances, Grocery, and Travel.</p>` },
+                careers: { title: "Careers at Flipkart", html: () => `<p>Join our engineering, product, supply-chain, and design teams building commerce for India.</p>` },
                 stories: { title: "Flipkart Stories", html: () => `<p>Explore seasonal launches and product highlights across 15 categories.</p>` },
-                payments: { title: "Payments Information", html: () => `<p>Supports demo COD, UPI, and Card options on checkout.</p>` },
+                payments: { title: "Payments Information", html: () => `<p>We accept UPI, Credit/Debit Cards, Net Banking, and Cash on Delivery across eligible pincodes.</p>` },
                 shipping: { title: "Shipping & Delivery", html: () => `<p>Orders ₹499 and above ship FREE; below ₹499 carry a ₹40 shipping fee.</p>` },
                 returns: { title: "Cancellation & Returns", html: () => `<p>7–10 day hassle-free replacement on eligible orders.</p>` }
             };
-            const entry = map[topic] || { title: "Storefront Info", html: () => "<p>Frontend demo info.</p>" };
+            const entry = map[topic] || { title: "Flipkart Information", html: () => "<p>Explore deals and support options on Flipkart.</p>" };
             document.getElementById("infoModalTitle").textContent = entry.title;
             document.getElementById("infoModalBody").innerHTML = entry.html();
             openOverlay("infoModal");

@@ -112,18 +112,14 @@
                     </div>
                 </section>
 
-                <!-- STEP 2: DEMO PAYMENT OPTIONS -->
+                <!-- STEP 2: PAYMENT OPTIONS -->
                 <section class="checkout-card" aria-label="Payment options">
                     <div class="checkout-step-head">
                         <span class="checkout-step-num">2</span>
-                        <h2>Payment Options (Frontend Demo Only)</h2>
+                        <h2>Payment Options</h2>
                     </div>
 
                     <div class="checkout-card-body">
-                        <p class="demo-note">
-                            <strong>Learning Project Notice:</strong> This is a simulated demo checkout. Do not enter real bank, UPI, or card credentials — no real payment is processed.
-                        </p>
-
                         <div class="payment-methods-list" id="paymentMethodsList">
 
                             <label class="payment-option selected" data-pay-card="cod">
@@ -131,29 +127,29 @@
                                     <input type="radio" name="paymentMethod" value="Cash on Delivery" checked>
                                     <span>Cash on Delivery (COD)</span>
                                 </div>
-                                <p class="payment-option-sub">Pay in cash or UPI upon doorstep delivery (Demo simulation).</p>
+                                <p class="payment-option-sub">Pay in cash or UPI upon doorstep delivery.</p>
                             </label>
 
                             <label class="payment-option" data-pay-card="upi">
                                 <div class="payment-option-head">
-                                    <input type="radio" name="paymentMethod" value="UPI (Demo)">
-                                    <span>UPI (Demo Only)</span>
+                                    <input type="radio" name="paymentMethod" value="UPI">
+                                    <span>UPI</span>
                                 </div>
-                                <p class="payment-option-sub">Simulated instant UPI approval — no real transaction occurs.</p>
+                                <p class="payment-option-sub">Pay instantly using any UPI ID (GPay, PhonePe, Paytm, BHIM).</p>
                                 <div class="payment-demo-detail" id="upiDemoDetail" hidden>
-                                    <div>Demo UPI Handle (simulated):</div>
-                                    <input type="text" id="demoUpiInput" value="shopper@demoupi" placeholder="e.g., shopper@demoupi">
+                                    <div>Enter UPI ID:</div>
+                                    <input type="text" id="demoUpiInput" value="shopper@upi" placeholder="e.g., name@upi">
                                 </div>
                             </label>
 
                             <label class="payment-option" data-pay-card="card">
                                 <div class="payment-option-head">
-                                    <input type="radio" name="paymentMethod" value="Card (Demo)">
-                                    <span>Credit / Debit Card (Demo Only)</span>
+                                    <input type="radio" name="paymentMethod" value="Credit / Debit Card">
+                                    <span>Credit / Debit Card</span>
                                 </div>
-                                <p class="payment-option-sub">Uses a pre-filled test card token — real card numbers are never collected.</p>
+                                <p class="payment-option-sub">Pay securely with your saved Visa / Mastercard / RuPay card.</p>
                                 <div class="payment-demo-detail" id="cardDemoDetail" hidden>
-                                    <strong>Simulated Test Card:</strong> VISA Demo •••• •••• •••• 4242 (No real card input required)
+                                    <strong>Saved Card:</strong> VISA &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; 4242 &bull; Valid Thru 12/29
                                 </div>
                             </label>
 
@@ -195,7 +191,7 @@
 
                 <div class="cart-savings-banner" id="coSavingsBanner" hidden></div>
 
-                <button type="submit" class="cart-checkout-cta" id="placeDemoOrderBtn">PLACE DEMO ORDER</button>
+                <button type="submit" class="cart-checkout-cta" id="placeDemoOrderBtn">PLACE ORDER</button>
             </aside>
 
         </form>
@@ -205,13 +201,13 @@
             <div class="confirmation-hero">
                 <div class="confirmation-check" aria-hidden="true">&#10003;</div>
                 <h1>Order Confirmed!</h1>
-                <p>Your frontend demo order has been placed and saved to your order history.</p>
+                <p>Thank you for shopping with Flipkart. Your order has been placed and saved to your order history.</p>
             </div>
 
             <div class="confirmation-body">
                 <div class="confirmation-meta-grid">
                     <div class="confirmation-meta-box">
-                        <label>Demo Order ID</label>
+                        <label>Order ID</label>
                         <strong id="confOrderId">#FK000000</strong>
                     </div>
                     <div class="confirmation-meta-box">
@@ -230,7 +226,7 @@
                     <h3 style="font-size:15px;margin-bottom:10px;color:#172337;">Ordered Items</h3>
                     <div class="checkout-summary-items" id="confItemsList" style="max-height:none;"></div>
                     <div class="cart-summary-row grand-total" style="border-top:1px solid #e5eaf2;">
-                        <span>Final Amount Paid (Demo)</span>
+                        <span>Final Amount Paid</span>
                         <span id="confTotalPaid">₹0</span>
                     </div>
                 </div>
@@ -246,10 +242,10 @@
 
     <div id="sharedFooterMount"></div>
 
-    <script src="js/products-data.js?v=3"></script>
-    <script src="js/store.js?v=6"></script>
-    <script src="js/layout.js?v=7"></script>
-    <script src="js/checkout.js?v=2"></script>
+    <script src="js/products-data.js?v=4"></script>
+    <script src="js/store.js?v=7"></script>
+    <script src="js/layout.js?v=8"></script>
+    <script src="js/checkout.js?v=3"></script>
 </body>
 
 </html>

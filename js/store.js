@@ -116,7 +116,7 @@
                 clean.charAt(0).toUpperCase() + clean.slice(1);
             const email =
                 (meta && meta.username === clean && meta.email) ||
-                (clean.includes("@") ? clean : `${clean}@flipkart-demo.local`);
+                (clean.includes("@") ? clean : `${clean}@flipkart.com`);
             return {
                 name: displayName,
                 username: clean,

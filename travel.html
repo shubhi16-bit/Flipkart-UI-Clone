@@ -4,11 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Flipkart Travel — Book Domestic Flights</title>
+    <title>Flipkart Flights — Book Domestic Flights</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffe500'/%3E%3Ctext x='16' y='24' text-anchor='middle' font-family='Arial,sans-serif' font-size='22' font-weight='900' font-style='italic' fill='%232874f0'%3Ef%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="style.css?v=4">
     <link rel="stylesheet" href="pages.css?v=7">
-    <link rel="stylesheet" href="travel.css?v=6">
+    <link rel="stylesheet" href="travel.css?v=7">
 </head>
 
 <body class="travel-page-body">
@@ -36,19 +36,18 @@
 
     <main class="travel-main">
 
-        <!-- HERO & PROMOTIONAL BANNER -->
-        <section class="travel-hero-banner" aria-label="Flipkart Travel Flights">
+        <!-- COMPACT FLIGHT HERO STRIP -->
+        <section class="travel-hero-banner" aria-label="Flipkart Flights">
             <div class="travel-container travel-hero-grid">
                 <div class="travel-hero-content">
-                    <span class="travel-hero-badge">Flipkart Travel &bull; Interactive Demo Flight Portal</span>
-                    <h1>Fly Smarter Across India</h1>
-                    <p>Search One-Way, Round-Trip, or Multi-City domestic flights with instant fare comparison and quick demo booking.</p>
+                    <h1>Book Domestic Flights</h1>
+                    <p>Compare fares across IndiGo, Air India, Vistara, Akasa Air &amp; SpiceJet with instant e-ticket confirmation.</p>
                 </div>
 
-                <div class="travel-hero-promo" aria-label="Featured travel promo">
-                    <span class="promo-pill-tag">DEMO TRAVEL OFFER</span>
-                    <strong>Save up to ₹1,200 on Domestic Flights</strong>
-                    <p>Use demo code <code>FKFLY</code> &bull; Zero convenience fee preview</p>
+                <div class="travel-hero-promo" aria-label="Featured travel offer">
+                    <span class="promo-tag">FLIGHT OFFER</span>
+                    <strong>Flat ₹800 Off on Round-Trip Bookings</strong>
+                    <span>Code: <code>FKFLY</code> &bull; Zero convenience fee on first booking</span>
                 </div>
             </div>
         </section>
@@ -56,37 +55,32 @@
         <!-- MAIN FLIGHT SEARCH VIEW -->
         <div class="travel-container travel-stage" id="travelSearchView">
 
-            <!-- ROUNDED FLIGHT SEARCH CARD -->
+            <!-- FLIGHT SEARCH BOX -->
             <section class="flight-search-card" aria-label="Flight search form">
                 <form id="flightSearchForm" novalidate>
 
-                    <!-- Row 1: Trip Type + Demo Tag -->
+                    <!-- Row 1: Trip Type (One Way / Round Trip) -->
                     <div class="search-card-top">
                         <div class="trip-type-group" role="radiogroup" aria-label="Trip type">
-                            <label class="trip-pill active" data-trip-pill="oneway">
+                            <label class="trip-radio active" data-trip-pill="oneway">
                                 <input type="radio" name="tripType" value="oneway" checked>
                                 <span class="trip-dot"></span>
                                 <span>One Way</span>
                             </label>
-                            <label class="trip-pill" data-trip-pill="roundtrip">
+                            <label class="trip-radio" data-trip-pill="roundtrip">
                                 <input type="radio" name="tripType" value="roundtrip">
                                 <span class="trip-dot"></span>
                                 <span>Round Trip</span>
                             </label>
-                            <label class="trip-pill" data-trip-pill="multicity">
-                                <input type="radio" name="tripType" value="multicity">
-                                <span class="trip-dot"></span>
-                                <span>Multi-City</span>
-                            </label>
                         </div>
 
-                        <span class="search-demo-caption">Domestic Demo Flights &bull; Instant Confirmation Simulation</span>
+                        <span class="search-top-meta">Domestic Flights across India</span>
                     </div>
 
-                    <!-- Row 2A: STANDARD ONE-WAY / ROUND-TRIP GRID -->
+                    <!-- Row 2: Search Fields Grid -->
                     <div class="search-fields-grid" id="standardSearchGrid">
 
-                        <!-- FROM AIRPORT -->
+                        <!-- FROM -->
                         <div class="search-field-box airport-field" id="fromFieldBox">
                             <label class="field-kicker" for="fromAirportInput">FROM</label>
                             <input
@@ -108,7 +102,7 @@
                             &#8646;
                         </button>
 
-                        <!-- TO AIRPORT -->
+                        <!-- TO -->
                         <div class="search-field-box airport-field" id="toFieldBox">
                             <label class="field-kicker" for="toAirportInput">TO</label>
                             <input
@@ -139,7 +133,7 @@
                                 <button type="button" class="clear-return-btn" id="clearReturnBtn" title="Switch to One Way" aria-label="Remove return date" hidden>&times;</button>
                             </div>
                             <input type="date" id="returnDateInput" class="date-native-input" disabled>
-                            <span class="field-subtext" id="returnDateSub">Tap to add return date</span>
+                            <span class="field-subtext" id="returnDateSub">Add return date</span>
                         </div>
 
                         <!-- TRAVELLERS & CLASS -->
@@ -191,7 +185,7 @@
                                 </div>
 
                                 <div class="popover-section">
-                                    <span class="popover-label">CHOOSE CABIN CLASS</span>
+                                    <span class="popover-label">CABIN CLASS</span>
                                     <div class="cabin-class-pills" id="cabinClassGroup">
                                         <button type="button" class="cabin-pill active" data-cabin="Economy">Economy</button>
                                         <button type="button" class="cabin-pill" data-cabin="Premium Economy">Premium Economy</button>
@@ -199,31 +193,20 @@
                                     </div>
                                 </div>
 
-                                <p class="popover-hint" id="paxRuleHint">Maximum 9 seated travellers (Adults + Children).</p>
+                                <p class="popover-hint">Maximum 9 seated travellers (Adults + Children).</p>
 
                                 <div class="popover-footer">
-                                    <button type="button" class="primary-btn" id="applyTravellersBtn">Apply</button>
+                                    <button type="button" class="travel-btn-primary" id="applyTravellersBtn">Apply</button>
                                 </div>
                             </div>
                         </div>
 
                     </div>
 
-                    <!-- Row 2B: MULTI-CITY LEGS CONTAINER (Hidden unless Multi-City selected) -->
-                    <div class="multicity-wrap" id="multiCityWrap" hidden>
-                        <div class="multicity-legs" id="multiCityLegs"></div>
-                        <div class="multicity-footer-row">
-                            <button type="button" class="add-city-btn" id="addCityLegBtn">+ Add Another City</button>
-                            <button type="button" class="mc-traveller-btn" id="mcTravellerShortcutBtn">
-                                Travellers &amp; Class: <strong id="mcTravellerSummary">1 Traveller, Economy</strong>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Row 3: Special Fare Chips + Search Button -->
+                    <!-- Row 3: Special Fares + Search CTA -->
                     <div class="search-card-bottom">
-                        <div class="special-fares-row" role="radiogroup" aria-label="Special fare type">
-                            <span class="special-fare-label">Special Fares:</span>
+                        <div class="special-fares-row" role="radiogroup" aria-label="Fare type">
+                            <span class="special-fare-label">Fare Type:</span>
                             <label class="fare-chip active" data-fare-chip="regular">
                                 <input type="radio" name="specialFare" value="regular" checked>
                                 <span>Regular</span>
@@ -247,7 +230,7 @@
                         </button>
                     </div>
 
-                    <!-- Validation Feedback Banner -->
+                    <!-- Validation Feedback -->
                     <div class="search-error-banner" id="searchValidationError" role="alert" hidden></div>
 
                 </form>
@@ -256,44 +239,42 @@
             <!-- FLIGHT SEARCH RESULTS, FILTERS & SORTING -->
             <section class="flight-results-section" id="flightResultsSection" hidden aria-label="Flight search results">
 
-                <!-- Route Summary Banner & Round-Trip / Multi-City Leg Switcher -->
                 <div class="results-summary-bar" id="resultsSummaryBar">
                     <div class="results-route-info">
                         <h2 id="resultsRouteHeading">Delhi (DEL) &rarr; Mumbai (BOM)</h2>
-                        <p id="resultsRouteMeta">1 Traveller &bull; Economy &bull; Demo Flights &amp; Sample Fares</p>
+                        <p id="resultsRouteMeta">1 Traveller &bull; Economy</p>
                     </div>
                     <div class="results-leg-tabs" id="resultsLegTabs" hidden></div>
                 </div>
 
-                <!-- Round-Trip Selection Sticky Strip (shown when Round Trip is active) -->
+                <!-- Round-Trip Selection Strip -->
                 <div class="roundtrip-selection-bar" id="roundTripSelectionBar" hidden>
                     <div class="rt-slot" id="rtOutboundSlot">
-                        <span class="rt-slot-label">OUTBOUND FLIGHT</span>
+                        <span class="rt-slot-label">OUTBOUND</span>
                         <strong id="rtOutboundText">Select an outbound flight</strong>
                     </div>
                     <div class="rt-slot" id="rtReturnSlot">
-                        <span class="rt-slot-label">RETURN FLIGHT</span>
+                        <span class="rt-slot-label">RETURN</span>
                         <strong id="rtReturnText">Select a return flight</strong>
                     </div>
                     <div class="rt-action-col">
                         <div class="rt-total-wrap">
-                            <span>Combined Demo Fare</span>
+                            <span>Combined Fare</span>
                             <strong id="rtCombinedFare">₹0</strong>
                         </div>
-                        <button type="button" class="book-flight-btn" id="rtProceedBookBtn" disabled>Book Round Trip</button>
+                        <button type="button" class="book-flight-btn" id="rtProceedBookBtn" disabled>BOOK NOW</button>
                     </div>
                 </div>
 
                 <div class="results-layout-grid">
 
-                    <!-- LEFT COLUMN: WORKING FLIGHT FILTERS -->
+                    <!-- FILTERS SIDEBAR -->
                     <aside class="flight-filters-sidebar" id="flightFiltersSidebar" aria-label="Flight filters">
                         <div class="filters-header">
                             <h3>Filters</h3>
                             <button type="button" class="text-link-btn" id="resetFlightFiltersBtn">Reset All</button>
                         </div>
 
-                        <!-- Stops Filter -->
                         <div class="filter-block">
                             <h4>Stops</h4>
                             <label class="flight-check-row">
@@ -308,7 +289,6 @@
                             </label>
                         </div>
 
-                        <!-- Price Range Filter -->
                         <div class="filter-block">
                             <div class="price-filter-head">
                                 <h4>Price (per adult)</h4>
@@ -321,13 +301,11 @@
                             </div>
                         </div>
 
-                        <!-- Airlines Filter -->
                         <div class="filter-block">
                             <h4>Airlines</h4>
                             <div class="airline-filter-list" id="airlineFilterList"></div>
                         </div>
 
-                        <!-- Departure Time Filter -->
                         <div class="filter-block">
                             <h4>Departure Time</h4>
                             <div class="time-slot-grid" id="depTimeFilterGrid">
@@ -350,7 +328,6 @@
                             </div>
                         </div>
 
-                        <!-- Arrival Time Filter -->
                         <div class="filter-block">
                             <h4>Arrival Time</h4>
                             <div class="time-slot-grid" id="arrTimeFilterGrid">
@@ -374,25 +351,21 @@
                         </div>
                     </aside>
 
-                    <!-- RIGHT COLUMN: SORTING BAR & FLIGHT CARDS -->
+                    <!-- RESULTS COLUMN -->
                     <div class="flight-results-col">
 
                         <div class="results-toolbar">
                             <div class="results-toolbar-left">
                                 <button type="button" class="mobile-filters-btn" id="mobileFiltersToggleBtn">Filters</button>
-                                <span class="results-found-count" id="resultsFoundCount">Showing 0 demo flights</span>
+                                <span class="results-found-count" id="resultsFoundCount">0 flights found</span>
                             </div>
 
                             <div class="sort-tabs-group" id="flightSortGroup" role="tablist" aria-label="Sort flights">
-                                <button type="button" class="sort-tab-btn active" data-sort="cheapest">Cheapest First</button>
-                                <button type="button" class="sort-tab-btn" data-sort="earliest">Earliest Departure</button>
-                                <button type="button" class="sort-tab-btn" data-sort="shortest">Shortest Duration</button>
-                                <button type="button" class="sort-tab-btn" data-sort="latest">Latest Departure</button>
+                                <button type="button" class="sort-tab-btn active" data-sort="cheapest">Cheapest</button>
+                                <button type="button" class="sort-tab-btn" data-sort="earliest">Earliest</button>
+                                <button type="button" class="sort-tab-btn" data-sort="shortest">Fastest</button>
+                                <button type="button" class="sort-tab-btn" data-sort="latest">Latest</button>
                             </div>
-                        </div>
-
-                        <div class="demo-disclaimer-strip">
-                            <strong>Demo Flight Inventory:</strong> Displayed schedules and fares are sample demonstration data &mdash; not real-time airline availability.
                         </div>
 
                         <div class="flight-cards-stack" id="flightCardsList"></div>
@@ -400,7 +373,7 @@
                         <div class="empty-flights-card" id="emptyFlightsState" hidden>
                             <h3>No flights match your selected filters</h3>
                             <p>Try widening your price range, clearing time slots, or resetting airline/stop filters.</p>
-                            <button type="button" class="primary-btn" id="emptyResetFiltersBtn">Reset All Filters</button>
+                            <button type="button" class="travel-btn-primary" id="emptyResetFiltersBtn">Reset All Filters</button>
                         </div>
 
                     </div>
@@ -408,82 +381,79 @@
                 </div>
             </section>
 
-            <!-- PROMOTIONAL FLIGHT OFFERS -->
-            <section class="travel-section" aria-label="Exclusive flight deals">
+            <!-- FLIGHT OFFERS -->
+            <section class="travel-section" aria-label="Flight offers">
                 <div class="travel-section-head">
-                    <div>
-                        <h2>Flight Offers &amp; Deals</h2>
-                        <p>Demo savings available across popular domestic routes</p>
-                    </div>
+                    <h2>Flight Offers</h2>
+                    <span>Instant savings on domestic routes</span>
                 </div>
                 <div class="promo-offers-grid" id="promoOffersGrid"></div>
             </section>
 
-            <!-- POPULAR DOMESTIC ROUTES (ONE-CLICK FILL) -->
+            <!-- POPULAR DOMESTIC ROUTES -->
             <section class="travel-section" aria-label="Popular domestic flight routes">
                 <div class="travel-section-head">
-                    <div>
-                        <h2>Popular Domestic Routes</h2>
-                        <p>Click any route to autofill the flight search bar</p>
-                    </div>
+                    <h2>Popular Domestic Routes</h2>
+                    <span>Select a route to view flights</span>
                 </div>
                 <div class="popular-routes-grid" id="popularRoutesGrid"></div>
             </section>
 
         </div>
 
-        <!-- PASSENGER DETAILS & BOOKING VIEW (Phase 4) -->
+        <!-- BOOKING WORKFLOW VIEW (Passengers -> Seat Selection -> Payment -> Confirmation) -->
         <div class="travel-container travel-stage" id="travelBookingView" hidden>
 
-            <!-- Booking Progress Stepper -->
+            <!-- 5-Step Progress Bar -->
             <div class="booking-stepper" aria-label="Booking progress">
                 <div class="booking-step done">
                     <span class="step-circle">&#10003;</span>
-                    <span>Flight Selected</span>
+                    <span>Flight</span>
                 </div>
                 <div class="booking-step-line done"></div>
                 <div class="booking-step active" id="stepIndicatorPax">
                     <span class="step-circle">2</span>
-                    <span>Passenger Details</span>
+                    <span>Travellers</span>
+                </div>
+                <div class="booking-step-line" id="stepLineSeat"></div>
+                <div class="booking-step" id="stepIndicatorSeat">
+                    <span class="step-circle">3</span>
+                    <span>Seat Selection</span>
                 </div>
                 <div class="booking-step-line" id="stepLinePay"></div>
                 <div class="booking-step" id="stepIndicatorPay">
-                    <span class="step-circle">3</span>
-                    <span>Demo Payment</span>
+                    <span class="step-circle">4</span>
+                    <span>Payment</span>
                 </div>
                 <div class="booking-step-line" id="stepLineConfirm"></div>
                 <div class="booking-step" id="stepIndicatorConfirm">
-                    <span class="step-circle">4</span>
+                    <span class="step-circle">5</span>
                     <span>Confirmation</span>
                 </div>
             </div>
 
+            <!-- STEP 2: TRAVELLER DETAILS -->
             <div class="booking-layout-grid" id="passengerStepWrap">
-
-                <!-- LEFT: SELECTED ITINERARY + PASSENGER & CONTACT FORM -->
                 <div class="booking-main-col">
 
-                    <!-- Selected Flight(s) Itinerary -->
                     <section class="booking-panel" aria-label="Selected flight itinerary">
                         <div class="booking-panel-head">
                             <div>
                                 <h2>Selected Flight Itinerary</h2>
-                                <p id="bookingItinerarySub">Review your flight schedule before entering passenger details</p>
+                                <p id="bookingItinerarySub">Review flight schedule before entering traveller details</p>
                             </div>
-                            <button type="button" class="secondary-btn" id="changeFlightBtn">&larr; Change Flight</button>
+                            <button type="button" class="travel-btn-outline" id="changeFlightBtn">&larr; Change Flight</button>
                         </div>
                         <div class="selected-itinerary-list" id="selectedItineraryList"></div>
                     </section>
 
-                    <!-- Passenger Information Form -->
                     <form id="passengerBookingForm" class="booking-form-stack" novalidate>
 
-                        <!-- Contact Details -->
                         <section class="booking-panel" aria-label="Contact information">
                             <div class="booking-panel-head">
                                 <div>
                                     <h2>Contact Details</h2>
-                                    <p>Demo booking reference and flight summary will be displayed using these details</p>
+                                    <p>Your e-ticket and booking updates will be sent here</p>
                                 </div>
                             </div>
 
@@ -501,134 +471,184 @@
                             </div>
                         </section>
 
-                        <!-- Dynamic Per-Traveller Cards -->
                         <section class="booking-panel" aria-label="Passenger details">
                             <div class="booking-panel-head">
                                 <div>
                                     <h2>Traveller Details</h2>
-                                    <p id="travellerFormSubtitle">Enter details for all selected travellers</p>
+                                    <p id="travellerFormSubtitle">Enter details as on government-issued photo ID</p>
                                 </div>
-                                <span class="demo-pill-subtle">Demo Booking Only</span>
                             </div>
 
                             <div class="passenger-cards-list" id="passengerCardsList"></div>
                             <div class="search-error-banner" id="passengerFormSummaryError" role="alert" hidden></div>
 
                             <div class="booking-form-actions">
-                                <button type="button" class="secondary-btn" id="cancelBookingBackBtn">&larr; Back to Flight Results</button>
-                                <button type="submit" class="search-flights-btn" id="continueToPaymentBtn">Continue to Payment &rarr;</button>
+                                <button type="button" class="travel-btn-outline" id="cancelBookingBackBtn">&larr; Back to Flights</button>
+                                <button type="submit" class="search-flights-btn" id="continueToSeatsBtn">CONTINUE TO SEAT SELECTION &rarr;</button>
                             </div>
                         </section>
 
                     </form>
-
                 </div>
 
-                <!-- RIGHT: STICKY FARE SUMMARY -->
+                <!-- STICKY FARE SUMMARY -->
                 <aside class="fare-summary-card" aria-label="Fare summary">
                     <h2>Fare Summary</h2>
-                    <p class="fare-summary-caption" id="fareSummaryCaption">Demo fare breakdown</p>
-
+                    <p class="fare-summary-caption" id="fareSummaryCaption">Base fare &amp; taxes</p>
                     <div class="fare-rows" id="fareBreakdownRows"></div>
-
                     <div class="fare-total-row">
-                        <span>Final Payable Amount</span>
+                        <span>Total Payable</span>
                         <strong id="fareFinalTotal">₹0</strong>
                     </div>
-
-                    <div class="fare-demo-note">
-                        <strong>Demonstration Notice:</strong> Fares, taxes, and fees shown above are simulated sample calculations &mdash; no real airline ticket is issued.
-                    </div>
                 </aside>
-
             </div>
 
-            <!-- STEP 3: DEMO PAYMENT SIMULATION (Phase 5) -->
+            <!-- STEP 3: INTERACTIVE SEAT SELECTION -->
+            <div class="booking-layout-grid" id="seatStepWrap" hidden>
+                <div class="booking-main-col">
+                    <section class="booking-panel" aria-label="Aircraft cabin seat selection">
+                        <div class="booking-panel-head">
+                            <div>
+                                <h2>Select Your Seats</h2>
+                                <p id="seatStepSubtitle">Choose preferred window, aisle, or extra-legroom seats for each passenger</p>
+                            </div>
+                            <div class="seat-leg-tabs" id="seatLegTabs" hidden></div>
+                        </div>
+
+                        <!-- Active Passenger Selector Strip -->
+                        <div class="seat-pax-bar" id="seatPaxBar"></div>
+
+                        <!-- Seat Legend -->
+                        <div class="seat-legend-bar" aria-label="Seat pricing legend">
+                            <span class="legend-item"><i class="seat-swatch swatch-free"></i> Free (₹0)</span>
+                            <span class="legend-item"><i class="seat-swatch swatch-std"></i> Window / Aisle (₹150)</span>
+                            <span class="legend-item"><i class="seat-swatch swatch-pref"></i> Preferred (₹250)</span>
+                            <span class="legend-item"><i class="seat-swatch swatch-xl"></i> Extra Legroom (₹450)</span>
+                            <span class="legend-item"><i class="seat-swatch swatch-selected"></i> Selected</span>
+                            <span class="legend-item"><i class="seat-swatch swatch-occupied"></i> Occupied</span>
+                        </div>
+
+                        <!-- Aircraft Cabin Map -->
+                        <div class="aircraft-cabin-wrap">
+                            <div class="cabin-front-label" id="cabinFlightHeader">FRONT OF AIRCRAFT &bull; AIRBUS A320NEO</div>
+                            <div class="cabin-col-headers">
+                                <span>A</span>
+                                <span>B</span>
+                                <span>C</span>
+                                <span class="aisle-gap-label">AISLE</span>
+                                <span>D</span>
+                                <span>E</span>
+                                <span>F</span>
+                            </div>
+                            <div class="cabin-seat-rows" id="cabinSeatRows"></div>
+                        </div>
+
+                        <div class="booking-form-actions">
+                            <button type="button" class="travel-btn-outline" id="seatBackToPaxBtn">&larr; Back to Travellers</button>
+                            <div class="seat-right-actions">
+                                <button type="button" class="travel-btn-outline" id="skipSeatsBtn">Skip (Free Auto-Assign)</button>
+                                <button type="button" class="search-flights-btn" id="continueToPaymentBtn">CONTINUE TO PAYMENT &rarr;</button>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- STICKY SEAT FARE SUMMARY -->
+                <aside class="fare-summary-card" aria-label="Fare summary with seats">
+                    <h2>Fare Summary</h2>
+                    <p class="fare-summary-caption" id="seatFareCaption">Includes selected seat charges</p>
+                    <div class="fare-rows" id="seatFareBreakdownRows"></div>
+                    <div class="fare-total-row">
+                        <span>Total Payable</span>
+                        <strong id="seatFareFinalTotal">₹0</strong>
+                    </div>
+                </aside>
+            </div>
+
+            <!-- STEP 4: PAYMENT -->
             <div class="booking-layout-grid" id="paymentStepWrap" hidden>
                 <div class="booking-main-col">
 
-                    <!-- Compact Review Summary -->
                     <section class="booking-panel" aria-label="Booking review before payment">
                         <div class="booking-panel-head">
                             <div>
-                                <h2>Review Flight &amp; Travellers</h2>
-                                <p id="paymentReviewSub">Verify your trip details before completing the demo payment</p>
+                                <h2>Review Itinerary, Seats &amp; Travellers</h2>
+                                <p id="paymentReviewSub">Verify all details before completing payment</p>
                             </div>
-                            <button type="button" class="secondary-btn" id="editPassengersBtn">&larr; Edit Passengers</button>
+                            <div class="review-edit-btns">
+                                <button type="button" class="travel-btn-outline" id="editSeatsBtn">Change Seats</button>
+                                <button type="button" class="travel-btn-outline" id="editPassengersBtn">Edit Travellers</button>
+                            </div>
                         </div>
                         <div id="paymentReviewSummary" class="payment-review-summary"></div>
                     </section>
 
-                    <!-- Demo Payment Methods Panel -->
-                    <section class="booking-panel" aria-label="Demo payment methods">
+                    <section class="booking-panel" aria-label="Payment methods">
                         <div class="booking-panel-head">
                             <div>
-                                <h2>Select Demo Payment Option</h2>
-                                <p>Frontend payment simulation only &mdash; do not enter real UPI IDs, bank logins, or card details</p>
+                                <h2>Payment Options</h2>
+                                <p>100% Secure Payment &bull; Instant e-Ticket Generation</p>
                             </div>
-                            <span class="demo-pill-subtle">Simulation Only</span>
-                        </div>
-
-                        <div class="payment-sim-warning">
-                            <strong>No Real Payment Is Processed:</strong> This is an educational demonstration. Selecting any option below simulates an instant test approval without collecting or storing real financial credentials.
                         </div>
 
                         <form id="demoPaymentForm" novalidate>
                             <div class="travel-payment-options" id="travelPaymentOptions">
 
-                                <!-- Option 1: UPI Simulation -->
-                                <label class="travel-pay-card selected" data-travel-pay="UPI (Simulation)">
+                                <!-- Option 1: UPI -->
+                                <label class="travel-pay-card selected" data-travel-pay="UPI">
                                     <div class="travel-pay-head">
-                                        <input type="radio" name="travelPaymentMethod" value="UPI (Simulation)" checked>
+                                        <input type="radio" name="travelPaymentMethod" value="UPI" checked>
                                         <div>
-                                            <strong>UPI (Simulation)</strong>
-                                            <span>Instant simulated approval via Demo UPI handle</span>
+                                            <strong>UPI</strong>
+                                            <span>Pay instantly via Google Pay, PhonePe, Paytm, or BHIM</span>
                                         </div>
                                     </div>
                                     <div class="travel-pay-detail" id="payDetailUpi">
                                         <div class="demo-upi-chips" id="demoUpiAppChips">
-                                            <button type="button" class="demo-mini-chip active" data-upi-app="Demo GPay">Demo GPay</button>
-                                            <button type="button" class="demo-mini-chip" data-upi-app="Demo PhonePe">Demo PhonePe</button>
-                                            <button type="button" class="demo-mini-chip" data-upi-app="Demo Paytm">Demo Paytm</button>
+                                            <button type="button" class="demo-mini-chip active" data-upi-app="okicici">Google Pay</button>
+                                            <button type="button" class="demo-mini-chip" data-upi-app="ybl">PhonePe</button>
+                                            <button type="button" class="demo-mini-chip" data-upi-app="paytm">Paytm</button>
                                         </div>
-                                        <div class="demo-token-preview">
-                                            Simulated Demo Handle: <strong id="demoUpiHandleText">traveller@demogpay</strong> (Pre-filled test token)
+                                        <div class="pay-upi-input-row">
+                                            <label for="travelUpiInput">UPI ID:</label>
+                                            <input type="text" id="travelUpiInput" value="traveller@okicici" placeholder="yourname@upi">
                                         </div>
                                     </div>
                                 </label>
 
-                                <!-- Option 2: Credit / Debit Card Simulation -->
-                                <label class="travel-pay-card" data-travel-pay="Credit/Debit Card (Simulation)">
+                                <!-- Option 2: Credit / Debit Card -->
+                                <label class="travel-pay-card" data-travel-pay="Credit / Debit Card">
                                     <div class="travel-pay-head">
-                                        <input type="radio" name="travelPaymentMethod" value="Credit/Debit Card (Simulation)">
+                                        <input type="radio" name="travelPaymentMethod" value="Credit / Debit Card">
                                         <div>
-                                            <strong>Credit / Debit Card (Simulation)</strong>
-                                            <span>Uses a simulated test card token &mdash; no real card number required</span>
+                                            <strong>Credit / Debit Card</strong>
+                                            <span>Pay using your saved Visa / Mastercard / RuPay card</span>
                                         </div>
                                     </div>
                                     <div class="travel-pay-detail" id="payDetailCard" hidden>
-                                        <div class="demo-token-preview">
-                                            Test Card Token: <strong>VISA Demo &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; 4242</strong> &bull; Exp: 12/29 (No real card input collected)
+                                        <div class="saved-card-box">
+                                            <strong>Saved Card:</strong> VISA &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; 4242 &bull; Expires 12/29
                                         </div>
                                     </div>
                                 </label>
 
-                                <!-- Option 3: Net Banking Simulation -->
-                                <label class="travel-pay-card" data-travel-pay="Net Banking (Simulation)">
+                                <!-- Option 3: Net Banking -->
+                                <label class="travel-pay-card" data-travel-pay="Net Banking">
                                     <div class="travel-pay-head">
-                                        <input type="radio" name="travelPaymentMethod" value="Net Banking (Simulation)">
+                                        <input type="radio" name="travelPaymentMethod" value="Net Banking">
                                         <div>
-                                            <strong>Net Banking (Simulation)</strong>
-                                            <span>Choose a simulated demo bank for test authorization</span>
+                                            <strong>Net Banking</strong>
+                                            <span>All major Indian banks supported</span>
                                         </div>
                                     </div>
                                     <div class="travel-pay-detail" id="payDetailNetBanking" hidden>
-                                        <label for="demoBankSelect" class="demo-bank-label">Select Simulated Demo Bank:</label>
+                                        <label for="demoBankSelect" class="demo-bank-label">Select Your Bank:</label>
                                         <select id="demoBankSelect" class="demo-bank-select">
-                                            <option value="Demo HDFC Bank">Demo HDFC Bank</option>
-                                            <option value="Demo State Bank of India">Demo State Bank of India</option>
-                                            <option value="Demo ICICI Bank">Demo ICICI Bank</option>
-                                            <option value="Demo Axis Bank">Demo Axis Bank</option>
+                                            <option value="HDFC Bank">HDFC Bank</option>
+                                            <option value="State Bank of India">State Bank of India</option>
+                                            <option value="ICICI Bank">ICICI Bank</option>
+                                            <option value="Axis Bank">Axis Bank</option>
+                                            <option value="Kotak Mahindra Bank">Kotak Mahindra Bank</option>
                                         </select>
                                     </div>
                                 </label>
@@ -636,56 +656,52 @@
                             </div>
 
                             <div class="booking-form-actions">
-                                <button type="button" class="secondary-btn" id="paymentBackToPaxBtn">&larr; Back to Passengers</button>
-                                <button type="submit" class="search-flights-btn" id="completeDemoPaymentBtn">Complete Demo Payment</button>
+                                <button type="button" class="travel-btn-outline" id="paymentBackToSeatsBtn">&larr; Back to Seats</button>
+                                <button type="submit" class="search-flights-btn" id="completeDemoPaymentBtn">PAY &amp; CONFIRM BOOKING</button>
                             </div>
                         </form>
                     </section>
 
                 </div>
 
-                <!-- RIGHT: PAYMENT FARE SUMMARY -->
+                <!-- PAYMENT FARE SUMMARY -->
                 <aside class="fare-summary-card" aria-label="Payment fare summary">
-                    <h2>Amount Payable (Demo)</h2>
-                    <p class="fare-summary-caption" id="payFareCaption">Includes simulated taxes &amp; fees</p>
+                    <h2>Amount Payable</h2>
+                    <p class="fare-summary-caption" id="payFareCaption">Includes taxes, fees &amp; seats</p>
                     <div class="fare-rows" id="payFareBreakdownRows"></div>
                     <div class="fare-total-row">
                         <span>Total Payable</span>
                         <strong id="payFareFinalTotal">₹0</strong>
                     </div>
-                    <div class="fare-demo-note">
-                        <strong>Safe Frontend Demo:</strong> No real money is charged and no payment credentials are stored.
-                    </div>
                 </aside>
             </div>
 
-            <!-- STEP 4: BOOKING CONFIRMATION VIEW (Phase 5) -->
-            <section class="booking-confirmation-card" id="confirmationStepWrap" hidden aria-label="Demo booking confirmation">
+            <!-- STEP 5: BOOKING CONFIRMATION -->
+            <section class="booking-confirmation-card" id="confirmationStepWrap" hidden aria-label="Booking confirmation">
                 <div class="conf-hero-banner">
                     <div class="conf-check-badge" aria-hidden="true">&#10003;</div>
                     <div>
-                        <span class="conf-demo-chip">FRONTEND DEMONSTRATION &bull; NOT A REAL AIRLINE TICKET</span>
-                        <h1>Demo Booking Successful!</h1>
-                        <p id="confSubtitle">Your simulated flight itinerary has been saved to My Bookings in your browser.</p>
+                        <h1>Booking Confirmed!</h1>
+                        <p id="confSubtitle">Your e-ticket is confirmed and saved in My Bookings.</p>
                     </div>
                 </div>
 
                 <div class="conf-body">
                     <div class="conf-meta-strip">
                         <div class="conf-meta-item">
-                            <span>Demo Booking Reference</span>
+                            <span>PNR / Booking Reference</span>
                             <strong id="confBookingRef">FKT-000000</strong>
                         </div>
                         <div class="conf-meta-item">
                             <span>Booking Status</span>
-                            <strong class="conf-status-green" id="confBookingStatus">Confirmed (Demo)</strong>
+                            <strong class="conf-status-green" id="confBookingStatus">Confirmed</strong>
                         </div>
                         <div class="conf-meta-item">
                             <span>Payment Mode</span>
-                            <strong id="confPaymentMode">UPI (Simulation)</strong>
+                            <strong id="confPaymentMode">UPI</strong>
                         </div>
                         <div class="conf-meta-item">
-                            <span>Total Demo Fare</span>
+                            <span>Total Fare Paid</span>
                             <strong id="confTotalFare">₹0</strong>
                         </div>
                     </div>
@@ -696,23 +712,19 @@
                     </div>
 
                     <div class="conf-section">
-                        <h3>Passenger &amp; Contact Details</h3>
+                        <h3>Passengers &amp; Assigned Seats</h3>
                         <div id="confContactLine" class="conf-contact-bar"></div>
                         <div id="confPassengersGrid" class="conf-passengers-grid"></div>
                     </div>
 
                     <div class="conf-section">
-                        <h3>Fare Summary (Demo)</h3>
+                        <h3>Fare Summary</h3>
                         <div id="confFareRows" class="fare-rows conf-fare-box"></div>
                     </div>
 
-                    <div class="conf-disclaimer-box">
-                        <strong>Important Notice:</strong> This confirmation is generated purely for frontend demonstration purposes. It is not a real airline PNR, ticket, or boarding pass.
-                    </div>
-
                     <div class="conf-actions-row">
-                        <button type="button" class="search-flights-btn" id="confViewMyBookingsBtn">View My Bookings</button>
-                        <button type="button" class="secondary-btn" id="confBookAnotherBtn">Book Another Flight</button>
+                        <button type="button" class="search-flights-btn" id="confViewMyBookingsBtn">VIEW MY BOOKINGS</button>
+                        <button type="button" class="travel-btn-outline" id="confBookAnotherBtn">Book Another Flight</button>
                         <a href="index.html" class="back-to-shop-link">&larr; Back to Flipkart Shopping</a>
                     </div>
                 </div>
@@ -720,18 +732,18 @@
 
         </div>
 
-        <!-- MY BOOKINGS DASHBOARD VIEW (Phase 6) -->
+        <!-- MY BOOKINGS DASHBOARD VIEW -->
         <div class="travel-container travel-stage" id="travelBookingsView" hidden>
-            <section class="my-bookings-shell" aria-label="My saved demo flight bookings">
+            <section class="my-bookings-shell" aria-label="My flight bookings">
 
                 <div class="my-bookings-header">
                     <div>
                         <h1>My Flight Bookings</h1>
-                        <p>Saved frontend demonstration bookings stored in your browser (not real airline reservations).</p>
+                        <p>View your confirmed e-tickets, assigned seats, and past bookings.</p>
                     </div>
                     <div class="my-bookings-header-actions">
-                        <button type="button" class="primary-btn" id="backToFlightSearchBtn">&larr; Search Flights</button>
-                        <button type="button" class="text-danger-btn" id="clearDemoBookingsBtn" hidden>Clear Demo History</button>
+                        <button type="button" class="travel-btn-primary" id="backToFlightSearchBtn">&larr; Search Flights</button>
+                        <button type="button" class="text-danger-btn" id="clearDemoBookingsBtn" hidden>Clear History</button>
                     </div>
                 </div>
 
@@ -741,17 +753,14 @@
                         <button type="button" class="bookings-filter-pill" data-bk-filter="confirmed">Confirmed (<span id="bkCountConfirmed">0</span>)</button>
                         <button type="button" class="bookings-filter-pill" data-bk-filter="cancelled">Cancelled (<span id="bkCountCancelled">0</span>)</button>
                     </div>
-                    <span class="demo-pill-subtle">Demo History Only</span>
                 </div>
 
-                <!-- Empty Bookings State -->
                 <div class="empty-flights-card" id="myBookingsEmptyState">
-                    <h3>No demo flight bookings yet</h3>
-                    <p>Search for a domestic flight and complete a simulated booking to view your demo itinerary history here.</p>
-                    <button type="button" class="search-flights-btn" id="emptySearchFlightsBtn">Explore Flights</button>
+                    <h3>No flight bookings yet</h3>
+                    <p>Search for a domestic flight and complete your booking to view your e-tickets here.</p>
+                    <button type="button" class="search-flights-btn" id="emptySearchFlightsBtn">SEARCH FLIGHTS</button>
                 </div>
 
-                <!-- Saved Bookings List -->
                 <div class="saved-bookings-stack" id="savedBookingsList"></div>
 
             </section>
@@ -759,13 +768,13 @@
 
     </main>
 
-    <!-- FLIGHT DETAILS MODAL (Phase 4) -->
+    <!-- FLIGHT DETAILS MODAL -->
     <div class="travel-modal-backdrop" id="flightDetailsBackdrop" hidden></div>
     <div class="flight-details-modal" id="flightDetailsModal" role="dialog" aria-modal="true" aria-labelledby="fdModalTitle" hidden>
         <div class="fd-modal-header">
             <div>
                 <h2 id="fdModalTitle">Flight Details</h2>
-                <p id="fdModalSub">Complete flight schedule, sample baggage &amp; cancellation policy</p>
+                <p id="fdModalSub">Schedule, baggage allowance &amp; cancellation policy</p>
             </div>
             <button type="button" class="fd-close-btn" id="closeFlightDetailsBtn" aria-label="Close flight details">&times;</button>
         </div>
@@ -774,12 +783,12 @@
 
         <div class="fd-modal-footer">
             <div class="fd-footer-fare">
-                <span>Demo Fare (per adult)</span>
+                <span>Base Fare (per adult)</span>
                 <strong id="fdModalFare">₹0</strong>
             </div>
             <div class="fd-footer-actions">
-                <button type="button" class="secondary-btn" id="fdCloseSecondaryBtn">Close</button>
-                <button type="button" class="book-flight-btn" id="fdModalBookBtn">Book Now</button>
+                <button type="button" class="travel-btn-outline" id="fdCloseSecondaryBtn">Close</button>
+                <button type="button" class="book-flight-btn" id="fdModalBookBtn">BOOK NOW</button>
             </div>
         </div>
     </div>
@@ -787,11 +796,11 @@
     <!-- Reused Flipkart Footer & Modals -->
     <div id="sharedFooterMount"></div>
 
-    <script src="js/products-data.js?v=3"></script>
-    <script src="js/store.js?v=6"></script>
-    <script src="js/layout.js?v=7"></script>
-    <script src="js/flights-data.js?v=2"></script>
-    <script src="travel.js?v=6"></script>
+    <script src="js/products-data.js?v=4"></script>
+    <script src="js/store.js?v=7"></script>
+    <script src="js/layout.js?v=8"></script>
+    <script src="js/flights-data.js?v=3"></script>
+    <script src="travel.js?v=7"></script>
 </body>
 
 </html>

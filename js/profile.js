@@ -63,7 +63,7 @@
             dom.ordersList.innerHTML = `
                 <div class="empty-results">
                     <h3>No orders yet</h3>
-                    <p>Place a demo order from Cart or Buy Now and it will appear here automatically.</p>
+                    <p>Place an order from Cart or Buy Now and it will appear here automatically.</p>
                     <a href="category.html?cat=all" class="primary-btn" style="text-decoration:none;">Start Shopping</a>
                 </div>
             `;
@@ -99,7 +99,7 @@
                             </div>
                             <div style="display:flex;align-items:center;gap:12px;">
                                 <strong>${Store.formatINR(ord.total)}</strong>
-                                <span class="order-status-pill">Confirmed (Demo)</span>
+                                <span class="order-status-pill">Confirmed</span>
                             </div>
                         </div>
                         <div class="order-history-items">${itemsHtml}</div>

@@ -212,8 +212,8 @@
             card.classList.toggle("selected", Boolean(radio && radio.checked));
         });
 
-        dom.upiDemoDetail.hidden = val !== "UPI (Demo)";
-        dom.cardDemoDetail.hidden = val !== "Card (Demo)";
+        dom.upiDemoDetail.hidden = val !== "UPI";
+        dom.cardDemoDetail.hidden = val !== "Credit / Debit Card";
     }
 
     function showOrderConfirmation(order) {
@@ -287,7 +287,7 @@
 
             if (shell) shell.syncBadges(false, false);
             showOrderConfirmation(newOrder);
-            Store.showToast(`Demo Order #${newOrder.id} confirmed!`);
+            Store.showToast(`Order #${newOrder.id} confirmed!`);
         });
     }
 

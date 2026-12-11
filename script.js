@@ -801,12 +801,12 @@
         const orders = Store.getOrders();
         const contentMap = {
             orders: {
-                title: "Orders & Tracking (Demo)",
+                title: "Orders & Tracking",
                 html: () => {
                     if (orders.length === 0) {
                         return `
-                            <p>You haven't placed any demo orders yet.</p>
-                            <p class="demo-note">Add products to your Cart and click "Place Order (Demo)" to test order history right in your browser.</p>
+                            <p>You haven't placed any orders yet.</p>
+                            <p class="muted-text">Add products to your Cart and complete checkout to track your orders here.</p>
                         `;
                     }
                     return orders
@@ -819,7 +819,7 @@
                                 </div>
                                 <div class="flight-fare">
                                     <strong>${Store.formatINR(ord.total)}</strong>
-                                    <span>Confirmed (Demo)</span>
+                                    <span>Confirmed</span>
                                 </div>
                             </div>
                         `
@@ -830,7 +830,7 @@
             notifications: {
                 title: "Notification Preferences",
                 html: () => `
-                    <p>Customize which storefront alerts you want to receive (saved locally in this browser).</p>
+                    <p>Customize which Flipkart alerts you want to receive.</p>
                     <label class="toggle-pref-row">
                         <span>Order &amp; Delivery Updates</span>
                         <input type="checkbox" data-pref-key="orders" ${state.notifPrefs.orders ? "checked" : ""}>
@@ -852,34 +852,31 @@
                     <ul class="detail-highlights">
                         <li><strong>Delivery:</strong> Free standard delivery on orders above ₹499.</li>
                         <li><strong>Returns:</strong> 7–10 day hassle-free replacement on eligible products.</li>
-                        <li><strong>Bank Offers:</strong> 10% Instant Discount shown on featured 5G smartphone banners.</li>
+                        <li><strong>Bank Offers:</strong> 10% Instant Discount on featured 5G smartphone offers.</li>
                     </ul>
-                    <p class="demo-note">Frontend demo support panel &mdash; live chat &amp; ticketing require a backend service.</p>
                 `
             },
             advertise: {
                 title: "Advertise on Flipkart",
                 html: () => `
                     <p>Promote your brand across homepage banners, category spotlights, and sponsored product cards.</p>
-                    <p class="demo-note">Frontend demonstration of Flipkart's seller &amp; advertiser entry point.</p>
                 `
             },
             download: {
-                title: "Download the Mobile App",
+                title: "Download the Flipkart App",
                 html: () => `
-                    <p>Get faster checkout, instant deal notifications, and exclusive mobile-only coupons.</p>
-                    <p class="demo-note">Mobile app store links are simulated in this static HTML/CSS/JS frontend project.</p>
+                    <p>Get faster checkout, instant deal notifications, and exclusive mobile-only coupons on Android and iOS.</p>
                 `
             },
             about: {
-                title: "About This Storefront",
+                title: "About Flipkart",
                 html: () => `
-                    <p>An interactive Flipkart-inspired e-commerce frontend built with pure HTML, CSS, and Vanilla JavaScript across 15 shopping categories with live search, shrinking navbar, wishlist, and persistent cart.</p>
+                    <p>India's leading online shopping destination across 15+ categories — from Electronics and Mobiles to Fashion, Home, Appliances, Grocery, and Travel.</p>
                 `
             },
             careers: {
-                title: "Careers",
-                html: () => `<p>Frontend demo link — career portal integration would connect to a backend HR system.</p>`
+                title: "Careers at Flipkart",
+                html: () => `<p>Explore open roles across engineering, product design, supply chain, and customer experience.</p>`
             },
             stories: {
                 title: "Flipkart Stories",
@@ -888,8 +885,7 @@
             payments: {
                 title: "Payments Information",
                 html: () => `
-                    <p>Simulated storefront supporting UPI, Credit/Debit Cards, Net Banking, and Cash on Delivery options.</p>
-                    <p class="demo-note">No real payments are processed in this frontend demo.</p>
+                    <p>We support UPI, Credit/Debit Cards, Net Banking, and Cash on Delivery options across eligible pincodes.</p>
                 `
             },
             shipping: {
@@ -903,8 +899,8 @@
         };
 
         const entry = contentMap[topic] || {
-            title: "Storefront Info",
-            html: () => `<p>Frontend demo section.</p>`
+            title: "Flipkart Information",
+            html: () => `<p>Explore deals and support options on Flipkart.</p>`
         };
 
         dom.infoModalTitle.textContent = entry.title;

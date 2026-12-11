@@ -9,9 +9,9 @@
 ========================================================= */
 
 const DEMO_USERS = [
-    { username: "admin", email: "admin@flipkart-demo.local", name: "Admin", password: "admin123" },
-    { username: "student", email: "student@flipkart-demo.local", name: "Student", password: "student123" },
-    { username: "user", email: "user@flipkart-demo.local", name: "User", password: "user123" }
+    { username: "admin", email: "admin@flipkart.com", name: "Admin", password: "admin123" },
+    { username: "student", email: "student@flipkart.com", name: "Student", password: "student123" },
+    { username: "user", email: "user@flipkart.com", name: "User", password: "user123" }
 ];
 
 const LOGGED_IN_USER_KEY = "loggedInUser";
@@ -71,17 +71,8 @@ document.addEventListener("DOMContentLoaded", function () {
     // Forgot Password hint
     forgotPasswordLink.addEventListener("click", function (event) {
         event.preventDefault();
-        showMessage("Demo accounts: admin / admin123, student / student123, or sign in with any valid email & 6+ char password.", "info");
+        showMessage("Enter your registered email and a 6+ character password to sign in.", "info");
     });
-
-    // Quick fill demo account button
-    if (fillDemoBtn) {
-        fillDemoBtn.addEventListener("click", function () {
-            usernameInput.value = "admin";
-            passwordInput.value = "admin123";
-            showMessage("Filled demo credentials (admin / admin123). Click LOGIN to continue.", "info");
-        });
-    }
 
     // Handle LOGIN submit
     loginForm.addEventListener("submit", function (event) {
@@ -126,7 +117,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 email: enteredIdentifier
             };
         } else {
-            showMessage("Invalid Username or Password. Try admin / admin123, student / student123, or a valid email address.", "error");
+            showMessage("Invalid Email/Username or Password. Please check your credentials and try again.", "error");
             return;
         }
 
