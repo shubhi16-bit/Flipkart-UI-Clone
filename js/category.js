@@ -81,25 +81,25 @@
     function getFilteredAndSortedProducts() {
         let list = getBasePool();
 
-        if (filterState.brands.length > 0) {
+        if (filterState.brands.length> 0) {
             const lowerBrands = filterState.brands.map((b) => b.toLowerCase());
             list = list.filter((p) => lowerBrands.includes((p.brand || "").toLowerCase()));
         }
 
         if (filterState.minPrice !== null) {
-            list = list.filter((p) => p.price >= filterState.minPrice);
+            list = list.filter((p) => p.price>= filterState.minPrice);
         }
 
         if (filterState.maxPrice !== null) {
             list = list.filter((p) => p.price <= filterState.maxPrice);
         }
 
-        if (filterState.minRating > 0) {
-            list = list.filter((p) => p.rating >= filterState.minRating);
+        if (filterState.minRating> 0) {
+            list = list.filter((p) => p.rating>= filterState.minRating);
         }
 
-        if (filterState.minDiscount > 0) {
-            list = list.filter((p) => Store.getDiscountPercent(p.price, p.mrp) >= filterState.minDiscount);
+        if (filterState.minDiscount> 0) {
+            list = list.filter((p) => Store.getDiscountPercent(p.price, p.mrp)>= filterState.minDiscount);
         }
 
         if (filterState.inStockOnly) {
@@ -197,11 +197,11 @@
             chips.push({ key: `brand:${brand}`, label: `Brand: ${brand}` });
         });
 
-        if (filterState.minRating > 0) {
+        if (filterState.minRating> 0) {
             chips.push({ key: "rating", label: `Rating: ${filterState.minRating}★ & above` });
         }
 
-        if (filterState.minDiscount > 0) {
+        if (filterState.minDiscount> 0) {
             chips.push({ key: "discount", label: `Discount: ${filterState.minDiscount}%+` });
         }
 
@@ -221,7 +221,7 @@
                 (chip) => `
                 <button type="button" class="filter-chip" data-remove-chip="${Store.escapeHtml(chip.key)}">
                     <span>${Store.escapeHtml(chip.label)}</span>
-                    <span aria-hidden="true">&times;</span>
+                    <span>&times;</span>
                 </button>
             `
             )
@@ -307,7 +307,7 @@
             const maxVal = dom.maxPriceInput.value.trim();
             filterState.minPrice = minVal !== "" ? Math.max(0, Number(minVal)) : null;
             filterState.maxPrice = maxVal !== "" ? Math.max(0, Number(maxVal)) : null;
-            if (filterState.minPrice !== null && filterState.maxPrice !== null && filterState.minPrice > filterState.maxPrice) {
+            if (filterState.minPrice !== null && filterState.maxPrice !== null && filterState.minPrice> filterState.maxPrice) {
                 const temp = filterState.minPrice;
                 filterState.minPrice = filterState.maxPrice;
                 filterState.maxPrice = temp;

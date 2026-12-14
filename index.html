@@ -22,19 +22,19 @@
 
         <div class="top-left">
 
-            <button type="button" class="flipkart-btn" id="flipkartHomeBtn" aria-label="Flipkart Home">
+            <button type="button" class="flipkart-btn" id="flipkartHomeBtn">
                 <span class="flipkart-logo">f</span>
                 <span>Flipkart</span>
             </button>
 
-            <button type="button" class="travel-btn" id="travelBtn" aria-label="Flipkart Travel">
+            <button type="button" class="travel-btn" id="travelBtn">
                 <span class="travel-icon">✈</span>
                 <span>Travel</span>
             </button>
 
         </div>
 
-        <div class="location" id="locationTrigger" role="button" tabindex="0" aria-label="Select delivery location">
+        <div class="location" id="locationTrigger" tabindex="0">
             <img src="assets/images/icons/location.png" alt="Location" class="header-icon location-icon">
             <strong id="locationStatus">Location not set</strong>
             <a href="#select-location" id="locationAction">Select delivery location ❯</a>
@@ -53,9 +53,9 @@
         <header class="header">
 
             <div class="search-wrapper" id="searchWrapper">
-                <form class="search-bar" id="searchForm" role="search">
+                <form class="search-bar" id="searchForm">
 
-                    <button type="submit" class="search-icon-btn" id="searchBtn" aria-label="Search products">
+                    <button type="submit" class="search-icon-btn" id="searchBtn">
                         <span class="search-icon">⌕</span>
                     </button>
 
@@ -64,64 +64,64 @@
                         id="searchInput"
                         placeholder="Search for Products, Brands and More"
                         autocomplete="off"
-                        aria-label="Search for Products, Brands and More"
-                    >
 
-                    <button type="button" class="search-clear-btn" id="searchClearBtn" aria-label="Clear search" hidden>
+>
+
+                    <button type="button" class="search-clear-btn" id="searchClearBtn">
                         &times;
                     </button>
 
                 </form>
 
-                <div class="search-suggestions" id="searchSuggestions" role="listbox" aria-label="Search suggestions" hidden></div>
+                <div class="search-suggestions" id="searchSuggestions"  hidden></div>
             </div>
 
             <div class="account-options">
 
-                <button type="button" class="account-item" id="loginBtn" aria-haspopup="dialog">
-                    <span class="user-status-dot" id="userStatusDot" hidden aria-hidden="true"></span>
+                <button type="button" class="account-item" id="loginBtn">
+                    <span class="user-status-dot" id="userStatusDot" hidden></span>
                     <span id="loginLabel">Login</span>
                     <img src="assets/images/icons/login.png" alt="" class="dropdown-arrow" id="loginArrow">
                 </button>
 
                 <div class="more-wrapper" id="moreWrapper">
-                    <button type="button" class="account-item" id="moreBtn" aria-expanded="false" aria-haspopup="menu">
+                    <button type="button" class="account-item" id="moreBtn">
                         <span>More</span>
                         <img src="assets/images/icons/login.png" alt="" class="dropdown-arrow" id="moreArrow">
                     </button>
 
-                    <div class="more-dropdown" id="moreDropdown" role="menu" aria-label="More options">
-                        <button type="button" class="dropdown-item" data-more-action="wishlist" role="menuitem">
+                    <div class="more-dropdown" id="moreDropdown">
+                        <button type="button" class="dropdown-item" data-more-action="wishlist">
                             <span>My Wishlist</span>
                             <span class="dropdown-pill" id="moreWishlistCount">0</span>
                         </button>
-                        <button type="button" class="dropdown-item" data-more-action="orders" role="menuitem">
+                        <button type="button" class="dropdown-item" data-more-action="orders">
                             <span>Orders &amp; Tracking</span>
                         </button>
-                        <button type="button" class="dropdown-item" data-more-action="notifications" role="menuitem">
+                        <button type="button" class="dropdown-item" data-more-action="notifications">
                             <span>Notification Preferences</span>
                         </button>
-                        <button type="button" class="dropdown-item" data-more-action="support" role="menuitem">
+                        <button type="button" class="dropdown-item" data-more-action="support">
                             <span>24x7 Customer Care</span>
                         </button>
-                        <button type="button" class="dropdown-item" data-more-action="advertise" role="menuitem">
+                        <button type="button" class="dropdown-item" data-more-action="advertise">
                             <span>Advertise on Flipkart</span>
                         </button>
-                        <button type="button" class="dropdown-item" data-more-action="download" role="menuitem">
+                        <button type="button" class="dropdown-item" data-more-action="download">
                             <span>Download App</span>
                         </button>
                     </div>
                 </div>
 
-                <button type="button" class="account-item wishlist-nav-btn" id="wishlistBtn" aria-label="Open Wishlist">
-                    <svg class="wishlist-svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <button type="button" class="account-item wishlist-nav-btn" id="wishlistBtn">
+                    <svg class="wishlist-svg-icon" viewBox="0 0 24 24">
                         <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
                     </svg>
                     <span>Wishlist</span>
                     <span class="nav-badge" id="wishlistBadge">0</span>
                 </button>
 
-                <button type="button" class="account-item cart-nav-btn" id="cartBtn" aria-label="Open Cart">
+                <button type="button" class="account-item cart-nav-btn" id="cartBtn">
                     <img src="assets/images/icons/cart.png" alt="Cart" class="header-icon cart-icon">
                     <span>Cart</span>
                     <span class="nav-badge" id="cartBadge">0</span>
@@ -133,7 +133,7 @@
 
 
         <!-- CATEGORY NAVIGATION -->
-        <nav class="categories" id="categoryNavbar" aria-label="Product categories">
+        <nav class="categories" id="categoryNavbar">
 
             <button type="button" class="category active" data-category="all">
                 <img src="assets/images/categories/home.png" alt="For You" class="category-icon">
@@ -171,26 +171,26 @@
              PROMOTIONAL BANNERS CAROUSEL
         =============================== -->
 
-        <section class="banners-carousel-shell" id="bannersCarousel" aria-label="Promotional offers">
-            <button type="button" class="banner-nav-arrow banner-nav-prev" id="bannerPrevBtn" aria-label="Previous banners">&lsaquo;</button>
+        <section class="banners-carousel-shell" id="bannersCarousel">
+            <button type="button" class="banner-nav-arrow banner-nav-prev" id="bannerPrevBtn">&lsaquo;</button>
 
             <div class="banners">
                 <div class="banner" id="bannerBoxLeft">
-                    <div class="banner-slide active" role="button" tabindex="0" data-banner-href="product.html?id=samsung-a36" aria-label="Shop Samsung Galaxy A36 5G deal">
+                    <div class="banner-slide active" tabindex="0" data-banner-href="product.html?id=samsung-a36">
                         <img src="assets/images/banners/banner1.jpg" alt="Samsung Galaxy A36 5G — Just ₹27,999">
                     </div>
                 </div>
 
                 <div class="banner" id="bannerBoxRight">
-                    <div class="banner-slide active" role="button" tabindex="0" data-banner-href="product.html?id=mivi-one-5g" aria-label="Shop Mivi One 5G deal">
+                    <div class="banner-slide active" tabindex="0" data-banner-href="product.html?id=mivi-one-5g">
                         <img src="assets/images/banners/banner2.jpg" alt="Mivi One 5G — From ₹13,999">
                     </div>
                 </div>
             </div>
 
-            <button type="button" class="banner-nav-arrow banner-nav-next" id="bannerNextBtn" aria-label="Next banners">&rsaquo;</button>
+            <button type="button" class="banner-nav-arrow banner-nav-next" id="bannerNextBtn">&rsaquo;</button>
 
-            <div class="banner-dots" id="bannerDots" role="tablist" aria-label="Banner slide selector"></div>
+            <div class="banner-dots" id="bannerDots"></div>
         </section>
 
 
@@ -212,7 +212,7 @@
 
                     <label class="sort-control" for="sortSelect">
                         <span>Sort:</span>
-                        <select id="sortSelect" aria-label="Sort products">
+                        <select id="sortSelect">
                             <option value="featured">Featured</option>
                             <option value="price-asc">Price: Low to High</option>
                             <option value="price-desc">Price: High to Low</option>
@@ -257,15 +257,15 @@
         <div id="homepageSections">
 
             <!-- BEST SELLERS -->
-            <section class="home-section" aria-label="Best Sellers">
+            <section class="home-section">
                 <div class="home-section-header">
                     <div class="home-section-title-wrap">
                         <h2>Best Sellers</h2>
                         <span class="home-section-sub">Most loved picks across mobiles, fashion, electronics &amp; more</span>
                     </div>
                     <div class="home-section-controls">
-                        <button type="button" class="rail-nav-btn" data-rail-prev="bestSellersRail" aria-label="Scroll Best Sellers left">&lsaquo;</button>
-                        <button type="button" class="rail-nav-btn" data-rail-next="bestSellersRail" aria-label="Scroll Best Sellers right">&rsaquo;</button>
+                        <button type="button" class="rail-nav-btn" data-rail-prev="bestSellersRail">&lsaquo;</button>
+                        <button type="button" class="rail-nav-btn" data-rail-next="bestSellersRail">&rsaquo;</button>
                         <button type="button" class="section-view-all-btn" data-section-view="bestSellers">View All &rarr;</button>
                     </div>
                 </div>
@@ -273,15 +273,15 @@
             </section>
 
             <!-- TOP DEALS -->
-            <section class="home-section home-section-accent" aria-label="Top Deals">
+            <section class="home-section home-section-accent">
                 <div class="home-section-header">
                     <div class="home-section-title-wrap">
                         <h2>Top Deals of the Day</h2>
                         <span class="home-section-sub">Biggest price drops &amp; limited-time discounts</span>
                     </div>
                     <div class="home-section-controls">
-                        <button type="button" class="rail-nav-btn" data-rail-prev="topDealsRail" aria-label="Scroll Top Deals left">&lsaquo;</button>
-                        <button type="button" class="rail-nav-btn" data-rail-next="topDealsRail" aria-label="Scroll Top Deals right">&rsaquo;</button>
+                        <button type="button" class="rail-nav-btn" data-rail-prev="topDealsRail">&lsaquo;</button>
+                        <button type="button" class="rail-nav-btn" data-rail-next="topDealsRail">&rsaquo;</button>
                         <button type="button" class="section-view-all-btn" data-section-view="topDeals">View All &rarr;</button>
                     </div>
                 </div>
@@ -289,7 +289,7 @@
             </section>
 
             <!-- SHOP BY CATEGORY (ALL 15 CATEGORIES) -->
-            <section class="home-section" aria-label="Shop by Category">
+            <section class="home-section">
                 <div class="home-section-header">
                     <div class="home-section-title-wrap">
                         <h2>Shop by Category</h2>
@@ -300,15 +300,15 @@
             </section>
 
             <!-- TRENDING PRODUCTS -->
-            <section class="home-section" aria-label="Trending Products">
+            <section class="home-section">
                 <div class="home-section-header">
                     <div class="home-section-title-wrap">
                         <h2>Trending Products</h2>
                         <span class="home-section-sub">What shoppers are adding to cart right now</span>
                     </div>
                     <div class="home-section-controls">
-                        <button type="button" class="rail-nav-btn" data-rail-prev="trendingRail" aria-label="Scroll Trending left">&lsaquo;</button>
-                        <button type="button" class="rail-nav-btn" data-rail-next="trendingRail" aria-label="Scroll Trending right">&rsaquo;</button>
+                        <button type="button" class="rail-nav-btn" data-rail-prev="trendingRail">&lsaquo;</button>
+                        <button type="button" class="rail-nav-btn" data-rail-next="trendingRail">&rsaquo;</button>
                         <button type="button" class="section-view-all-btn" data-section-view="trending">View All &rarr;</button>
                     </div>
                 </div>
@@ -316,15 +316,15 @@
             </section>
 
             <!-- RECOMMENDED FOR YOU -->
-            <section class="home-section" aria-label="Recommended for You">
+            <section class="home-section">
                 <div class="home-section-header">
                     <div class="home-section-title-wrap">
                         <h2>Recommended for You</h2>
                         <span class="home-section-sub">Handpicked everyday favorites &amp; top-rated essentials</span>
                     </div>
                     <div class="home-section-controls">
-                        <button type="button" class="rail-nav-btn" data-rail-prev="recommendedRail" aria-label="Scroll Recommended left">&lsaquo;</button>
-                        <button type="button" class="rail-nav-btn" data-rail-next="recommendedRail" aria-label="Scroll Recommended right">&rsaquo;</button>
+                        <button type="button" class="rail-nav-btn" data-rail-prev="recommendedRail">&lsaquo;</button>
+                        <button type="button" class="rail-nav-btn" data-rail-next="recommendedRail">&rsaquo;</button>
                         <button type="button" class="section-view-all-btn" data-section-view="recommended">View All &rarr;</button>
                     </div>
                 </div>
@@ -332,7 +332,7 @@
             </section>
 
             <!-- FEATURED BRANDS -->
-            <section class="home-section" aria-label="Featured Brands">
+            <section class="home-section">
                 <div class="home-section-header">
                     <div class="home-section-title-wrap">
                         <h2>Featured Brands</h2>
@@ -343,15 +343,15 @@
             </section>
 
             <!-- RECENTLY ADDED PRODUCTS -->
-            <section class="home-section" aria-label="Recently Added Products">
+            <section class="home-section">
                 <div class="home-section-header">
                     <div class="home-section-title-wrap">
                         <h2>Recently Added Products</h2>
                         <span class="home-section-sub">Fresh arrivals across electronics, fashion, home &amp; travel</span>
                     </div>
                     <div class="home-section-controls">
-                        <button type="button" class="rail-nav-btn" data-rail-prev="recentlyAddedRail" aria-label="Scroll Recently Added left">&lsaquo;</button>
-                        <button type="button" class="rail-nav-btn" data-rail-next="recentlyAddedRail" aria-label="Scroll Recently Added right">&rsaquo;</button>
+                        <button type="button" class="rail-nav-btn" data-rail-prev="recentlyAddedRail">&lsaquo;</button>
+                        <button type="button" class="rail-nav-btn" data-rail-next="recentlyAddedRail">&rsaquo;</button>
                         <button type="button" class="section-view-all-btn" data-section-view="recentlyAdded">View All &rarr;</button>
                     </div>
                 </div>
@@ -365,14 +365,14 @@
              CURATED CATEGORY HIGHLIGHTS
         =============================== -->
 
-        <section class="deals-strip" id="dealsStrip" aria-label="Quick category deals">
+        <section class="deals-strip" id="dealsStrip">
             <div class="deals-strip-header">
                 <h2>Top Deals by Category</h2>
                 <button type="button" class="text-link-btn" id="viewAllDealsBtn">Reset &amp; Browse All</button>
             </div>
 
             <div class="deals-grid">
-                <article class="deal-tile" role="button" tabindex="0" data-jump-category="fashion">
+                <article class="deal-tile" tabindex="0" data-jump-category="fashion">
                     <img src="assets/images/categories/fashion.png" alt="Fashion deals" class="deal-tile-icon">
                     <div>
                         <h3>Fashion Bestsellers</h3>
@@ -380,7 +380,7 @@
                     </div>
                 </article>
 
-                <article class="deal-tile" role="button" tabindex="0" data-jump-category="mobiles">
+                <article class="deal-tile" tabindex="0" data-jump-category="mobiles">
                     <img src="assets/images/categories/mobile.png" alt="Mobile deals" class="deal-tile-icon">
                     <div>
                         <h3>5G Smartphone Fest</h3>
@@ -388,7 +388,7 @@
                     </div>
                 </article>
 
-                <article class="deal-tile" role="button" tabindex="0" data-jump-category="electronics">
+                <article class="deal-tile" tabindex="0" data-jump-category="electronics">
                     <img src="assets/images/categories/electronics.png" alt="Electronics deals" class="deal-tile-icon">
                     <div>
                         <h3>Smart Gadgets &amp; RC Gear</h3>
@@ -396,7 +396,7 @@
                     </div>
                 </article>
 
-                <article class="deal-tile" role="button" tabindex="0" data-jump-category="grocery">
+                <article class="deal-tile" tabindex="0" data-jump-category="grocery">
                     <img src="assets/images/categories/grocery.png" alt="Grocery deals" class="deal-tile-icon">
                     <div>
                         <h3>Daily Grocery Essentials</h3>
@@ -465,8 +465,8 @@
     <div class="overlay-backdrop" id="overlayBackdrop" hidden></div>
 
     <!-- LOGIN MODAL -->
-    <div class="modal login-modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle" hidden>
-        <button type="button" class="modal-close-btn" data-close-modal="loginModal" aria-label="Close login modal">&times;</button>
+    <div class="modal login-modal" id="loginModal" hidden>
+        <button type="button" class="modal-close-btn" data-close-modal="loginModal">&times;</button>
 
         <div class="login-modal-layout">
             <div class="login-brand-panel">
@@ -513,8 +513,8 @@
     </div>
 
     <!-- PRODUCT DETAILS MODAL -->
-    <div class="modal product-modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle" hidden>
-        <button type="button" class="modal-close-btn" data-close-modal="productModal" aria-label="Close product details">&times;</button>
+    <div class="modal product-modal" id="productModal" hidden>
+        <button type="button" class="modal-close-btn" data-close-modal="productModal">&times;</button>
 
         <div class="product-detail-layout">
             <div class="product-detail-media">
@@ -551,8 +551,8 @@
     </div>
 
     <!-- DELIVERY LOCATION MODAL -->
-    <div class="modal compact-modal" id="locationModal" role="dialog" aria-modal="true" aria-labelledby="locationModalTitle" hidden>
-        <button type="button" class="modal-close-btn" data-close-modal="locationModal" aria-label="Close location modal">&times;</button>
+    <div class="modal compact-modal" id="locationModal" hidden>
+        <button type="button" class="modal-close-btn" data-close-modal="locationModal">&times;</button>
         <h2 id="locationModalTitle">Choose Delivery Location</h2>
         <p class="muted-text">Enter a 6-digit pincode or select a popular city to see delivery availability.</p>
 
@@ -577,68 +577,18 @@
         </div>
     </div>
 
-    <!-- TRAVEL MODAL -->
-    <div class="modal compact-modal" id="travelModal" role="dialog" aria-modal="true" aria-labelledby="travelModalTitle" hidden>
-        <button type="button" class="modal-close-btn" data-close-modal="travelModal" aria-label="Close travel modal">&times;</button>
-        <h2 id="travelModalTitle">Flipkart Travel &mdash; Flight Search</h2>
-        <p class="muted-text">Explore domestic flight fares right from Flipkart.</p>
-
-        <form id="travelForm">
-            <div class="travel-grid">
-                <div class="form-group">
-                    <label for="travelFrom">From</label>
-                    <select id="travelFrom">
-                        <option value="DEL">New Delhi (DEL)</option>
-                        <option value="BOM">Mumbai (BOM)</option>
-                        <option value="BLR">Bengaluru (BLR)</option>
-                        <option value="HYD">Hyderabad (HYD)</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="travelTo">To</label>
-                    <select id="travelTo">
-                        <option value="BOM">Mumbai (BOM)</option>
-                        <option value="BLR">Bengaluru (BLR)</option>
-                        <option value="GOI">Goa (GOI)</option>
-                        <option value="DEL">New Delhi (DEL)</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="travelDate">Departure Date</label>
-                    <input type="date" id="travelDate" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="travelPassengers">Travellers</label>
-                    <select id="travelPassengers">
-                        <option value="1">1 Adult</option>
-                        <option value="2">2 Adults</option>
-                        <option value="3">3 Adults</option>
-                        <option value="4">4 Adults</option>
-                    </select>
-                </div>
-            </div>
-
-            <button type="submit" class="primary-btn full-width">Search Flights</button>
-        </form>
-
-        <div class="travel-results" id="travelResults" hidden></div>
-    </div>
-
     <!-- INFO / UTILITY MODAL (for More dropdown & Footer links) -->
-    <div class="modal compact-modal" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle" hidden>
-        <button type="button" class="modal-close-btn" data-close-modal="infoModal" aria-label="Close dialog">&times;</button>
+    <div class="modal compact-modal" id="infoModal" hidden>
+        <button type="button" class="modal-close-btn" data-close-modal="infoModal">&times;</button>
         <h2 id="infoModalTitle">Information</h2>
         <div id="infoModalBody" class="info-modal-body"></div>
     </div>
 
     <!-- CART DRAWER -->
-    <aside class="side-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle" hidden>
+    <aside class="side-drawer" id="cartDrawer" hidden>
         <div class="drawer-header">
             <h2 id="cartDrawerTitle">My Cart (<span id="cartDrawerCount">0</span>)</h2>
-            <button type="button" class="modal-close-btn inline-close" data-close-modal="cartDrawer" aria-label="Close cart">&times;</button>
+            <button type="button" class="modal-close-btn inline-close" data-close-modal="cartDrawer">&times;</button>
         </div>
 
         <div class="drawer-body" id="cartItemsContainer"></div>
@@ -671,17 +621,17 @@
     </aside>
 
     <!-- WISHLIST DRAWER -->
-    <aside class="side-drawer" id="wishlistDrawer" role="dialog" aria-modal="true" aria-labelledby="wishlistDrawerTitle" hidden>
+    <aside class="side-drawer" id="wishlistDrawer" hidden>
         <div class="drawer-header">
             <h2 id="wishlistDrawerTitle">My Wishlist (<span id="wishlistDrawerCount">0</span>)</h2>
-            <button type="button" class="modal-close-btn inline-close" data-close-modal="wishlistDrawer" aria-label="Close wishlist">&times;</button>
+            <button type="button" class="modal-close-btn inline-close" data-close-modal="wishlistDrawer">&times;</button>
         </div>
 
         <div class="drawer-body" id="wishlistItemsContainer"></div>
     </aside>
 
     <!-- TOAST NOTIFICATION -->
-    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+    <div class="toast-container" id="toastContainer"></div>
 
     <script src="js/products-data.js?v=6"></script>
     <script src="js/store.js?v=12"></script>

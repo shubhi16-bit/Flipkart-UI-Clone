@@ -81,19 +81,19 @@
                             <div class="cart-unit-price-row">
                                 <span class="cart-unit-price">${Store.formatINR(product.price)}</span>
                                 <span class="product-mrp">${Store.formatINR(product.mrp)}</span>
-                                ${discount > 0 ? `<span class="product-discount">${discount}% off</span>` : ""}
+                                ${discount> 0 ? `<span class="product-discount">${discount}% off</span>` : ""}
                             </div>
 
                             <div class="cart-item-actions-bar">
-                                <div class="qty-controls" aria-label="Quantity selector">
+                                <div class="qty-controls">
                                     <button
                                         type="button"
                                         class="qty-btn"
                                         data-page-qty-dec="${safeId}"
                                         data-variant="${safeVar}"
-                                        aria-label="Decrease quantity"
+
                                         ${entry.qty <= 1 ? "disabled" : ""}
-                                    >&minus;</button>
+>&minus;</button>
                                     <input
                                         type="number"
                                         class="cart-qty-input"
@@ -102,16 +102,16 @@
                                         value="${entry.qty}"
                                         data-page-qty-input="${safeId}"
                                         data-variant="${safeVar}"
-                                        aria-label="Quantity for ${Store.escapeHtml(product.name)}"
-                                    >
+
+>
                                     <button
                                         type="button"
                                         class="qty-btn"
                                         data-page-qty-inc="${safeId}"
                                         data-variant="${safeVar}"
-                                        aria-label="Increase quantity"
-                                        ${entry.qty >= 20 ? "disabled" : ""}
-                                    >+</button>
+
+                                        ${entry.qty>= 20 ? "disabled" : ""}
+>+</button>
                                 </div>
 
                                 <button type="button" class="text-link-btn" data-save-wishlist="${safeId}" data-variant="${safeVar}">Save for Later</button>
@@ -122,8 +122,8 @@
                         <div class="cart-item-subtotal-col">
                             <span class="cart-subtotal-label">Subtotal (${entry.qty})</span>
                             <span class="cart-subtotal-value">${Store.formatINR(lineSubtotal)}</span>
-                            ${lineMrp > lineSubtotal ? `<span class="cart-subtotal-mrp">${Store.formatINR(lineMrp)}</span>` : ""}
-                            ${lineSavings > 0 ? `<span class="product-discount">Save ${Store.formatINR(lineSavings)}</span>` : ""}
+                            ${lineMrp> lineSubtotal ? `<span class="cart-subtotal-mrp">${Store.formatINR(lineMrp)}</span>` : ""}
+                            ${lineSavings> 0 ? `<span class="product-discount">Save ${Store.formatINR(lineSavings)}</span>` : ""}
                         </div>
                     </article>
                 `;
@@ -139,7 +139,7 @@
         dom.summaryDeliveryRow.classList.toggle("free-delivery", totals.deliveryFee === 0);
         dom.summaryGrandTotal.textContent = Store.formatINR(totals.grandTotal);
 
-        if (totals.deliveryFee > 0) {
+        if (totals.deliveryFee> 0) {
             const needed = 499 - totals.subtotal;
             dom.freeShipNudge.hidden = false;
             dom.freeShipNudge.textContent = `Add ${Store.formatINR(needed)} more to unlock FREE delivery!`;
@@ -147,7 +147,7 @@
             dom.freeShipNudge.hidden = true;
         }
 
-        if (totals.savings > 0) {
+        if (totals.savings> 0) {
             dom.summarySavingsBanner.hidden = false;
             dom.summarySavingsBanner.textContent = `You will save ${Store.formatINR(totals.savings)} on this order`;
         } else {
@@ -180,7 +180,7 @@
             const decBtn = e.target.closest("[data-page-qty-dec]");
             if (decBtn) {
                 const current = Store.getCartItem(decBtn.dataset.pageQtyDec, decBtn.dataset.variant);
-                if (current && current.qty > 1) {
+                if (current && current.qty> 1) {
                     Store.setCartQuantity(decBtn.dataset.pageQtyDec, current.qty - 1, decBtn.dataset.variant);
                     renderCartPage();
                 }

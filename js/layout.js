@@ -14,17 +14,17 @@
         return `
             <div class="top-bar">
                 <div class="top-left">
-                    <button type="button" class="flipkart-btn" id="flipkartHomeBtn" aria-label="Flipkart Home">
+                    <button type="button" class="flipkart-btn" id="flipkartHomeBtn">
                         <span class="flipkart-logo">f</span>
                         <span>Flipkart</span>
                     </button>
-                    <button type="button" class="travel-btn" id="travelBtn" aria-label="Flipkart Travel">
+                    <button type="button" class="travel-btn" id="travelBtn">
                         <span class="travel-icon">✈</span>
                         <span>Travel</span>
                     </button>
                 </div>
 
-                <div class="location" id="locationTrigger" role="button" tabindex="0" aria-label="Select delivery location">
+                <div class="location" id="locationTrigger" tabindex="0">
                     <img src="assets/images/icons/location.png" alt="Location" class="header-icon location-icon">
                     <strong id="locationStatus">Location not set</strong>
                     <a href="#select-location" id="locationAction">Select delivery location ❯</a>
@@ -34,8 +34,8 @@
             <div class="sticky-nav" id="stickyNav">
                 <header class="header">
                     <div class="search-wrapper" id="searchWrapper">
-                        <form class="search-bar" id="searchForm" role="search">
-                            <button type="submit" class="search-icon-btn" id="searchBtn" aria-label="Search products">
+                        <form class="search-bar" id="searchForm">
+                            <button type="submit" class="search-icon-btn" id="searchBtn">
                                 <span class="search-icon">⌕</span>
                             </button>
                             <input
@@ -43,60 +43,60 @@
                                 id="searchInput"
                                 placeholder="Search for Products, Brands and More"
                                 autocomplete="off"
-                                aria-label="Search for Products, Brands and More"
-                            >
-                            <button type="button" class="search-clear-btn" id="searchClearBtn" aria-label="Clear search" hidden>
+
+>
+                            <button type="button" class="search-clear-btn" id="searchClearBtn" hidden>
                                 &times;
                             </button>
                         </form>
-                        <div class="search-suggestions" id="searchSuggestions" role="listbox" aria-label="Search suggestions" hidden></div>
+                        <div class="search-suggestions" id="searchSuggestions" hidden></div>
                     </div>
 
                     <div class="account-options">
-                        <button type="button" class="account-item" id="loginBtn" aria-haspopup="dialog">
-                            <span class="user-status-dot" id="userStatusDot" hidden aria-hidden="true"></span>
+                        <button type="button" class="account-item" id="loginBtn">
+                            <span class="user-status-dot" id="userStatusDot" hidden></span>
                             <span id="loginLabel">Login</span>
                             <img src="assets/images/icons/login.png" alt="" class="dropdown-arrow" id="loginArrow">
                         </button>
 
                         <div class="more-wrapper" id="moreWrapper">
-                            <button type="button" class="account-item" id="moreBtn" aria-expanded="false" aria-haspopup="menu">
+                            <button type="button" class="account-item" id="moreBtn">
                                 <span>More</span>
                                 <img src="assets/images/icons/login.png" alt="" class="dropdown-arrow" id="moreArrow">
                             </button>
 
-                            <div class="more-dropdown" id="moreDropdown" role="menu" aria-label="More options">
-                                <button type="button" class="dropdown-item" data-more-action="wishlist" role="menuitem">
+                            <div class="more-dropdown" id="moreDropdown">
+                                <button type="button" class="dropdown-item" data-more-action="wishlist">
                                     <span>My Wishlist</span>
                                     <span class="dropdown-pill" id="moreWishlistCount">0</span>
                                 </button>
-                                <button type="button" class="dropdown-item" data-more-action="orders" role="menuitem">
+                                <button type="button" class="dropdown-item" data-more-action="orders">
                                     <span>Orders &amp; Tracking</span>
                                 </button>
-                                <button type="button" class="dropdown-item" data-more-action="notifications" role="menuitem">
+                                <button type="button" class="dropdown-item" data-more-action="notifications">
                                     <span>Notification Preferences</span>
                                 </button>
-                                <button type="button" class="dropdown-item" data-more-action="support" role="menuitem">
+                                <button type="button" class="dropdown-item" data-more-action="support">
                                     <span>24x7 Customer Care</span>
                                 </button>
-                                <button type="button" class="dropdown-item" data-more-action="advertise" role="menuitem">
+                                <button type="button" class="dropdown-item" data-more-action="advertise">
                                     <span>Advertise on Flipkart</span>
                                 </button>
-                                <button type="button" class="dropdown-item" data-more-action="download" role="menuitem">
+                                <button type="button" class="dropdown-item" data-more-action="download">
                                     <span>Download App</span>
                                 </button>
                             </div>
                         </div>
 
-                        <button type="button" class="account-item wishlist-nav-btn" id="wishlistBtn" aria-label="Open Wishlist">
-                            <svg class="wishlist-svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <button type="button" class="account-item wishlist-nav-btn" id="wishlistBtn">
+                            <svg class="wishlist-svg-icon" viewBox="0 0 24 24">
                                 <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
                             </svg>
                             <span>Wishlist</span>
                             <span class="nav-badge" id="wishlistBadge">0</span>
                         </button>
 
-                        <button type="button" class="account-item cart-nav-btn" id="cartBtn" aria-label="Open Cart">
+                        <button type="button" class="account-item cart-nav-btn" id="cartBtn">
                             <img src="assets/images/icons/cart.png" alt="Cart" class="header-icon cart-icon">
                             <span>Cart</span>
                             <span class="nav-badge" id="cartBadge">0</span>
@@ -104,7 +104,7 @@
                     </div>
                 </header>
 
-                <nav class="categories" id="categoryNavbar" aria-label="Product categories"></nav>
+                <nav class="categories" id="categoryNavbar"></nav>
             </div>
         `;
     }
@@ -156,8 +156,8 @@
 
             <div class="overlay-backdrop" id="overlayBackdrop" hidden></div>
 
-            <div class="modal login-modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle" hidden>
-                <button type="button" class="modal-close-btn" data-close-modal="loginModal" aria-label="Close account modal">&times;</button>
+            <div class="modal login-modal" id="loginModal" hidden>
+                <button type="button" class="modal-close-btn" data-close-modal="loginModal">&times;</button>
                 <div class="login-modal-layout">
                     <div class="login-brand-panel">
                         <h2 id="loginModalTitle">My Account</h2>
@@ -180,8 +180,8 @@
                 </div>
             </div>
 
-            <div class="modal compact-modal" id="locationModal" role="dialog" aria-modal="true" aria-labelledby="locationModalTitle" hidden>
-                <button type="button" class="modal-close-btn" data-close-modal="locationModal" aria-label="Close location modal">&times;</button>
+            <div class="modal compact-modal" id="locationModal" hidden>
+                <button type="button" class="modal-close-btn" data-close-modal="locationModal">&times;</button>
                 <h2 id="locationModalTitle">Choose Delivery Location</h2>
                 <p class="muted-text">Enter a 6-digit pincode or select a popular city to see delivery availability.</p>
                 <form id="locationForm" novalidate>
@@ -204,59 +204,16 @@
                 </div>
             </div>
 
-            <div class="modal compact-modal" id="travelModal" role="dialog" aria-modal="true" aria-labelledby="travelModalTitle" hidden>
-                <button type="button" class="modal-close-btn" data-close-modal="travelModal" aria-label="Close travel modal">&times;</button>
-                <h2 id="travelModalTitle">Flipkart Travel &mdash; Flight Search</h2>
-                <p class="muted-text">Explore domestic flight fares across India.</p>
-                <form id="travelForm">
-                    <div class="travel-grid">
-                        <div class="form-group">
-                            <label for="travelFrom">From</label>
-                            <select id="travelFrom">
-                                <option value="DEL">New Delhi (DEL)</option>
-                                <option value="BOM">Mumbai (BOM)</option>
-                                <option value="BLR">Bengaluru (BLR)</option>
-                                <option value="HYD">Hyderabad (HYD)</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="travelTo">To</label>
-                            <select id="travelTo">
-                                <option value="BOM">Mumbai (BOM)</option>
-                                <option value="BLR">Bengaluru (BLR)</option>
-                                <option value="GOI">Goa (GOI)</option>
-                                <option value="DEL">New Delhi (DEL)</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="travelDate">Departure Date</label>
-                            <input type="date" id="travelDate" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="travelPassengers">Travellers</label>
-                            <select id="travelPassengers">
-                                <option value="1">1 Adult</option>
-                                <option value="2">2 Adults</option>
-                                <option value="3">3 Adults</option>
-                                <option value="4">4 Adults</option>
-                            </select>
-                        </div>
-                    </div>
-                    <button type="submit" class="primary-btn full-width">Search Flights</button>
-                </form>
-                <div class="travel-results" id="travelResults" hidden></div>
-            </div>
-
-            <div class="modal compact-modal" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle" hidden>
-                <button type="button" class="modal-close-btn" data-close-modal="infoModal" aria-label="Close dialog">&times;</button>
+            <div class="modal compact-modal" id="infoModal" hidden>
+                <button type="button" class="modal-close-btn" data-close-modal="infoModal">&times;</button>
                 <h2 id="infoModalTitle">Information</h2>
                 <div id="infoModalBody" class="info-modal-body"></div>
             </div>
 
-            <aside class="side-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle" hidden>
+            <aside class="side-drawer" id="cartDrawer" hidden>
                 <div class="drawer-header">
                     <h2 id="cartDrawerTitle">My Cart (<span id="cartDrawerCount">0</span>)</h2>
-                    <button type="button" class="modal-close-btn inline-close" data-close-modal="cartDrawer" aria-label="Close cart">&times;</button>
+                    <button type="button" class="modal-close-btn inline-close" data-close-modal="cartDrawer">&times;</button>
                 </div>
                 <div class="drawer-body" id="cartItemsContainer"></div>
                 <div class="drawer-footer" id="cartFooter" hidden>
@@ -273,15 +230,15 @@
                 </div>
             </aside>
 
-            <aside class="side-drawer" id="wishlistDrawer" role="dialog" aria-modal="true" aria-labelledby="wishlistDrawerTitle" hidden>
+            <aside class="side-drawer" id="wishlistDrawer" hidden>
                 <div class="drawer-header">
                     <h2 id="wishlistDrawerTitle">My Wishlist (<span id="wishlistDrawerCount">0</span>)</h2>
-                    <button type="button" class="modal-close-btn inline-close" data-close-modal="wishlistDrawer" aria-label="Close wishlist">&times;</button>
+                    <button type="button" class="modal-close-btn inline-close" data-close-modal="wishlistDrawer">&times;</button>
                 </div>
                 <div class="drawer-body" id="wishlistItemsContainer"></div>
             </aside>
 
-            <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+            <div class="toast-container" id="toastContainer"></div>
         `;
     }
 
@@ -300,7 +257,6 @@
             if (categoryNavbar) categoryNavbar.hidden = true;
             if (travelBtnEl) {
                 travelBtnEl.classList.add("active");
-                travelBtnEl.setAttribute("aria-current", "page");
             }
         } else {
             Store.renderCategoryNavbar(categoryNavbar, activeCategory);
@@ -354,7 +310,6 @@
         function closeMore() {
             moreDropdown.classList.remove("open");
             moreBtn.classList.remove("open");
-            moreBtn.setAttribute("aria-expanded", "false");
         }
 
         function hideSuggestions() {
@@ -462,9 +417,9 @@
                                 <div class="drawer-item-price">${Store.formatINR(p.price * entry.qty)} <span class="product-mrp">${Store.formatINR(p.mrp * entry.qty)}</span></div>
                                 <div class="drawer-item-controls">
                                     <div class="qty-controls">
-                                        <button type="button" class="qty-btn" data-qty-dec="${Store.escapeHtml(p.id)}" data-variant="${Store.escapeHtml(entry.variant || "")}" aria-label="Decrease quantity">&minus;</button>
+                                        <button type="button" class="qty-btn" data-qty-dec="${Store.escapeHtml(p.id)}" data-variant="${Store.escapeHtml(entry.variant || "")}">&minus;</button>
                                         <span class="qty-value">${entry.qty}</span>
-                                        <button type="button" class="qty-btn" data-qty-inc="${Store.escapeHtml(p.id)}" data-variant="${Store.escapeHtml(entry.variant || "")}" aria-label="Increase quantity">+</button>
+                                        <button type="button" class="qty-btn" data-qty-inc="${Store.escapeHtml(p.id)}" data-variant="${Store.escapeHtml(entry.variant || "")}">+</button>
                                     </div>
                                     <button type="button" class="text-danger-btn" data-remove-cart="${Store.escapeHtml(p.id)}" data-variant="${Store.escapeHtml(entry.variant || "")}">Remove</button>
                                 </div>
@@ -525,7 +480,7 @@
                 return;
             }
             let html = "";
-            if (categories.length > 0) {
+            if (categories.length> 0) {
                 html += `<div class="suggestion-group-title">Categories</div>`;
                 html += categories
                     .map((cat) => `
@@ -540,7 +495,7 @@
                     `)
                     .join("");
             }
-            if (products.length > 0) {
+            if (products.length> 0) {
                 html += `<div class="suggestion-group-title">Products</div>`;
                 html += products
                     .map((p) => `
@@ -687,7 +642,6 @@
             e.stopPropagation();
             const isOpen = moreDropdown.classList.toggle("open");
             moreBtn.classList.toggle("open", isOpen);
-            moreBtn.setAttribute("aria-expanded", String(isOpen));
         });
 
         moreDropdown.addEventListener("click", (e) => {
@@ -821,34 +775,6 @@
             } else {
                 window.location.href = "travel.html";
             }
-        });
-
-        document.getElementById("travelForm").addEventListener("submit", (e) => {
-            e.preventDefault();
-            const from = document.getElementById("travelFrom").value;
-            const to = document.getElementById("travelTo").value;
-            const pax = Number(document.getElementById("travelPassengers").value) || 1;
-            const res = document.getElementById("travelResults");
-            res.hidden = false;
-            if (from === to) {
-                res.innerHTML = `<p class="form-error">Origin and destination cities must be different.</p>`;
-                return;
-            }
-            const flights = [
-                { airline: "IndiGo 6E-204", time: "07:15 → 09:30", base: 4299 },
-                { airline: "Air India AI-512", time: "13:40 → 16:05", base: 4890 },
-                { airline: "Akasa Air QP-118", time: "19:10 → 21:25", base: 3999 }
-            ];
-            res.innerHTML = flights
-                .map((f) => `<div class="flight-card"><div><strong>${f.airline}</strong><span>${f.time} (Non-stop)</span></div><div class="flight-fare"><strong>${Store.formatINR(f.base * pax)}</strong><button type="button" class="text-link-btn" data-book-flight="${f.airline}">Select (Demo)</button></div></div>`)
-                .join("");
-        });
-
-        document.getElementById("travelResults").addEventListener("click", (e) => {
-            const btn = e.target.closest("[data-book-flight]");
-            if (!btn) return;
-            Store.showToast(`Selected ${btn.dataset.bookFlight} (Demo)`);
-            closeActiveOverlay();
         });
 
         document.getElementById("infoModalBody").addEventListener("change", (e) => {

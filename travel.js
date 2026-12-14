@@ -322,7 +322,7 @@
         const airportFees = 349 * seatedCount * selectedLegs.length;
         const totalTaxesAndFees = gstTax + airportFees;
         const seatFeeTotal = includeSeats ? computeSelectedSeatFeeTotal() : 0;
-        const roundTripPromo = q.tripType === "roundtrip" && selectedLegs.length >= 2 ? 800 : 0;
+        const roundTripPromo = q.tripType === "roundtrip" && selectedLegs.length>= 2 ? 800 : 0;
         const finalPayable = Math.max(0, baseFareTotal + totalTaxesAndFees + seatFeeTotal - roundTripPromo);
 
         return {
@@ -348,8 +348,8 @@
                 <span>Adult Fare (${q.adults} × ${Store.formatINR(fare.perAdultSum)})</span>
                 <strong>${Store.formatINR(fare.adultBaseTotal)}</strong>
             </div>
-            ${q.children > 0 ? `<div class="fare-line"><span>Child Fare (${q.children} × ${Store.formatINR(fare.perChildSum)})</span><strong>${Store.formatINR(fare.childBaseTotal)}</strong></div>` : ""}
-            ${q.infants > 0 ? `<div class="fare-line"><span>Infant Fare (${q.infants} × ${Store.formatINR(fare.perInfantSum)})</span><strong>${Store.formatINR(fare.infantBaseTotal)}</strong></div>` : ""}
+            ${q.children> 0 ? `<div class="fare-line"><span>Child Fare (${q.children} × ${Store.formatINR(fare.perChildSum)})</span><strong>${Store.formatINR(fare.childBaseTotal)}</strong></div>` : ""}
+            ${q.infants> 0 ? `<div class="fare-line"><span>Infant Fare (${q.infants} × ${Store.formatINR(fare.perInfantSum)})</span><strong>${Store.formatINR(fare.infantBaseTotal)}</strong></div>` : ""}
             <div class="fare-divider"></div>
             <div class="fare-line">
                 <span>Base Fare</span>
@@ -367,8 +367,8 @@
                 <span>Airport UDF &amp; PSF</span>
                 <span>${Store.formatINR(fare.airportFees)}</span>
             </div>
-            ${fare.seatFeeTotal > 0 ? `<div class="fare-line"><span>Seat Selection Charges</span><strong>${Store.formatINR(fare.seatFeeTotal)}</strong></div>` : ""}
-            ${fare.roundTripPromo > 0 ? `<div class="fare-line discount-line"><span>Round-Trip Discount (FKFLY)</span><span>-${Store.formatINR(fare.roundTripPromo)}</span></div>` : ""}
+            ${fare.seatFeeTotal> 0 ? `<div class="fare-line"><span>Seat Selection Charges</span><strong>${Store.formatINR(fare.seatFeeTotal)}</strong></div>` : ""}
+            ${fare.roundTripPromo> 0 ? `<div class="fare-line discount-line"><span>Round-Trip Discount (FKFLY)</span><span>-${Store.formatINR(fare.roundTripPromo)}</span></div>` : ""}
         `;
     }
 
@@ -430,7 +430,7 @@
         dropdownEl.innerHTML = matches
             .map(
                 (a) => `
-                <button type="button" class="airport-option${a.code === selectedCode ? " selected" : ""}" data-airport-code="${a.code}" role="option">
+                <button type="button" class="airport-option${a.code === selectedCode ? " selected" : ""}" data-airport-code="${a.code}">
                     <div>
                         <span class="airport-opt-city">${Store.escapeHtml(a.city)}, India</span>
                         <span class="airport-opt-name">${Store.escapeHtml(a.name)}</span>
@@ -445,10 +445,7 @@
     function closeAllPopovers() {
         dom.fromDropdown.hidden = true;
         dom.toDropdown.hidden = true;
-        dom.fromInput.setAttribute("aria-expanded", "false");
-        dom.toInput.setAttribute("aria-expanded", "false");
         dom.travellerPopover.hidden = true;
-        dom.travellerTriggerBtn.setAttribute("aria-expanded", "false");
     }
 
     function resolveAirportInputValue(rawVal) {
@@ -529,11 +526,11 @@
         const incInfants = dom.travellerPopover.querySelector('[data-pax-inc="infants"]');
 
         if (decAdults) decAdults.disabled = state.adults <= 1;
-        if (incAdults) incAdults.disabled = seated >= 9;
+        if (incAdults) incAdults.disabled = seated>= 9;
         if (decChildren) decChildren.disabled = state.children <= 0;
-        if (incChildren) incChildren.disabled = seated >= 9;
+        if (incChildren) incChildren.disabled = seated>= 9;
         if (decInfants) decInfants.disabled = state.infants <= 0;
-        if (incInfants) incInfants.disabled = state.infants >= state.adults || state.infants >= 4;
+        if (incInfants) incInfants.disabled = state.infants>= state.adults || state.infants>= 4;
 
         dom.cabinClassGroup.querySelectorAll(".cabin-pill").forEach((btn) => {
             btn.classList.toggle("active", btn.dataset.cabin === state.cabinClass);
@@ -545,10 +542,10 @@
         showError("");
 
         const seated = state.adults + state.children;
-        if (state.adults < 1 || seated > 9) {
+        if (state.adults < 1 || seated> 9) {
             return { ok: false, error: "Please select between 1 and 9 seated travellers (Adults + Children)." };
         }
-        if (state.infants > state.adults) {
+        if (state.infants> state.adults) {
             return { ok: false, error: "Number of infants cannot exceed the number of adult travellers." };
         }
 
@@ -690,11 +687,11 @@
         const { stops, airlines, maxPrice, depSlots, arrSlots } = state.filters;
 
         const filtered = baseFlights.filter((f) => {
-            if (stops.size > 0 && !stops.has(String(f.stops))) return false;
-            if (airlines.size > 0 && !airlines.has(f.airlineCode)) return false;
-            if (f.computedAdultFare > maxPrice) return false;
-            if (depSlots.size > 0 && !depSlots.has(getTimeSlot(f.departureMinutes))) return false;
-            if (arrSlots.size > 0 && !arrSlots.has(getTimeSlot(f.arrivalMinutes))) return false;
+            if (stops.size> 0 && !stops.has(String(f.stops))) return false;
+            if (airlines.size> 0 && !airlines.has(f.airlineCode)) return false;
+            if (f.computedAdultFare> maxPrice) return false;
+            if (depSlots.size> 0 && !depSlots.has(getTimeSlot(f.departureMinutes))) return false;
+            if (arrSlots.size> 0 && !arrSlots.has(getTimeSlot(f.arrivalMinutes))) return false;
             return true;
         });
 
@@ -814,8 +811,8 @@
 
                             <div class="flight-duration-col">
                                 <span class="flight-dur-text">${Store.escapeHtml(f.durationLabel)}</span>
-                                <div class="flight-route-line${f.stops > 0 ? " has-stop" : ""}"></div>
-                                <span class="flight-stops-tag${f.stops > 0 ? " one-stop" : ""}">${Store.escapeHtml(stopLabel)}</span>
+                                <div class="flight-route-line${f.stops> 0 ? " has-stop" : ""}"></div>
+                                <span class="flight-stops-tag${f.stops> 0 ? " one-stop" : ""}">${Store.escapeHtml(stopLabel)}</span>
                             </div>
 
                             <div class="flight-time-col arr-col">
@@ -826,7 +823,7 @@
                             <div class="flight-price-col">
                                 <div>
                                     <div class="flight-fare-amount">${Store.formatINR(f.computedAdultFare)}</div>
-                                    <div class="flight-fare-sub">per adult${totalPax > 1 ? ` • ${Store.formatINR(f.computedTotalFare)} total` : ""}</div>
+                                    <div class="flight-fare-sub">per adult${totalPax> 1 ? ` • ${Store.formatINR(f.computedTotalFare)} total` : ""}</div>
                                 </div>
                                 <button type="button" class="book-flight-btn" data-book-flight-id="${Store.escapeHtml(f.id)}">${ctaLabel}</button>
                             </div>
@@ -886,7 +883,7 @@
         dom.fdModalBookBtn.textContent = state.activeQuery.tripType === "roundtrip" ? "SELECT FLIGHT" : "BOOK NOW";
 
         const layoverHtml =
-            flight.stops > 0 && flight.layover
+            flight.stops> 0 && flight.layover
                 ? `<div class="fd-layover-box">1 Stop Layover at <strong>${Store.escapeHtml(flight.layover.city)} (${Store.escapeHtml(flight.layover.airport)})</strong> &bull; Layover duration: ${Store.escapeHtml(flight.layover.duration)}</div>`
                 : `<div class="fd-layover-box" style="background:#f0fdf4;border-color:#bbf7d0;color:#166534;">Direct Non-stop Flight &bull; No layover</div>`;
 
@@ -911,8 +908,8 @@
                     </div>
                     <div class="flight-duration-col">
                         <span class="flight-dur-text">${Store.escapeHtml(flight.durationLabel)}</span>
-                        <div class="flight-route-line${flight.stops > 0 ? " has-stop" : ""}"></div>
-                        <span class="flight-stops-tag${flight.stops > 0 ? " one-stop" : ""}">${flight.stops === 0 ? "Non-stop" : "1 Stop"}</span>
+                        <div class="flight-route-line${flight.stops> 0 ? " has-stop" : ""}"></div>
+                        <span class="flight-stops-tag${flight.stops> 0 ? " one-stop" : ""}">${flight.stops === 0 ? "Non-stop" : "1 Stop"}</span>
                     </div>
                     <div>
                         <div class="flight-time-big">${Store.escapeHtml(flight.arrivalTime)}${flight.nextDayArrival ? `<span class="flight-nextday">+1d</span>` : ""}</div>
@@ -979,16 +976,16 @@
 
         const updateStep = (el, num) => {
             el.classList.toggle("active", cur === num);
-            el.classList.toggle("done", cur > num || (num === 5 && cur === 5));
-            el.querySelector(".step-circle").innerHTML = cur > num || (num === 5 && cur === 5) ? "&#10003;" : String(num);
+            el.classList.toggle("done", cur> num || (num === 5 && cur === 5));
+            el.querySelector(".step-circle").innerHTML = cur> num || (num === 5 && cur === 5) ? "&#10003;" : String(num);
         };
 
         updateStep(dom.stepIndicatorPax, 2);
-        dom.stepLineSeat.classList.toggle("done", cur >= 3);
+        dom.stepLineSeat.classList.toggle("done", cur>= 3);
         updateStep(dom.stepIndicatorSeat, 3);
-        dom.stepLinePay.classList.toggle("done", cur >= 4);
+        dom.stepLinePay.classList.toggle("done", cur>= 4);
         updateStep(dom.stepIndicatorPay, 4);
-        dom.stepLineConfirm.classList.toggle("done", cur >= 5);
+        dom.stepLineConfirm.classList.toggle("done", cur>= 5);
         updateStep(dom.stepIndicatorConfirm, 5);
     }
 
@@ -1217,7 +1214,7 @@
                 nameInp.classList.add("input-invalid");
                 valid = false;
             }
-            if (ageVal === "" || isNaN(ageNum) || !Number.isInteger(ageNum) || ageNum < minAge || ageNum > maxAge) {
+            if (ageVal === "" || isNaN(ageNum) || !Number.isInteger(ageNum) || ageNum < minAge || ageNum> maxAge) {
                 errAge.textContent = `Enter age between ${minAge} and ${maxAge}.`;
                 ageInp.classList.add("input-invalid");
                 valid = false;
@@ -1282,14 +1279,14 @@
         const legAssignments = state.seatSelections[legIdx] || {};
 
         // Leg tabs for Round Trip
-        if (draft.selectedLegs.length > 1) {
+        if (draft.selectedLegs.length> 1) {
             dom.seatLegTabs.hidden = false;
             dom.seatLegTabs.innerHTML = draft.selectedLegs
                 .map(({ leg }, idx) => {
                     const count = Object.keys(state.seatSelections[idx] || {}).length;
                     return `
                         <button type="button" class="leg-switch-btn${idx === legIdx ? " active" : ""}" data-seat-leg-tab="${idx}">
-                            ${Store.escapeHtml(leg.label)}${count > 0 ? ` (${count})` : ""}
+                            ${Store.escapeHtml(leg.label)}${count> 0 ? ` (${count})` : ""}
                         </button>
                     `;
                 })
@@ -1312,7 +1309,7 @@
                 return `
                     <button type="button" class="seat-pax-btn${isActive ? " active" : ""}" data-seat-pax-idx="${idx}">
                         <span>${Store.escapeHtml(p.fullName)}</span>
-                        ${assigned ? `<span class="seat-assigned-tag">${assigned.code}${assigned.price > 0 ? ` • ${Store.formatINR(assigned.price)}` : " • Free"}</span>` : `<span class="seat-unassigned-tag">No seat selected</span>`}
+                        ${assigned ? `<span class="seat-assigned-tag">${assigned.code}${assigned.price> 0 ? ` • ${Store.formatINR(assigned.price)}` : " • Free"}</span>` : `<span class="seat-unassigned-tag">No seat selected</span>`}
                     </button>
                 `;
             })
@@ -1354,11 +1351,11 @@
                             class="cabin-seat-btn${tierClass}${seat.occupied ? " is-occupied" : ""}${isSelected ? " is-selected" : ""}"
                             data-seat-code="${seat.code}"
                             title="${Store.escapeHtml(titleText)}"
-                            aria-label="${Store.escapeHtml(titleText)}"
+
                             ${seat.occupied ? "disabled" : ""}
-                        >
+>
                             <span>${seat.occupied ? "×" : seat.code}</span>
-                            ${!seat.occupied && seat.price > 0 ? `<span class="seat-price-mini">₹${seat.price}</span>` : ""}
+                            ${!seat.occupied && seat.price> 0 ? `<span class="seat-price-mini">₹${seat.price}</span>` : ""}
                         </button>
                     `;
                 };
@@ -1440,7 +1437,7 @@
         const parts = [];
         for (let i = 0; i < legsCount; i += 1) {
             const s = (state.seatSelections[i] || {})[paxIdx];
-            if (legsCount > 1) {
+            if (legsCount> 1) {
                 parts.push(`${i === 0 ? "Out" : "Ret"}: ${s ? s.code : "Auto"}`);
             } else {
                 parts.push(s ? s.code : "Auto-Assigned");
@@ -1622,8 +1619,8 @@
         dom.confFareRows.innerHTML = `
             <div class="fare-line"><span>Base Fare</span><span>${Store.formatINR(booking.fare.baseFareTotal)}</span></div>
             <div class="fare-line"><span>Taxes &amp; Airport Fees</span><span>${Store.formatINR(booking.fare.totalTaxesAndFees)}</span></div>
-            ${booking.fare.seatFeeTotal > 0 ? `<div class="fare-line"><span>Seat Selection Charges</span><span>${Store.formatINR(booking.fare.seatFeeTotal)}</span></div>` : ""}
-            ${booking.fare.roundTripPromo > 0 ? `<div class="fare-line discount-line"><span>Round-Trip Discount (FKFLY)</span><span>-${Store.formatINR(booking.fare.roundTripPromo)}</span></div>` : ""}
+            ${booking.fare.seatFeeTotal> 0 ? `<div class="fare-line"><span>Seat Selection Charges</span><span>${Store.formatINR(booking.fare.seatFeeTotal)}</span></div>` : ""}
+            ${booking.fare.roundTripPromo> 0 ? `<div class="fare-line discount-line"><span>Round-Trip Discount (FKFLY)</span><span>-${Store.formatINR(booking.fare.roundTripPromo)}</span></div>` : ""}
             <div class="fare-divider"></div>
             <div class="fare-line" style="font-weight:800;font-size:14.5px;color:#212121;">
                 <span>Total Paid</span>
@@ -1856,7 +1853,6 @@
             dom.fromInput.select();
             renderAirportDropdown(dom.fromDropdown, "", state.fromCode);
             dom.fromDropdown.hidden = false;
-            dom.fromInput.setAttribute("aria-expanded", "true");
         });
 
         dom.fromInput.addEventListener("input", () => {
@@ -1878,7 +1874,6 @@
             dom.toInput.select();
             renderAirportDropdown(dom.toDropdown, "", state.toCode);
             dom.toDropdown.hidden = false;
-            dom.toInput.setAttribute("aria-expanded", "true");
         });
 
         dom.toInput.addEventListener("input", () => {
@@ -1949,7 +1944,6 @@
             if (willOpen) {
                 syncTravellersUI();
                 dom.travellerPopover.hidden = false;
-                dom.travellerTriggerBtn.setAttribute("aria-expanded", "true");
             }
         });
 
@@ -1970,12 +1964,12 @@
             }
             if (dec) {
                 const key = dec.dataset.paxDec;
-                if (key === "adults" && state.adults > 1) {
+                if (key === "adults" && state.adults> 1) {
                     state.adults -= 1;
-                    if (state.infants > state.adults) state.infants = state.adults;
+                    if (state.infants> state.adults) state.infants = state.adults;
                 }
-                if (key === "children" && state.children > 0) state.children -= 1;
-                if (key === "infants" && state.infants > 0) state.infants -= 1;
+                if (key === "children" && state.children> 0) state.children -= 1;
+                if (key === "infants" && state.infants> 0) state.infants -= 1;
                 syncTravellersUI();
                 return;
             }

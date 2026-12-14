@@ -308,7 +308,7 @@
             .join("");
         dom.flightFrom.innerHTML = airportOpts;
         dom.flightTo.innerHTML = airportOpts;
-        if (airports.length >= 2) {
+        if (airports.length>= 2) {
             dom.flightFrom.value = airports[0].code;
             dom.flightTo.value = airports[1].code;
         }
@@ -618,7 +618,7 @@
 
         if (existingId) {
             const idx = products.findIndex((p) => p.id === existingId);
-            if (idx >= 0) {
+            if (idx>= 0) {
                 const prev = products[idx];
                 products[idx] = {
                     ...prev,
@@ -764,7 +764,7 @@
 
         if (existingId) {
             const idx = banners.findIndex((b) => b.id === existingId);
-            if (idx >= 0) {
+            if (idx>= 0) {
                 banners[idx] = { ...banners[idx], title, link, image, active };
                 Store.saveBanners(banners);
                 closeModal(dom.bannerModalBackdrop);
@@ -894,7 +894,7 @@
 
         if (existingId) {
             const idx = offers.findIndex((o) => o.id === existingId);
-            if (idx >= 0) {
+            if (idx>= 0) {
                 offers[idx] = { ...offers[idx], title, code, discount, category, description, active };
                 Store.saveOffers(offers);
                 closeModal(dom.offerModalBackdrop);
@@ -997,7 +997,7 @@
                                 <td>${Number(o.itemCount || (o.items ? o.items.length : 0))}</td>
                                 <td><strong>${Store.formatINR(o.total)}</strong></td>
                                 <td>
-                                    <select class="admin-select" data-order-status="${Store.escapeHtml(o.id)}" aria-label="Status for order ${Store.escapeHtml(o.id)}">
+                                    <select class="admin-select" data-order-status="${Store.escapeHtml(o.id)}">
                                         ${statuses.map((st) => `<option value="${st}"${st.toLowerCase() === status.toLowerCase() ? " selected" : ""}>${st}</option>`).join("")}
                                     </select>
                                 </td>
@@ -1190,7 +1190,7 @@
             return;
         }
 
-        const layover = stops > 0
+        const layover = stops> 0
             ? {
                   airport: from !== "BOM" && to !== "BOM" ? "BOM" : "HYD",
                   city: from !== "BOM" && to !== "BOM" ? "Mumbai" : "Hyderabad",
@@ -1208,7 +1208,7 @@
 
         if (existingId) {
             const idx = flights.findIndex((f) => f.id === existingId);
-            if (idx >= 0) flights[idx] = built;
+            if (idx>= 0) flights[idx] = built;
             showToast(`Updated flight ${built.flightNumber} (${from} → ${to}).`);
         } else {
             flights.unshift(built);
@@ -1303,7 +1303,7 @@
                                 <td>${Store.escapeHtml(bk.bookedAt || "-")}</td>
                                 <td><strong>${Store.formatINR(totalFare)}</strong></td>
                                 <td>
-                                    <select class="admin-select" data-booking-status="${Store.escapeHtml(bk.id || ref)}" aria-label="Booking status for ${Store.escapeHtml(ref)}">
+                                    <select class="admin-select" data-booking-status="${Store.escapeHtml(bk.id || ref)}">
                                         ${BOOKING_STATUSES.map((st) => `<option value="${st}"${st.toLowerCase() === status.toLowerCase() ? " selected" : ""}>${st}</option>`).join("")}
                                     </select>
                                 </td>

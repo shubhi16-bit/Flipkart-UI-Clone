@@ -17,11 +17,11 @@
     <div id="sharedHeaderMount"></div>
 
     <!-- Travel Portal Sub-Header -->
-    <nav class="travel-subnav" aria-label="Travel navigation">
+    <nav class="travel-subnav">
         <div class="travel-container travel-subnav-inner">
             <div class="travel-subnav-tabs">
                 <button type="button" class="travel-tab-btn active" id="tabFlightsBtn" data-travel-view="search">
-                    <span class="travel-tab-icon" aria-hidden="true">&#9992;</span>
+                    <span class="travel-tab-icon">&#9992;</span>
                     <span>Flights</span>
                 </button>
                 <button type="button" class="travel-tab-btn" id="tabMyBookingsBtn" data-travel-view="bookings">
@@ -37,14 +37,14 @@
     <main class="travel-main">
 
         <!-- COMPACT FLIGHT HERO STRIP -->
-        <section class="travel-hero-banner" aria-label="Flipkart Flights">
+        <section class="travel-hero-banner">
             <div class="travel-container travel-hero-grid">
                 <div class="travel-hero-content">
                     <h1>Book Domestic Flights</h1>
                     <p>Compare fares across IndiGo, Air India, Vistara, Akasa Air &amp; SpiceJet with instant e-ticket confirmation.</p>
                 </div>
 
-                <div class="travel-hero-promo" aria-label="Featured travel offer">
+                <div class="travel-hero-promo">
                     <span class="promo-tag">FLIGHT OFFER</span>
                     <strong>Flat ₹800 Off on Round-Trip Bookings</strong>
                     <span>Code: <code>FKFLY</code> &bull; Zero convenience fee on first booking</span>
@@ -56,12 +56,12 @@
         <div class="travel-container travel-stage" id="travelSearchView">
 
             <!-- FLIGHT SEARCH BOX -->
-            <section class="flight-search-card" aria-label="Flight search form">
+            <section class="flight-search-card">
                 <form id="flightSearchForm" novalidate>
 
                     <!-- Row 1: Trip Type (One Way / Round Trip) -->
                     <div class="search-card-top">
-                        <div class="trip-type-group" role="radiogroup" aria-label="Trip type">
+                        <div class="trip-type-group">
                             <label class="trip-radio active" data-trip-pill="oneway">
                                 <input type="radio" name="tripType" value="oneway" checked>
                                 <span class="trip-dot"></span>
@@ -90,15 +90,15 @@
                                 autocomplete="off"
                                 value="Delhi (DEL)"
                                 placeholder="City or Airport"
-                                aria-label="Departure city or airport"
-                                aria-expanded="false"
-                            >
+
+
+>
                             <span class="field-subtext" id="fromAirportSub">DEL, Indira Gandhi International Airport</span>
-                            <div class="airport-dropdown" id="fromAirportDropdown" role="listbox" hidden></div>
+                            <div class="airport-dropdown" id="fromAirportDropdown" hidden></div>
                         </div>
 
                         <!-- SWAP BUTTON -->
-                        <button type="button" class="swap-airports-btn" id="swapAirportsBtn" aria-label="Swap departure and destination airports" title="Swap From &amp; To">
+                        <button type="button" class="swap-airports-btn" id="swapAirportsBtn" title="Swap From &amp; To">
                             &#8646;
                         </button>
 
@@ -112,11 +112,11 @@
                                 autocomplete="off"
                                 value="Mumbai (BOM)"
                                 placeholder="City or Airport"
-                                aria-label="Destination city or airport"
-                                aria-expanded="false"
-                            >
+
+
+>
                             <span class="field-subtext" id="toAirportSub">BOM, Chhatrapati Shivaji Maharaj Intl</span>
-                            <div class="airport-dropdown" id="toAirportDropdown" role="listbox" hidden></div>
+                            <div class="airport-dropdown" id="toAirportDropdown" hidden></div>
                         </div>
 
                         <!-- DEPARTURE DATE -->
@@ -130,7 +130,7 @@
                         <div class="search-field-box date-field return-field disabled-return" id="returnDateBox">
                             <div class="return-kicker-row">
                                 <label class="field-kicker" for="returnDateInput">RETURN</label>
-                                <button type="button" class="clear-return-btn" id="clearReturnBtn" title="Switch to One Way" aria-label="Remove return date" hidden>&times;</button>
+                                <button type="button" class="clear-return-btn" id="clearReturnBtn" title="Switch to One Way" hidden>&times;</button>
                             </div>
                             <input type="date" id="returnDateInput" class="date-native-input" disabled>
                             <span class="field-subtext" id="returnDateSub">Add return date</span>
@@ -138,14 +138,14 @@
 
                         <!-- TRAVELLERS & CLASS -->
                         <div class="search-field-box traveller-field" id="travellerFieldBox">
-                            <button type="button" class="traveller-trigger-btn" id="travellerTriggerBtn" aria-expanded="false" aria-haspopup="dialog">
+                            <button type="button" class="traveller-trigger-btn" id="travellerTriggerBtn">
                                 <span class="field-kicker">TRAVELLERS &amp; CLASS</span>
                                 <span class="traveller-primary" id="travellerSummaryMain">1 Traveller</span>
                                 <span class="field-subtext" id="travellerSummarySub">Economy</span>
                             </button>
 
                             <!-- TRAVELLERS & CLASS POPOVER -->
-                            <div class="traveller-popover" id="travellerPopover" role="dialog" aria-label="Select travellers and cabin class" hidden>
+                            <div class="traveller-popover" id="travellerPopover" hidden>
                                 <div class="popover-section">
                                     <div class="pax-counter-row">
                                         <div>
@@ -153,9 +153,9 @@
                                             <span>12+ years</span>
                                         </div>
                                         <div class="pax-stepper">
-                                            <button type="button" class="pax-btn" data-pax-dec="adults" aria-label="Decrease adults">&minus;</button>
+                                            <button type="button" class="pax-btn" data-pax-dec="adults">&minus;</button>
                                             <span id="adultsCount">1</span>
-                                            <button type="button" class="pax-btn" data-pax-inc="adults" aria-label="Increase adults">+</button>
+                                            <button type="button" class="pax-btn" data-pax-inc="adults">+</button>
                                         </div>
                                     </div>
 
@@ -165,9 +165,9 @@
                                             <span>2 &ndash; 12 years</span>
                                         </div>
                                         <div class="pax-stepper">
-                                            <button type="button" class="pax-btn" data-pax-dec="children" aria-label="Decrease children">&minus;</button>
+                                            <button type="button" class="pax-btn" data-pax-dec="children">&minus;</button>
                                             <span id="childrenCount">0</span>
-                                            <button type="button" class="pax-btn" data-pax-inc="children" aria-label="Increase children">+</button>
+                                            <button type="button" class="pax-btn" data-pax-inc="children">+</button>
                                         </div>
                                     </div>
 
@@ -177,9 +177,9 @@
                                             <span>Under 2 years (max 1 per adult)</span>
                                         </div>
                                         <div class="pax-stepper">
-                                            <button type="button" class="pax-btn" data-pax-dec="infants" aria-label="Decrease infants">&minus;</button>
+                                            <button type="button" class="pax-btn" data-pax-dec="infants">&minus;</button>
                                             <span id="infantsCount">0</span>
-                                            <button type="button" class="pax-btn" data-pax-inc="infants" aria-label="Increase infants">+</button>
+                                            <button type="button" class="pax-btn" data-pax-inc="infants">+</button>
                                         </div>
                                     </div>
                                 </div>
@@ -205,7 +205,7 @@
 
                     <!-- Row 3: Special Fares + Search CTA -->
                     <div class="search-card-bottom">
-                        <div class="special-fares-row" role="radiogroup" aria-label="Fare type">
+                        <div class="special-fares-row">
                             <span class="special-fare-label">Fare Type:</span>
                             <label class="fare-chip active" data-fare-chip="regular">
                                 <input type="radio" name="specialFare" value="regular" checked>
@@ -231,13 +231,13 @@
                     </div>
 
                     <!-- Validation Feedback -->
-                    <div class="search-error-banner" id="searchValidationError" role="alert" hidden></div>
+                    <div class="search-error-banner" id="searchValidationError" hidden></div>
 
                 </form>
             </section>
 
             <!-- FLIGHT SEARCH RESULTS, FILTERS & SORTING -->
-            <section class="flight-results-section" id="flightResultsSection" hidden aria-label="Flight search results">
+            <section class="flight-results-section" id="flightResultsSection" hidden>
 
                 <div class="results-summary-bar" id="resultsSummaryBar">
                     <div class="results-route-info">
@@ -269,7 +269,7 @@
                 <div class="results-layout-grid">
 
                     <!-- FILTERS SIDEBAR -->
-                    <aside class="flight-filters-sidebar" id="flightFiltersSidebar" aria-label="Flight filters">
+                    <aside class="flight-filters-sidebar" id="flightFiltersSidebar">
                         <div class="filters-header">
                             <h3>Filters</h3>
                             <button type="button" class="text-link-btn" id="resetFlightFiltersBtn">Reset All</button>
@@ -294,7 +294,7 @@
                                 <h4>Price (per adult)</h4>
                                 <strong id="priceRangeValue">Up to ₹15,000</strong>
                             </div>
-                            <input type="range" id="priceRangeSlider" class="price-slider" min="2000" max="15000" step="100" value="15000" aria-label="Maximum ticket price">
+                            <input type="range" id="priceRangeSlider" class="price-slider" min="2000" max="15000" step="100" value="15000">
                             <div class="price-range-bounds">
                                 <span id="priceRangeMin">₹2,000</span>
                                 <span id="priceRangeMax">₹15,000</span>
@@ -360,7 +360,7 @@
                                 <span class="results-found-count" id="resultsFoundCount">0 flights found</span>
                             </div>
 
-                            <div class="sort-tabs-group" id="flightSortGroup" role="tablist" aria-label="Sort flights">
+                            <div class="sort-tabs-group" id="flightSortGroup">
                                 <button type="button" class="sort-tab-btn active" data-sort="cheapest">Cheapest</button>
                                 <button type="button" class="sort-tab-btn" data-sort="earliest">Earliest</button>
                                 <button type="button" class="sort-tab-btn" data-sort="shortest">Fastest</button>
@@ -382,7 +382,7 @@
             </section>
 
             <!-- FLIGHT OFFERS -->
-            <section class="travel-section" aria-label="Flight offers">
+            <section class="travel-section">
                 <div class="travel-section-head">
                     <h2>Flight Offers</h2>
                     <span>Instant savings on domestic routes</span>
@@ -391,7 +391,7 @@
             </section>
 
             <!-- POPULAR DOMESTIC ROUTES -->
-            <section class="travel-section" aria-label="Popular domestic flight routes">
+            <section class="travel-section">
                 <div class="travel-section-head">
                     <h2>Popular Domestic Routes</h2>
                     <span>Select a route to view flights</span>
@@ -405,7 +405,7 @@
         <div class="travel-container travel-stage" id="travelBookingView" hidden>
 
             <!-- 5-Step Progress Bar -->
-            <div class="booking-stepper" aria-label="Booking progress">
+            <div class="booking-stepper">
                 <div class="booking-step done">
                     <span class="step-circle">&#10003;</span>
                     <span>Flight</span>
@@ -436,7 +436,7 @@
             <div class="booking-layout-grid" id="passengerStepWrap">
                 <div class="booking-main-col">
 
-                    <section class="booking-panel" aria-label="Selected flight itinerary">
+                    <section class="booking-panel">
                         <div class="booking-panel-head">
                             <div>
                                 <h2>Selected Flight Itinerary</h2>
@@ -449,7 +449,7 @@
 
                     <form id="passengerBookingForm" class="booking-form-stack" novalidate>
 
-                        <section class="booking-panel" aria-label="Contact information">
+                        <section class="booking-panel">
                             <div class="booking-panel-head">
                                 <div>
                                     <h2>Contact Details</h2>
@@ -471,7 +471,7 @@
                             </div>
                         </section>
 
-                        <section class="booking-panel" aria-label="Passenger details">
+                        <section class="booking-panel">
                             <div class="booking-panel-head">
                                 <div>
                                     <h2>Traveller Details</h2>
@@ -480,7 +480,7 @@
                             </div>
 
                             <div class="passenger-cards-list" id="passengerCardsList"></div>
-                            <div class="search-error-banner" id="passengerFormSummaryError" role="alert" hidden></div>
+                            <div class="search-error-banner" id="passengerFormSummaryError" hidden></div>
 
                             <div class="booking-form-actions">
                                 <button type="button" class="travel-btn-outline" id="cancelBookingBackBtn">&larr; Back to Flights</button>
@@ -492,7 +492,7 @@
                 </div>
 
                 <!-- STICKY FARE SUMMARY -->
-                <aside class="fare-summary-card" aria-label="Fare summary">
+                <aside class="fare-summary-card">
                     <h2>Fare Summary</h2>
                     <p class="fare-summary-caption" id="fareSummaryCaption">Base fare &amp; taxes</p>
                     <div class="fare-rows" id="fareBreakdownRows"></div>
@@ -506,7 +506,7 @@
             <!-- STEP 3: INTERACTIVE SEAT SELECTION -->
             <div class="booking-layout-grid" id="seatStepWrap" hidden>
                 <div class="booking-main-col">
-                    <section class="booking-panel" aria-label="Aircraft cabin seat selection">
+                    <section class="booking-panel">
                         <div class="booking-panel-head">
                             <div>
                                 <h2>Select Your Seats</h2>
@@ -519,7 +519,7 @@
                         <div class="seat-pax-bar" id="seatPaxBar"></div>
 
                         <!-- Seat Legend -->
-                        <div class="seat-legend-bar" aria-label="Seat pricing legend">
+                        <div class="seat-legend-bar">
                             <span class="legend-item"><i class="seat-swatch swatch-free"></i> Free (₹0)</span>
                             <span class="legend-item"><i class="seat-swatch swatch-std"></i> Window / Aisle (₹150)</span>
                             <span class="legend-item"><i class="seat-swatch swatch-pref"></i> Preferred (₹250)</span>
@@ -554,7 +554,7 @@
                 </div>
 
                 <!-- STICKY SEAT FARE SUMMARY -->
-                <aside class="fare-summary-card" aria-label="Fare summary with seats">
+                <aside class="fare-summary-card">
                     <h2>Fare Summary</h2>
                     <p class="fare-summary-caption" id="seatFareCaption">Includes selected seat charges</p>
                     <div class="fare-rows" id="seatFareBreakdownRows"></div>
@@ -569,7 +569,7 @@
             <div class="booking-layout-grid" id="paymentStepWrap" hidden>
                 <div class="booking-main-col">
 
-                    <section class="booking-panel" aria-label="Booking review before payment">
+                    <section class="booking-panel">
                         <div class="booking-panel-head">
                             <div>
                                 <h2>Review Itinerary, Seats &amp; Travellers</h2>
@@ -583,7 +583,7 @@
                         <div id="paymentReviewSummary" class="payment-review-summary"></div>
                     </section>
 
-                    <section class="booking-panel" aria-label="Payment methods">
+                    <section class="booking-panel">
                         <div class="booking-panel-head">
                             <div>
                                 <h2>Payment Options</h2>
@@ -624,7 +624,7 @@
                                             <strong>Credit / Debit Card</strong>
                                             <span>Pay using your saved Visa / Mastercard / RuPay card</span>
                                         </div>
-                                    </div>
+                                    </div>  
                                     <div class="travel-pay-detail" id="payDetailCard" hidden>
                                         <div class="saved-card-box">
                                             <strong>Saved Card:</strong> VISA &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; 4242 &bull; Expires 12/29
@@ -665,7 +665,7 @@
                 </div>
 
                 <!-- PAYMENT FARE SUMMARY -->
-                <aside class="fare-summary-card" aria-label="Payment fare summary">
+                <aside class="fare-summary-card">
                     <h2>Amount Payable</h2>
                     <p class="fare-summary-caption" id="payFareCaption">Includes taxes, fees &amp; seats</p>
                     <div class="fare-rows" id="payFareBreakdownRows"></div>
@@ -677,9 +677,9 @@
             </div>
 
             <!-- STEP 5: BOOKING CONFIRMATION -->
-            <section class="booking-confirmation-card" id="confirmationStepWrap" hidden aria-label="Booking confirmation">
+            <section class="booking-confirmation-card" id="confirmationStepWrap" hidden>
                 <div class="conf-hero-banner">
-                    <div class="conf-check-badge" aria-hidden="true">&#10003;</div>
+                    <div class="conf-check-badge">&#10003;</div>
                     <div>
                         <h1>Booking Confirmed!</h1>
                         <p id="confSubtitle">Your e-ticket is confirmed and saved in My Bookings.</p>
@@ -734,7 +734,7 @@
 
         <!-- MY BOOKINGS DASHBOARD VIEW -->
         <div class="travel-container travel-stage" id="travelBookingsView" hidden>
-            <section class="my-bookings-shell" aria-label="My flight bookings">
+            <section class="my-bookings-shell">
 
                 <div class="my-bookings-header">
                     <div>
@@ -770,13 +770,13 @@
 
     <!-- FLIGHT DETAILS MODAL -->
     <div class="travel-modal-backdrop" id="flightDetailsBackdrop" hidden></div>
-    <div class="flight-details-modal" id="flightDetailsModal" role="dialog" aria-modal="true" aria-labelledby="fdModalTitle" hidden>
+    <div class="flight-details-modal" id="flightDetailsModal" hidden>
         <div class="fd-modal-header">
             <div>
                 <h2 id="fdModalTitle">Flight Details</h2>
                 <p id="fdModalSub">Schedule, baggage allowance &amp; cancellation policy</p>
             </div>
-            <button type="button" class="fd-close-btn" id="closeFlightDetailsBtn" aria-label="Close flight details">&times;</button>
+            <button type="button" class="fd-close-btn" id="closeFlightDetailsBtn">&times;</button>
         </div>
 
         <div class="fd-modal-body" id="flightDetailsBody"></div>

@@ -220,7 +220,7 @@
             role: userMeta.role || "customer",
             lastLogin: new Date().toISOString()
         };
-        if (idx >= 0) {
+        if (idx>= 0) {
             users[idx] = { ...users[idx], ...record };
         } else {
             users.push(record);
@@ -437,7 +437,7 @@
         });
 
         const savings = Math.max(0, totalMrp - subtotal);
-        const deliveryFee = subtotal === 0 || subtotal >= 499 ? 0 : 40;
+        const deliveryFee = subtotal === 0 || subtotal>= 499 ? 0 : 40;
         const grandTotal = subtotal + deliveryFee;
 
         return { subtotal, totalMrp, savings, deliveryFee, grandTotal, totalItems };
@@ -457,7 +457,7 @@
         const list = getWishlist();
         const idx = list.indexOf(productId);
         let added = false;
-        if (idx >= 0) {
+        if (idx>= 0) {
             list.splice(idx, 1);
         } else {
             list.push(productId);
@@ -633,7 +633,7 @@
         function updateNavbarOnScroll() {
             const y = window.scrollY || window.pageYOffset;
 
-            if (!isMinimized && y > SHRINK_ENTER_Y) {
+            if (!isMinimized && y> SHRINK_ENTER_Y) {
                 isMinimized = true;
                 categoryNavbar.classList.add("shrink");
                 stickyNav.classList.add("scrolled");
@@ -670,7 +670,7 @@
                         class="category${isActive ? " active" : ""}"
                         data-category="${escapeHtml(cat.id)}"
                         title="${escapeHtml(cat.name)}"
-                    >
+>
                         <img src="${cat.icon}" alt="${escapeHtml(cat.name)}" class="category-icon">
                         <p>${escapeHtml(cat.shortName || cat.name)}</p>
                     </button>
@@ -688,17 +688,17 @@
         const extraClass = options.compact ? " rail-card" : "";
 
         return `
-            <article class="product-card${extraClass}${isHighlighted ? " highlighted" : ""}" data-product-id="${escapeHtml(product.id)}" tabindex="0" role="button" aria-label="View details for ${escapeHtml(product.name)}">
+            <article class="product-card${extraClass}${isHighlighted ? " highlighted" : ""}" data-product-id="${escapeHtml(product.id)}" tabindex="0">
                 <div class="product-card-top">
                     <span class="product-tag">${escapeHtml(product.tag || "Featured")}</span>
                     <button
                         type="button"
                         class="card-wishlist-btn${wishlisted ? " active" : ""}"
                         data-wishlist-id="${escapeHtml(product.id)}"
-                        aria-label="${wishlisted ? "Remove from wishlist" : "Add to wishlist"}"
-                        aria-pressed="${wishlisted}"
-                    >
-                        <svg viewBox="0 0 24 24" aria-hidden="true">
+Remove from wishlist" : "Add to wishlist"}"
+
+>
+                        <svg viewBox="0 0 24 24">
                             <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
                         </svg>
                     </button>
@@ -707,7 +707,7 @@
                         alt="${escapeHtml(product.name)}"
                         class="${product.coverMedia ? "cover-media" : ""}"
                         loading="lazy"
-                    >
+>
                 </div>
 
                 <div class="product-card-body">
@@ -722,23 +722,23 @@
                     <div class="product-price-row">
                         <span class="product-price">${formatINR(product.price)}</span>
                         <span class="product-mrp">${formatINR(product.mrp)}</span>
-                        ${discount > 0 ? `<span class="product-discount">${discount}% off</span>` : ""}
+                        ${discount> 0 ? `<span class="product-discount">${discount}% off</span>` : ""}
                     </div>
                 </div>
 
                 <div class="product-card-actions">
                     ${
-                        cartQty > 0
-                            ? `<div class="card-qty-stepper" role="group" aria-label="Adjust quantity in cart">
-                                   <button type="button" class="card-qty-btn" data-card-qty-dec="${escapeHtml(product.id)}" aria-label="Decrease quantity">&minus;</button>
+                        cartQty> 0
+                            ? `<div class="card-qty-stepper">
+                                   <button type="button" class="card-qty-btn" data-card-qty-dec="${escapeHtml(product.id)}">&minus;</button>
                                    <span class="card-qty-num">${cartQty}</span>
-                                   <button type="button" class="card-qty-btn" data-card-qty-inc="${escapeHtml(product.id)}" aria-label="Increase quantity">+</button>
+                                   <button type="button" class="card-qty-btn" data-card-qty-inc="${escapeHtml(product.id)}">+</button>
                                </div>`
                             : `<button
                                    type="button"
                                    class="add-to-cart-btn"
                                    data-add-cart-id="${escapeHtml(product.id)}"
-                               >Add to Cart</button>`
+>Add to Cart</button>`
                     }
                 </div>
             </article>

@@ -15,12 +15,12 @@
     <div id="sharedHeaderMount"></div>
 
     <main class="page-container">
-        <nav class="breadcrumb" id="listingBreadcrumb" aria-label="Breadcrumb"></nav>
+        <nav class="breadcrumb" id="listingBreadcrumb"></nav>
 
         <div class="listing-layout">
 
             <!-- WORKING FILTERS SIDEBAR -->
-            <aside class="filter-sidebar" id="filterSidebar" aria-label="Product filters">
+            <aside class="filter-sidebar" id="filterSidebar">
                 <div class="filter-sidebar-header">
                     <h2>Filters</h2>
                     <button type="button" class="text-link-btn" id="clearFiltersSidebarBtn">Clear All</button>
@@ -37,8 +37,8 @@
                         <label class="filter-check-label"><input type="radio" name="pricePreset" value="25000-9999999"> Above ₹25,000</label>
                     </div>
                     <div class="price-inputs-row">
-                        <input type="number" id="minPriceInput" min="0" placeholder="Min ₹" aria-label="Minimum price">
-                        <input type="number" id="maxPriceInput" min="0" placeholder="Max ₹" aria-label="Maximum price">
+                        <input type="number" id="minPriceInput" min="0" placeholder="Min ₹">
+                        <input type="number" id="maxPriceInput" min="0" placeholder="Max ₹">
                     </div>
                     <button type="button" class="price-apply-btn" id="applyCustomPriceBtn">Apply Custom Range</button>
                 </div>
@@ -84,7 +84,7 @@
             </aside>
 
             <!-- PRODUCT LISTING MAIN AREA -->
-            <section class="listing-main" aria-label="Filtered products">
+            <section class="listing-main">
                 <div class="listing-toolbar">
                     <div class="listing-title-block">
                         <h1 id="listingHeading">All Products</h1>
@@ -96,7 +96,7 @@
 
                         <label class="listing-sort-box" for="listingSortSelect">
                             <span>Sort By:</span>
-                            <select id="listingSortSelect" aria-label="Sort products">
+                            <select id="listingSortSelect">
                                 <option value="popularity">Popularity</option>
                                 <option value="price-asc">Price: Low to High</option>
                                 <option value="price-desc">Price: High to Low</option>

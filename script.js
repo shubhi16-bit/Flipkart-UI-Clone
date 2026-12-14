@@ -130,14 +130,6 @@
         pincodeError: document.getElementById("pincodeError"),
         cityChips: document.querySelectorAll(".city-chip"),
 
-        travelModal: document.getElementById("travelModal"),
-        travelForm: document.getElementById("travelForm"),
-        travelFrom: document.getElementById("travelFrom"),
-        travelTo: document.getElementById("travelTo"),
-        travelDate: document.getElementById("travelDate"),
-        travelPassengers: document.getElementById("travelPassengers"),
-        travelResults: document.getElementById("travelResults"),
-
         infoModal: document.getElementById("infoModal"),
         infoModalTitle: document.getElementById("infoModalTitle"),
         infoModalBody: document.getElementById("infoModalBody"),
@@ -165,7 +157,6 @@
     function closeMoreDropdown() {
         dom.moreDropdown.classList.remove("open");
         dom.moreBtn.classList.remove("open");
-        dom.moreBtn.setAttribute("aria-expanded", "false");
     }
 
     function hideSearchSuggestions() {
@@ -232,7 +223,7 @@
         }
 
         let html = "";
-        if (categories.length > 0) {
+        if (categories.length> 0) {
             html += `<div class="suggestion-group-title">Matching Categories</div>`;
             html += categories
                 .map(
@@ -250,7 +241,7 @@
                 .join("");
         }
 
-        if (products.length > 0) {
+        if (products.length> 0) {
             html += `<div class="suggestion-group-title">Products</div>`;
             html += products
                 .map(
@@ -279,9 +270,9 @@
     function hasActiveHomepageFilter() {
         return (
             state.activeCategory !== "all" ||
-            state.activeBrand.length > 0 ||
-            state.activeSectionFilter.length > 0 ||
-            state.searchQuery.trim().length > 0
+            state.activeBrand.length> 0 ||
+            state.activeSectionFilter.length> 0 ||
+            state.searchQuery.trim().length> 0
         );
     }
 
@@ -413,7 +404,7 @@
                     class="brand-card"
                     style="--brand-accent: ${brand.accent};"
                     data-brand-filter="${Store.escapeHtml(brand.name)}"
-                >
+>
                     <span class="brand-name">${Store.escapeHtml(brand.name)}</span>
                     <span class="brand-tagline">${Store.escapeHtml(brand.tagline)}</span>
                     <span class="brand-badge">${Store.escapeHtml(brand.badge)}</span>
@@ -534,7 +525,7 @@
         dom.detailReviews.textContent = `${(product.reviewsCount || 0).toLocaleString("en-IN")} ratings & reviews`;
         dom.detailPrice.textContent = Store.formatINR(product.price);
         dom.detailMrp.textContent = Store.formatINR(product.mrp);
-        dom.detailDiscount.textContent = discount > 0 ? `${discount}% off` : "";
+        dom.detailDiscount.textContent = discount> 0 ? `${discount}% off` : "";
         dom.detailDescription.textContent = product.description;
 
         dom.detailHighlights.innerHTML = (product.highlights || [])
@@ -555,7 +546,7 @@
         if (!productId) return;
 
         const qty = Store.getProductQtyInCart(productId);
-        dom.detailAddToCartBtn.textContent = qty > 0 ? `Add Another (In Cart: ${qty})` : "Add to Cart";
+        dom.detailAddToCartBtn.textContent = qty> 0 ? `Add Another (In Cart: ${qty})` : "Add to Cart";
 
         const wishlisted = Store.isInWishlist(productId);
         dom.detailWishlistBtn.textContent = wishlisted ? "Saved in Wishlist" : "Add to Wishlist";
@@ -635,9 +626,9 @@
                             <div class="drawer-item-price">${Store.formatINR(lineTotal)} <span class="product-mrp">${Store.formatINR(product.mrp * entry.qty)}</span></div>
                             <div class="drawer-item-controls">
                                 <div class="qty-controls">
-                                    <button type="button" class="qty-btn" data-qty-dec="${Store.escapeHtml(product.id)}" data-variant="${Store.escapeHtml(entry.variant || "")}" aria-label="Decrease quantity">&minus;</button>
+                                    <button type="button" class="qty-btn" data-qty-dec="${Store.escapeHtml(product.id)}" data-variant="${Store.escapeHtml(entry.variant || "")}">&minus;</button>
                                     <span class="qty-value">${entry.qty}</span>
-                                    <button type="button" class="qty-btn" data-qty-inc="${Store.escapeHtml(product.id)}" data-variant="${Store.escapeHtml(entry.variant || "")}" aria-label="Increase quantity">+</button>
+                                    <button type="button" class="qty-btn" data-qty-inc="${Store.escapeHtml(product.id)}" data-variant="${Store.escapeHtml(entry.variant || "")}">+</button>
                                 </div>
                                 <button type="button" class="text-danger-btn" data-remove-cart="${Store.escapeHtml(product.id)}" data-variant="${Store.escapeHtml(entry.variant || "")}">Remove</button>
                             </div>
@@ -699,7 +690,7 @@
                             <div class="drawer-item-price">
                                 ${Store.formatINR(product.price)}
                                 <span class="product-mrp">${Store.formatINR(product.mrp)}</span>
-                                ${discount > 0 ? `<span class="product-discount">${discount}% off</span>` : ""}
+                                ${discount> 0 ? `<span class="product-discount">${discount}% off</span>` : ""}
                             </div>
                             <div class="drawer-item-controls">
                                 <button type="button" class="primary-btn" data-move-to-cart="${Store.escapeHtml(product.id)}">Move to Cart</button>
@@ -760,46 +751,6 @@
         syncLocationBar();
         closeActiveOverlay();
         Store.showToast(`Delivery location updated to ${city} (${pincode})`);
-    }
-
-    function handleTravelSubmit(e) {
-        e.preventDefault();
-        const from = dom.travelFrom.value;
-        const to = dom.travelTo.value;
-        const passengers = Number(dom.travelPassengers.value) || 1;
-        const dateVal = dom.travelDate.value;
-
-        if (from === to) {
-            dom.travelResults.hidden = false;
-            dom.travelResults.innerHTML = `<p class="form-error">Origin and destination cities must be different.</p>`;
-            return;
-        }
-
-        const sampleFlights = [
-            { airline: "IndiGo 6E-204", time: "07:15 → 09:30 (Non-stop)", baseFare: 4299 },
-            { airline: "Air India AI-512", time: "13:40 → 16:05 (Non-stop)", baseFare: 4890 },
-            { airline: "Akasa Air QP-118", time: "19:10 → 21:25 (Non-stop)", baseFare: 3999 }
-        ];
-
-        dom.travelResults.hidden = false;
-        dom.travelResults.innerHTML =
-            `<p class="demo-note">Simulated flight fares for ${from} → ${to} on ${dateVal || "selected date"} (${passengers} traveller${passengers > 1 ? "s" : ""}):</p>` +
-            sampleFlights
-                .map(
-                    (f) => `
-                <div class="flight-card">
-                    <div>
-                        <strong>${f.airline}</strong>
-                        <span>${f.time}</span>
-                    </div>
-                    <div class="flight-fare">
-                        <strong>${Store.formatINR(f.baseFare * passengers)}</strong>
-                        <button type="button" class="text-link-btn" data-book-flight="${f.airline}">Select (Demo)</button>
-                    </div>
-                </div>
-            `
-                )
-                .join("");
     }
 
     function openInfoModal(topic) {
@@ -976,14 +927,6 @@
             window.location.href = "travel.html";
         });
 
-        dom.travelForm.addEventListener("submit", handleTravelSubmit);
-        dom.travelResults.addEventListener("click", (e) => {
-            const btn = e.target.closest("[data-book-flight]");
-            if (!btn) return;
-            Store.showToast(`Selected ${btn.dataset.bookFlight} (Demo flight preview)`);
-            closeActiveOverlay();
-        });
-
         // Delivery Location
         const openLocationModal = (e) => {
             if (e) e.preventDefault();
@@ -1098,7 +1041,6 @@
             e.stopPropagation();
             const isOpen = dom.moreDropdown.classList.toggle("open");
             dom.moreBtn.classList.toggle("open", isOpen);
-            dom.moreBtn.setAttribute("aria-expanded", String(isOpen));
         });
 
         dom.moreDropdown.addEventListener("click", (e) => {
@@ -1368,7 +1310,7 @@
             const href = banner.link || "category.html?cat=all";
             const altText = banner.title || "Promotional banner";
             return `
-                <div class="banner-slide${idx === 0 ? " active" : ""}" role="button" tabindex="0" data-banner-href="${Store.escapeHtml(href)}" aria-label="${Store.escapeHtml(altText)}">
+                <div class="banner-slide${idx === 0 ? " active" : ""}" tabindex="0" data-banner-href="${Store.escapeHtml(href)}">
                     <img src="${Store.escapeHtml(banner.image)}" alt="${Store.escapeHtml(altText)}">
                 </div>
             `;
@@ -1383,7 +1325,7 @@
         let currentIdx = 0;
         let autoTimer = null;
 
-        const hasMultiple = totalSlides > 1;
+        const hasMultiple = totalSlides> 1;
         if (dom.bannerPrevBtn) dom.bannerPrevBtn.hidden = !hasMultiple;
         if (dom.bannerNextBtn) dom.bannerNextBtn.hidden = !hasMultiple;
 
@@ -1393,7 +1335,7 @@
                 ? Array.from({ length: totalSlides })
                       .map(
                           (_, i) =>
-                              `<button type="button" class="banner-dot${i === 0 ? " active" : ""}" data-banner-dot="${i}" role="tab" aria-selected="${i === 0}" aria-label="Show banner pair ${i + 1}"></button>`
+                              `<button type="button" class="banner-dot${i === 0 ? " active" : ""}" data-banner-dot="${i}"></button>`
                       )
                       .join("")
                 : "";
@@ -1410,7 +1352,6 @@
                 dom.bannerDots.querySelectorAll(".banner-dot").forEach((dot, i) => {
                     const isActive = i === currentIdx;
                     dot.classList.toggle("active", isActive);
-                    dot.setAttribute("aria-selected", String(isActive));
                 });
             }
         }

@@ -13,7 +13,7 @@
     <!-- Top Bar -->
     <header class="admin-topbar">
         <div class="admin-topbar-left">
-            <button type="button" class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Toggle navigation">&#9776;</button>
+            <button type="button" class="sidebar-toggle-btn" id="sidebarToggleBtn">&#9776;</button>
             <a href="admin.html" class="admin-brand">
                 <span class="admin-brand-f">f</span>
                 <span>Flipkart</span>
@@ -35,7 +35,7 @@
     <!-- Dashboard Shell -->
     <div class="admin-layout">
         <!-- Sidebar -->
-        <aside class="admin-sidebar" id="adminSidebar" aria-label="Admin Navigation">
+        <aside class="admin-sidebar" id="adminSidebar">
             <div>
                 <div class="sidebar-group-label">Dashboard</div>
                 <nav class="sidebar-nav">
@@ -99,7 +99,7 @@
                 </div>
 
                 <!-- 6 Live Summary Cards -->
-                <div class="kpi-grid" aria-label="Key metrics">
+                <div class="kpi-grid">
                     <button type="button" class="kpi-card" data-jump="products">
                         <div class="kpi-label">Products</div>
                         <div class="kpi-value" id="kpiProducts">0</div>
@@ -174,7 +174,7 @@
                     <div class="section-toolbar">
                         <div class="toolbar-filters">
                             <input type="search" id="productSearchInput" class="admin-input" placeholder="Search by name or brand..." style="min-width: 220px;">
-                            <select id="productCategoryFilter" class="admin-select" aria-label="Filter by category">
+                            <select id="productCategoryFilter" class="admin-select">
                                 <option value="all">All Categories</option>
                             </select>
                         </div>
@@ -230,7 +230,7 @@
                     <div class="section-toolbar">
                         <div class="toolbar-filters">
                             <input type="search" id="orderSearchInput" class="admin-input" placeholder="Search by Order ID or customer..." style="min-width: 220px;">
-                            <select id="orderStatusFilter" class="admin-select" aria-label="Filter by order status">
+                            <select id="orderStatusFilter" class="admin-select">
                                 <option value="all">All Statuses</option>
                                 <option value="Pending">Pending</option>
                                 <option value="Processing">Processing</option>
@@ -260,7 +260,7 @@
                     <div class="section-toolbar">
                         <div class="toolbar-filters">
                             <input type="search" id="flightSearchInput" class="admin-input" placeholder="Search flight no., airline, or route (e.g. DEL)..." style="min-width: 240px;">
-                            <select id="flightStatusFilter" class="admin-select" aria-label="Filter flights by status">
+                            <select id="flightStatusFilter" class="admin-select">
                                 <option value="all">All Flights</option>
                                 <option value="active">Active Only</option>
                                 <option value="inactive">Inactive Only</option>
@@ -284,7 +284,7 @@
                     <div class="section-toolbar">
                         <div class="toolbar-filters">
                             <input type="search" id="bookingSearchInput" class="admin-input" placeholder="Search by Reference, passenger, or route..." style="min-width: 240px;">
-                            <select id="bookingStatusFilter" class="admin-select" aria-label="Filter bookings by status">
+                            <select id="bookingStatusFilter" class="admin-select">
                                 <option value="all">All Statuses</option>
                                 <option value="Confirmed">Confirmed</option>
                                 <option value="Pending">Pending</option>
@@ -302,10 +302,10 @@
 
     <!-- PRODUCT MODAL -->
     <div class="admin-modal-backdrop" id="productModalBackdrop" hidden>
-        <div class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+        <div class="admin-modal">
             <div class="admin-modal-header">
                 <h2 id="productModalTitle">Add Product</h2>
-                <button type="button" class="modal-close-x" data-close-modal="productModalBackdrop" aria-label="Close">&times;</button>
+                <button type="button" class="modal-close-x" data-close-modal="productModalBackdrop">&times;</button>
             </div>
             <form id="productForm">
                 <div class="admin-modal-body">
@@ -344,7 +344,7 @@
                             <div class="image-upload-box">
                                 <input type="text" id="prodImage" class="admin-input" required placeholder="assets/images/products/my-product.jpg">
                                 <div class="image-upload-row">
-                                    <select id="prodExistingImage" class="admin-select" aria-label="Reuse existing product image">
+                                    <select id="prodExistingImage" class="admin-select">
                                         <option value="">Reuse existing local product image...</option>
                                     </select>
                                     <input type="file" id="prodFileInput" accept="image/png,image/jpeg,image/webp" hidden>
@@ -378,10 +378,10 @@
 
     <!-- BANNER MODAL -->
     <div class="admin-modal-backdrop" id="bannerModalBackdrop" hidden>
-        <div class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="bannerModalTitle">
+        <div class="admin-modal">
             <div class="admin-modal-header">
                 <h2 id="bannerModalTitle">Add Banner</h2>
-                <button type="button" class="modal-close-x" data-close-modal="bannerModalBackdrop" aria-label="Close">&times;</button>
+                <button type="button" class="modal-close-x" data-close-modal="bannerModalBackdrop">&times;</button>
             </div>
             <form id="bannerForm">
                 <div class="admin-modal-body">
@@ -400,7 +400,7 @@
                             <div class="image-upload-box">
                                 <input type="text" id="bannerImage" class="admin-input" required placeholder="assets/images/banners/banner5.jpg">
                                 <div class="image-upload-row">
-                                    <select id="bannerExistingImage" class="admin-select" aria-label="Reuse existing banner image">
+                                    <select id="bannerExistingImage" class="admin-select">
                                         <option value="">Reuse existing local banner...</option>
                                     </select>
                                     <input type="file" id="bannerFileInput" accept="image/png,image/jpeg,image/webp" hidden>
@@ -430,10 +430,10 @@
 
     <!-- OFFER MODAL -->
     <div class="admin-modal-backdrop" id="offerModalBackdrop" hidden>
-        <div class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="offerModalTitle">
+        <div class="admin-modal">
             <div class="admin-modal-header">
                 <h2 id="offerModalTitle">Create Offer</h2>
-                <button type="button" class="modal-close-x" data-close-modal="offerModalBackdrop" aria-label="Close">&times;</button>
+                <button type="button" class="modal-close-x" data-close-modal="offerModalBackdrop">&times;</button>
             </div>
             <form id="offerForm">
                 <div class="admin-modal-body">
@@ -479,10 +479,10 @@
 
     <!-- ORDER DETAILS MODAL -->
     <div class="admin-modal-backdrop" id="orderDetailsModalBackdrop" hidden>
-        <div class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="orderDetailsModalTitle">
+        <div class="admin-modal">
             <div class="admin-modal-header">
                 <h2 id="orderDetailsModalTitle">Order Details</h2>
-                <button type="button" class="modal-close-x" data-close-modal="orderDetailsModalBackdrop" aria-label="Close">&times;</button>
+                <button type="button" class="modal-close-x" data-close-modal="orderDetailsModalBackdrop">&times;</button>
             </div>
             <div class="admin-modal-body" id="orderDetailsModalBody"></div>
             <div class="admin-modal-footer">
@@ -493,10 +493,10 @@
 
     <!-- FLIGHT MODAL -->
     <div class="admin-modal-backdrop" id="flightModalBackdrop" hidden>
-        <div class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="flightModalTitle">
+        <div class="admin-modal">
             <div class="admin-modal-header">
                 <h2 id="flightModalTitle">Add Flight</h2>
-                <button type="button" class="modal-close-x" data-close-modal="flightModalBackdrop" aria-label="Close">&times;</button>
+                <button type="button" class="modal-close-x" data-close-modal="flightModalBackdrop">&times;</button>
             </div>
             <form id="flightForm">
                 <div class="admin-modal-body">
@@ -563,10 +563,10 @@
 
     <!-- FLIGHT BOOKING DETAILS MODAL -->
     <div class="admin-modal-backdrop" id="flightBookingModalBackdrop" hidden>
-        <div class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="flightBookingModalTitle">
+        <div class="admin-modal">
             <div class="admin-modal-header">
                 <h2 id="flightBookingModalTitle">Flight Booking Details</h2>
-                <button type="button" class="modal-close-x" data-close-modal="flightBookingModalBackdrop" aria-label="Close">&times;</button>
+                <button type="button" class="modal-close-x" data-close-modal="flightBookingModalBackdrop">&times;</button>
             </div>
             <div class="admin-modal-body" id="flightBookingModalBody"></div>
             <div class="admin-modal-footer">
@@ -575,7 +575,7 @@
         </div>
     </div>
 
-    <div class="admin-toast" id="adminToast" hidden role="status" aria-live="polite"></div>
+    <div class="admin-toast" id="adminToast" hidden></div>
 
     <script src="js/products-data.js?v=6"></script>
     <script src="js/flights-data.js?v=4"></script>

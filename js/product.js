@@ -92,7 +92,7 @@
     function renderDeliveryInfo(loc) {
         if (!product) return;
         const lineSubtotal = product.price * selectedQty;
-        const freeShip = lineSubtotal >= 499;
+        const freeShip = lineSubtotal>= 499;
         const target = loc ? `${loc.city} (${loc.pincode})` : "your pincode";
         const eta = new Date();
         eta.setDate(eta.getDate() + 3);
@@ -109,11 +109,11 @@
 
         dom.price.textContent = Store.formatINR(totalPrice);
         dom.mrp.textContent = Store.formatINR(totalMrp);
-        dom.discount.textContent = discount > 0 ? `${discount}% off` : "";
+        dom.discount.textContent = discount> 0 ? `${discount}% off` : "";
 
-        const unitBreakdown = selectedQty > 1 ? ` (${Store.formatINR(product.price)} × ${selectedQty})` : "";
+        const unitBreakdown = selectedQty> 1 ? ` (${Store.formatINR(product.price)} × ${selectedQty})` : "";
         dom.savingsNote.textContent =
-            totalSavings > 0
+            totalSavings> 0
                 ? `Inclusive of all taxes${unitBreakdown} • You save ${Store.formatINR(totalSavings)}`
                 : `Inclusive of all taxes${unitBreakdown}`;
 
@@ -152,7 +152,6 @@
     function syncWishlistButton() {
         const saved = Store.isInWishlist(product.id);
         dom.wishlistBtn.classList.toggle("active", saved);
-        dom.wishlistBtn.setAttribute("aria-pressed", String(saved));
     }
 
     function syncCartButtonText() {
@@ -177,25 +176,25 @@
         const userReviews = reviews.filter((r) => r.isUserSubmitted);
         const totalDisplayCount = (product.reviewsCount || reviews.length) + userReviews.length;
         const avg =
-            userReviews.length > 0
+            userReviews.length> 0
                 ? Number((((product.rating * (product.reviewsCount || 10)) + userReviews.reduce((a, r) => a + r.rating, 0)) / ((product.reviewsCount || 10) + userReviews.length)).toFixed(1))
                 : Number(product.rating.toFixed(1));
 
         // Build realistic 1-to-5 star breakdown anchored to actual reviews + product score
         const totalActual = Math.max(1, reviews.length);
         const distribution = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
-        if (reviews.length >= 4) {
-            for (let s = 5; s >= 1; s--) {
+        if (reviews.length>= 4) {
+            for (let s = 5; s>= 1; s--) {
                 distribution[s] = Math.round((counts[s] / totalActual) * 100);
             }
         } else {
             // Derive smooth percentages matching average rating while incorporating actual user ratings
-            const baseDist = avg >= 4.7
+            const baseDist = avg>= 4.7
                 ? { 5: 76, 4: 16, 3: 5, 2: 2, 1: 1 }
-                : avg >= 4.5
+                : avg>= 4.5
                 ? { 5: 66, 4: 22, 3: 7, 2: 3, 1: 2 }
                 : { 5: 56, 4: 25, 3: 11, 2: 5, 1: 3 };
-            for (let s = 5; s >= 1; s--) {
+            for (let s = 5; s>= 1; s--) {
                 const boost = userReviews.filter((r) => Math.round(r.rating) === s).length * 4;
                 distribution[s] = Math.min(95, baseDist[s] + boost);
             }
@@ -303,12 +302,12 @@
         `;
 
         // Gallery (deduplicated genuine views)
-        const rawGallery = Array.isArray(product.gallery) && product.gallery.length > 0 ? product.gallery : [product.image];
+        const rawGallery = Array.isArray(product.gallery) && product.gallery.length> 0 ? product.gallery : [product.image];
         galleryImages = [...new Set(rawGallery)];
         dom.thumbs.innerHTML = galleryImages
             .map(
                 (url, idx) => `
-                <button type="button" class="pdp-thumb-btn${idx === 0 ? " active" : ""}" data-thumb-idx="${idx}" aria-label="View angle ${idx + 1}">
+                <button type="button" class="pdp-thumb-btn${idx === 0 ? " active" : ""}" data-thumb-idx="${idx}">
                     <img src="${url}" alt="${Store.escapeHtml(product.name)} angle ${idx + 1}">
                 </button>
             `
@@ -335,14 +334,14 @@
                   .filter((of) => !of.category || of.category === "all" || of.category === product.category)
                   .map((of) => `${of.title}${of.code ? ` (Code: ${of.code})` : ""}`)
             : [];
-        const productOffers = Array.isArray(product.offers) && product.offers.length > 0
+        const productOffers = Array.isArray(product.offers) && product.offers.length> 0
             ? product.offers
             : ["Free Delivery on orders ₹499 and above", "10-day easy return & exchange"];
         const combinedOffers = [...activeStoreOffers, ...productOffers];
         dom.offersList.innerHTML = combinedOffers.map((o) => `<li>${Store.escapeHtml(o)}</li>`).join("");
 
         // Variants
-        if (product.variants && Array.isArray(product.variants.options) && product.variants.options.length > 0) {
+        if (product.variants && Array.isArray(product.variants.options) && product.variants.options.length> 0) {
             dom.variantGroup.hidden = false;
             dom.variantLabel.textContent = product.variants.label || "Select Option";
             selectedVariant = product.variants.options[0];
@@ -366,7 +365,7 @@
 
         // Specs table
         const specs = product.specifications ? Object.entries(product.specifications) : [];
-        if (specs.length > 0) {
+        if (specs.length> 0) {
             dom.specsBlock.hidden = false;
             dom.specsBody.innerHTML = specs
                 .map(([k, v]) => `<tr><th>${Store.escapeHtml(k)}</th><td>${Store.escapeHtml(v)}</td></tr>`)
@@ -376,7 +375,7 @@
         }
 
         // What's in the box
-        if (Array.isArray(product.inTheBox) && product.inTheBox.length > 0) {
+        if (Array.isArray(product.inTheBox) && product.inTheBox.length> 0) {
             dom.boxBlock.hidden = false;
             dom.boxTags.innerHTML = product.inTheBox.map((item) => `<span class="pdp-box-tag">${Store.escapeHtml(item)}</span>`).join("");
         } else {
@@ -398,7 +397,7 @@
 
     function openBuyNowPreview() {
         const lineSubtotal = product.price * selectedQty;
-        const deliveryFee = lineSubtotal >= 499 ? 0 : 40;
+        const deliveryFee = lineSubtotal>= 499 ? 0 : 40;
         const total = lineSubtotal + deliveryFee;
 
         dom.buyNowBody.innerHTML = `

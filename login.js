@@ -39,7 +39,7 @@ function recordUserInRegistry(meta) {
             role: meta.role,
             lastLogin: new Date().toISOString()
         };
-        if (idx >= 0) users[idx] = Object.assign({}, users[idx], entry);
+        if (idx>= 0) users[idx] = Object.assign({}, users[idx], entry);
         else users.push(entry);
         localStorage.setItem(USERS_REGISTRY_KEY, JSON.stringify(users));
     } catch (err) {
@@ -54,7 +54,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const rememberMeCheckbox = document.getElementById("rememberMe");
     const togglePasswordBtn = document.getElementById("togglePassword");
     const forgotPasswordLink = document.getElementById("forgotPassword");
-    const fillDemoBtn = document.getElementById("fillDemoBtn");
     const messageBox = document.getElementById("message");
 
     // Restore remembered username/email (never password)
@@ -106,7 +105,6 @@ document.addEventListener("DOMContentLoaded", function () {
         const isHidden = passwordInput.type === "password";
         passwordInput.type = isHidden ? "text" : "password";
         togglePasswordBtn.classList.toggle("showing", isHidden);
-        togglePasswordBtn.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
         togglePasswordBtn.setAttribute("title", isHidden ? "Hide password" : "Show password");
     });
 
@@ -191,7 +189,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 const guestRaw = localStorage.getItem(guestCartKey);
                 if (guestRaw) {
                     const guestItems = JSON.parse(guestRaw);
-                    if (Array.isArray(guestItems) && guestItems.length > 0) {
+                    if (Array.isArray(guestItems) && guestItems.length> 0) {
                         const existingRaw = localStorage.getItem(userCartKey);
                         const userItems = existingRaw ? JSON.parse(existingRaw) : [];
                         const merged = Array.isArray(userItems) ? userItems.slice() : [];
