@@ -163,7 +163,7 @@
 .travel-hero-banner {
     background: #143d8a;
     color: #ffffff;
-    padding: 20px 0 46px;
+    padding: 20px 0 24px;
 }
 
 .travel-hero-grid {
@@ -230,7 +230,7 @@
 ========================================================= */
 
 .travel-stage {
-    margin-top: -30px;
+    margin-top: 16px;
     position: relative;
     z-index: 2;
 }
