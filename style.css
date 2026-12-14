@@ -400,10 +400,9 @@ select:focus-visible {
     display: none;
 }
 
-.wishlist-svg-icon {
+.wishlist-icon {
     width: 19px;
     height: 19px;
-    flex-shrink: 0;
 }
 
 .nav-badge {
