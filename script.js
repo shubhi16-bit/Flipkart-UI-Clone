@@ -1310,7 +1310,7 @@
             const href = banner.link || "category.html?cat=all";
             const altText = banner.title || "Promotional banner";
             return `
-                <div class="banner-slide${idx === 0 ? " active" : ""}" tabindex="0" data-banner-href="${Store.escapeHtml(href)}">
+                <div class="banner-slide${idx === 0 ? " active" : ""}" data-banner-href="${Store.escapeHtml(href)}">
                     <img src="${Store.escapeHtml(banner.image)}" alt="${Store.escapeHtml(altText)}">
                 </div>
             `;

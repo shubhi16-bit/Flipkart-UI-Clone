@@ -688,7 +688,7 @@
         const extraClass = options.compact ? " rail-card" : "";
 
         return `
-            <article class="product-card${extraClass}${isHighlighted ? " highlighted" : ""}" data-product-id="${escapeHtml(product.id)}" tabindex="0">
+            <article class="product-card${extraClass}${isHighlighted ? " highlighted" : ""}" data-product-id="${escapeHtml(product.id)}">
                 <div class="product-card-top">
                     <span class="product-tag">${escapeHtml(product.tag || "Featured")}</span>
                     <button

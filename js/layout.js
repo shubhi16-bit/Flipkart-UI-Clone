@@ -24,7 +24,7 @@
                     </button>
                 </div>
 
-                <div class="location" id="locationTrigger" tabindex="0">
+                <div class="location" id="locationTrigger">
                     <img src="assets/images/icons/location.png" alt="Location" class="header-icon location-icon">
                     <strong id="locationStatus">Location not set</strong>
                     <a href="#select-location" id="locationAction">Select delivery location ❯</a>
