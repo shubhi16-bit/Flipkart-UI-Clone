@@ -1790,6 +1790,7 @@
 
     /* ================= PROMO & POPULAR ROUTES ================= */
     function renderPromoOffers() {
+        if (!dom.promoOffersGrid) return;
         dom.promoOffersGrid.innerHTML = PROMO_OFFERS.map(
             (offer) => `
             <article class="promo-offer-card" style="--offer-accent: ${offer.accent};">
