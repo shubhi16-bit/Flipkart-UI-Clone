@@ -1232,14 +1232,15 @@ select:focus-visible {
     background: #fff5f5;
 }
 
-.card-wishlist-btn svg {
+.card-wishlist-btn .wishlist-heart-img {
     width: 18px;
     height: 18px;
+    object-fit: contain;
+    display: block;
 }
 
-.card-wishlist-btn.active svg path {
-    fill: #ff4343;
-    stroke: #ff4343;
+.card-wishlist-btn.active .wishlist-heart-img {
+    filter: brightness(0) saturate(100%) invert(35%) sepia(92%) saturate(2675%) hue-rotate(341deg) brightness(101%) contrast(101%);
 }
 
 .product-card-body {

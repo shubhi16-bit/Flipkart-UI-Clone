@@ -948,14 +948,15 @@
     background: #fff5f5;
 }
 
-.pdp-gallery-wishlist.active svg path {
-    fill: #ef4444;
-    stroke: #ef4444;
-}
-
-.pdp-gallery-wishlist svg {
+.pdp-gallery-wishlist .wishlist-heart-img {
     width: 20px;
     height: 20px;
+    object-fit: contain;
+    display: block;
+}
+
+.pdp-gallery-wishlist.active .wishlist-heart-img {
+    filter: brightness(0) saturate(100%) invert(35%) sepia(92%) saturate(2675%) hue-rotate(341deg) brightness(101%) contrast(101%);
 }
 
 .pdp-cta-row {
