@@ -129,8 +129,8 @@ export default function Navbar({ isTravelPage = false }) {
                 </form>
 
                 <button type="button" className="account-item" onClick={handleAccountClick}>
-                    <img src="assets/images/icons/login.png" alt="Login" className="header-icon login-icon" />
                     <span>{user ? user.name : "Login"}</span>
+                    <img src="assets/images/icons/login.png" alt="" className="header-icon dropdown-arrow" />
                 </button>
 
                 <div className={`account-item more-wrapper ${moreOpen ? "open" : ""}`} ref={moreRef}>
