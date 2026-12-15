@@ -2126,8 +2126,7 @@
             e.preventDefault();
             const bookingDraft = validatePassengerForm();
             if (!bookingDraft) return;
-            state.pendingBooking = bookingDraft;
-            openPaymentStep();
+            openSeatSelectionStep(bookingDraft);
         });
 
         // Seat Selection events
